@@ -1,0 +1,52 @@
+---
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: 'primary' | 'secondary' | 'outline' | 'inverse' | 'outline-inverse';
+  size?: 'md' | 'lg';
+  class?: string;
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'primary',
+  size = 'md',
+  class: className = '',
+  ariaLabel,
+} = Astro.props;
+
+const baseClasses =
+  'inline-flex items-center justify-center gap-2 rounded-sm font-display font-semibold uppercase tracking-[0.04em] transition-colors duration-150 ease-out min-h-12 cursor-pointer text-center no-underline';
+
+const sizeClasses: Record<NonNullable<Props['size']>, string> = {
+  md: 'px-5 py-3 text-[0.95rem]',
+  lg: 'px-7 py-3.5 text-base',
+};
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  primary: 'bg-secondary text-on-secondary hover:bg-secondary-hover border border-secondary',
+  secondary: 'bg-primary text-on-primary hover:bg-primary/90 border border-primary',
+  outline:
+    'bg-surface-lowest text-primary border border-primary hover:bg-primary-container',
+  inverse:
+    'bg-surface-lowest text-primary border border-surface-lowest hover:bg-surface-low',
+  'outline-inverse':
+    'bg-transparent text-on-primary border border-on-primary/70 hover:bg-on-primary/10',
+};
+
+const classes = [baseClasses, sizeClasses[size], variantClasses[variant], className];
+---
+
+{
+  href ? (
+    <a href={href} class:list={classes} aria-label={ariaLabel}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={classes} aria-label={ariaLabel}>
+      <slot />
+    </button>
+  )
+}

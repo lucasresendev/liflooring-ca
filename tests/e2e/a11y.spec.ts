@@ -11,7 +11,11 @@ const ROUTES_TO_AUDIT = [
   '/service-areas/kelowna/',
   '/service-areas/lake-country/',
   '/service-areas/peachland/',
+  '/samples/',
+  '/projects/',
+  '/projects/mitered-staircase-lvp-finish/',
   '/about/',
+  '/contact/',
   '/privacy-policy/',
 ];
 

@@ -5,6 +5,15 @@ This project follows [Semantic Versioning](https://semver.org/) and [Conventiona
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-28
+
+### Added
+- Interactive `/samples/` showroom with Preact `SampleSelector` island (`client:visible`), category and benefit filters, and up to 5 samples persisted to `/contact/`.
+- Real craftsmanship portfolio (`/projects/` and `/projects/[slug]/`) featuring single-click accessible Before/After view toggle (`BeforeAfterToggle.astro`, WCAG 2.2 SC 2.5.7).
+- `/contact/` page with Preact `EstimateForm` island (`client:visible`), progressive `:user-invalid`/ARIA validation, honeypot spam trap, Cloudflare Turnstile hook, and direct `tel:`/`sms:` photo-quote options.
+- Edge Astro Action (`src/actions/index.ts`) validated with Zod 4 (`astro/zod`) and decoupled email provider (`src/lib/email.ts`) supporting local console dev mode and drop-in **Resend** production delivery.
+- End-to-end Playwright lead-flow tests (`tests/e2e/lead-flow.spec.ts`), bringing total automated E2E verification to 64 checks across desktop and mobile viewports.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added

@@ -1,0 +1,40 @@
+export const SITE = {
+  brandName: 'L&I Flooring Services',
+  shortName: 'L&I Flooring',
+  legalFounder: 'Lucas Diniz Inácio',
+  domain: 'https://liflooring.ca',
+  email: 'estimates@liflooring.ca',
+  privacyEmail: 'privacy@liflooring.ca',
+  phoneDisplay: '+1 236-338-3694',
+  phoneHref: 'tel:+12363383694',
+  smsHref: 'sms:+12363383694',
+  city: 'West Kelowna',
+  province: 'BC',
+  postalCode: 'V4T 2J3',
+  country: 'CA',
+  warrantyLabel: '1-Year Written Workmanship Warranty',
+  serviceAreas: [
+    { slug: 'west-kelowna', name: 'West Kelowna' },
+    { slug: 'kelowna', name: 'Kelowna' },
+    { slug: 'lake-country', name: 'Lake Country' },
+    { slug: 'peachland', name: 'Peachland' },
+  ] as const,
+  credentials: [
+    {
+      label: 'WorkSafeBC Registered',
+      detail: 'Clearance letter available upon request',
+    },
+    {
+      label: 'Commercial Liability Insured',
+      detail: 'Protected residential and commercial work',
+    },
+    {
+      label: 'Okanagan ICBL Licensed',
+      detail: 'Inter-Community Business Licence across Central Okanagan',
+    },
+    {
+      label: '1-Year Workmanship Warranty',
+      detail: 'Backed in writing on every installation',
+    },
+  ] as const,
+} as const;

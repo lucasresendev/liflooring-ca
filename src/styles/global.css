@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-display), "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans), "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), "Source Code Pro", ui-monospace, monospace;
+}
+
+@theme {
+  --color-brand-teal: #023442;
+  --color-brand-green: #00A846;
+  --color-primary: #023442;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #E6F0F3;
+  --color-on-primary-container: #023442;
+
+  --color-secondary: #006E2B;
+  --color-secondary-hover: #005722;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #E3F4E9;
+  --color-on-secondary-container: #006E2B;
+
+  --color-tertiary: #7C4D25;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #F7EFE6;
+  --color-on-tertiary-container: #7C4D25;
+
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FCE8E6;
+
+  --color-surface: #FAF8F4;
+  --color-surface-lowest: #FFFFFF;
+  --color-surface-low: #F2EEE7;
+  --color-surface-mid: #EAE5DC;
+  --color-surface-high: #E2DDD3;
+
+  --color-on-surface: #1A2023;
+  --color-on-surface-variant: #454F54;
+  --color-outline: #71787C;
+  --color-outline-variant: #D5D0C5;
+  --color-inverse-surface: #023442;
+  --color-inverse-on-surface: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+    font-size: 106.25%;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-primary);
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}

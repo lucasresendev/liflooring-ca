@@ -1,0 +1,30 @@
+---
+import { SITE } from '../../config/site';
+import Container from '../ui/Container.astro';
+---
+
+<section
+  aria-label="Credentials and guarantees"
+  class="border-y border-outline-variant bg-surface-lowest py-6"
+>
+  <Container>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        SITE.credentials.map((item) => (
+          <li class="flex items-start gap-3 rounded-sm border border-outline-variant/70 bg-surface px-4 py-3">
+            <span
+              aria-hidden="true"
+              class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-none bg-brand-green"
+            />
+            <div>
+              <p class="m-0 font-display text-base font-semibold uppercase tracking-[0.02em] text-primary">
+                {item.label}
+              </p>
+              <p class="mt-0.5 text-sm text-on-surface-variant">{item.detail}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>

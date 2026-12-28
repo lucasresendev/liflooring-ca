@@ -1,0 +1,25 @@
+---
+interface Props {
+  tone?: 'teal' | 'green' | 'cedar' | 'neutral';
+  class?: string;
+}
+
+const { tone = 'teal', class: className = '' } = Astro.props;
+
+const toneClasses: Record<NonNullable<Props['tone']>, string> = {
+  teal: 'bg-primary-container text-on-primary-container border-primary/20',
+  green: 'bg-secondary-container text-on-secondary-container border-secondary/25',
+  cedar: 'bg-tertiary-container text-on-tertiary-container border-tertiary/25',
+  neutral: 'bg-surface-low text-on-surface border-outline-variant',
+};
+---
+
+<span
+  class:list={[
+    'inline-flex items-center rounded-sm border px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.04em]',
+    toneClasses[tone],
+    className,
+  ]}
+>
+  <slot />
+</span>

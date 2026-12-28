@@ -1,0 +1,37 @@
+---
+import { SITE } from '../../config/site';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import SectionBand from '../ui/SectionBand.astro';
+
+interface Props {
+  heading?: string;
+  description?: string;
+}
+
+const {
+  heading = 'Book Your Free In-Home Estimate and Sample Visit',
+  description = 'See vinyl plank, hardwood, laminate, or carpet tile samples under your own lighting across West Kelowna, Kelowna, Lake Country, and Peachland. Written itemized quote with zero pressure.',
+} = Astro.props;
+---
+
+<SectionBand tone="teal" class="border-t-4 border-brand-green">
+  <Container class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-3xl font-bold uppercase text-on-primary sm:text-4xl">
+        {heading}
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-on-primary/90 sm:text-lg">
+        {description}
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <Button href="/contact/" variant="primary" size="lg">
+        Request a Free Estimate
+      </Button>
+      <Button href={SITE.phoneHref} variant="outline-inverse" size="lg">
+        Call {SITE.phoneDisplay}
+      </Button>
+    </div>
+  </Container>
+</SectionBand>

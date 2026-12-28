@@ -1,0 +1,28 @@
+---
+interface Props {
+  tone?: 'linen' | 'low' | 'white' | 'teal';
+  id?: string;
+  class?: string;
+  compact?: boolean;
+}
+
+const { tone = 'linen', id, class: className = '', compact = false } = Astro.props;
+
+const toneClasses: Record<NonNullable<Props['tone']>, string> = {
+  linen: 'bg-surface text-on-surface border-b border-outline-variant/60',
+  low: 'bg-surface-low text-on-surface border-b border-outline-variant/70',
+  white: 'bg-surface-lowest text-on-surface border-b border-outline-variant/60',
+  teal: 'bg-inverse-surface text-inverse-on-surface',
+};
+---
+
+<section
+  id={id}
+  class:list={[
+    toneClasses[tone],
+    compact ? 'py-10 sm:py-12' : 'py-14 sm:py-20',
+    className,
+  ]}
+>
+  <slot />
+</section>

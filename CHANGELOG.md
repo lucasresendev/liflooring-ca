@@ -3,7 +3,13 @@
 All notable changes to `liflooring.ca` are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/) and [Conventional Commits v1.0.0](https://www.conventionalcommits.org/).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-28
+
+### Added
+- Brand-aligned `1200x630` Open Graph image (`src/assets/brand/og-home.png`) wired cleanly through `BaseLayout.astro` without breaking `public/` EXIF hygiene.
+- Portfolio Engineering Case Study (`docs/case-study.md`) detailing architecture decisions, Spec-Driven AI Engineering workflow, and verified build/accessibility metrics.
+- Operational runbooks (`docs/runbooks/deploy-and-dns.md` and `docs/runbooks/gbp-and-citations.md`) covering `cf deploy`, `liflooring.ca` DNS/SPF/DKIM/DMARC, Resend activation, HomeStars unification, and Google Business Profile SAB setup.
+- Finalized portfolio `README.md` with CI badge, Mermaid architecture diagram, and measured outcomes.
 
 ## [0.3.0] - 2026-12-28
 

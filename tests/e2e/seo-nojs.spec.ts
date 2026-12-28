@@ -11,7 +11,11 @@ const CORE_ROUTES = [
   { path: '/service-areas/kelowna/', expectedH1: 'Kelowna' },
   { path: '/service-areas/lake-country/', expectedH1: 'Lake Country' },
   { path: '/service-areas/peachland/', expectedH1: 'Peachland' },
+  { path: '/samples/', expectedH1: 'Samples' },
+  { path: '/projects/', expectedH1: 'Completed Flooring Projects' },
+  { path: '/projects/mitered-staircase-lvp-finish/', expectedH1: 'Staircase' },
   { path: '/about/', expectedH1: 'About' },
+  { path: '/contact/', expectedH1: 'Free In-Home Estimate' },
   { path: '/privacy-policy/', expectedH1: 'Privacy Policy' },
 ];
 
@@ -63,5 +67,7 @@ test('robots.txt and sitemap-index.xml return HTTP 200 with all core routes', as
   const xml = await sitemapUrls.text();
   expect(xml).toContain('https://liflooring.ca/services/vinyl-decking-replacement/');
   expect(xml).toContain('https://liflooring.ca/service-areas/west-kelowna/');
-  expect(xml).toContain('https://liflooring.ca/service-areas/peachland/');
+  expect(xml).toContain('https://liflooring.ca/samples/');
+  expect(xml).toContain('https://liflooring.ca/projects/');
+  expect(xml).toContain('https://liflooring.ca/contact/');
 });

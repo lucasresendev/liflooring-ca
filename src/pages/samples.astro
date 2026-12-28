@@ -1,0 +1,81 @@
+---
+import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import SampleSelector, { type SampleItem } from '../components/islands/SampleSelector';
+import CtaBand from '../components/sections/CtaBand.astro';
+import TrustBar from '../components/sections/TrustBar.astro';
+import Badge from '../components/ui/Badge.astro';
+import Container from '../components/ui/Container.astro';
+import SectionBand from '../components/ui/SectionBand.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const rawSamples = (await getCollection('samples')).sort((a, b) => a.data.order - b.data.order);
+
+const samples: SampleItem[] = await Promise.all(
+  rawSamples.map(async (entry) => {
+    const optimized = await getImage({
+      src: entry.data.photo,
+      width: 640,
+      height: 400,
+      format: 'webp',
+    });
+    return {
+      id: entry.id,
+      name: entry.data.name,
+      category: entry.data.category,
+      categoryLabel: entry.data.categoryLabel,
+      tone: entry.data.tone,
+      wearSpec: entry.data.wearSpec,
+      waterproof: entry.data.waterproof,
+      petFriendly: entry.data.petFriendly,
+      mobilityFriendly: entry.data.mobilityFriendly,
+      vocLabel: entry.data.vocLabel,
+      summary: entry.data.summary,
+      imageUrl: optimized.src,
+      alt: entry.data.alt,
+      isRepresentativePhoto: entry.data.isRepresentativePhoto,
+    };
+  }),
+);
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Samples', href: '/samples/' },
+];
+---
+
+<BaseLayout
+  title="Free In-Home Flooring Samples Kelowna | L&I Flooring Services"
+  description="Browse luxury vinyl plank, engineered hardwood, laminate, carpet tile, and vinyl decking styles. Select up to 5 samples and we bring them to your home for free."
+  breadcrumbs={breadcrumbs}
+>
+  <SectionBand tone="linen" class="py-12 sm:py-16">
+    <Container>
+      <div class="max-w-3xl">
+        <Badge tone="green">Okanagan Mobile Showroom</Badge>
+        <h1 class="mt-3 font-display text-4xl font-bold uppercase text-primary sm:text-5xl">
+          Pick Your Free In-Home Flooring Samples
+        </h1>
+        <p class="mt-4 text-lg leading-relaxed text-on-surface-variant">
+          Filter styles by flooring type or household need and select up to 5 options. We bring physical sample boards straight to your living room across West Kelowna, Kelowna, Lake Country, and Peachland so you verify real colour in your own natural light.
+        </p>
+        <p class="mt-3 rounded-sm border border-outline-variant bg-surface-lowest px-4 py-2.5 text-sm text-on-surface-variant">
+          <strong>Honest Preview Note:</strong> Images below represent popular Okanagan tones and finishes. Final colour and grain texture are always confirmed with physical sample boards during your free in-home visit.
+        </p>
+      </div>
+    </Container>
+  </SectionBand>
+
+  <TrustBar />
+
+  <SectionBand tone="low">
+    <Container>
+      <SampleSelector client:visible samples={samples} />
+    </Container>
+  </SectionBand>
+
+  <CtaBand
+    heading="Need Help Choosing the Right Core or Wear Layer?"
+    description="Tell us about your rooms, pets, or strata requirements and we will bring curated sample boards matched to your home."
+  />
+</BaseLayout>

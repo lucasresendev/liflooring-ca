@@ -16,3 +16,8 @@ Chronological log of non-obvious issues caught during build, testing, or upgrade
 - **Symptom**: Tailwind utility classes on `<Image />` can lose cascade precedence against Astro's unlayered responsive image CSS.
 - **Root Cause**: Tailwind v4 compiles utilities inside `@layer utilities`, which has lower priority than unlayered styles.
 - **Invariant**: Keep `image.responsiveStyles: false` in `astro.config.mjs` and size images with explicit container classes and aspect ratios.
+
+## 2026-12-28: Astro 7 auto-backgrounding breaks Playwright `webServer`
+- **Symptom**: `playwright test` fails immediately with `Error: Process from config.webServer exited early` when run by an AI coding agent.
+- **Root Cause**: Astro 7 automatically enables `--background` mode for `astro dev` and `astro preview` when it detects an AI agent environment, causing the foreground process to exit with code 0.
+- **Invariant**: Always pass `--ignore-lock` to `astro preview` in `playwright.config.ts` (Astro 7 yields agent-inferred backgrounding when `--ignore-lock` is set), keeping the server in the foreground deterministically across both CI and AI agent sessions.

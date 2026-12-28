@@ -1,0 +1,11 @@
+---
+description: Cloudflare Workers v15 (cf CLI), Astro Actions, Turnstile, and email boundaries
+globs: ["src/actions/**", "src/lib/**", "cloudflare.config.ts"]
+---
+
+- Access Cloudflare bindings via `import { env } from 'cloudflare:workers'` (never `Astro.locals.runtime`) and background work via `Astro.locals.cfContext.waitUntil()`.
+- Keep `session: false` in `astro.config.mjs` to avoid provisioning an unused KV namespace.
+- Keep Actions payloads lightweight JSON/form validated via `astro/zod`; never proxy large binary files through a Worker isolate.
+- Verify Cloudflare Turnstile tokens server-side whenever `TURNSTILE_SECRET_KEY` is configured, paired with a honeypot field.
+- Keep all automated lead replies strictly transactional (zero promotional copy) to comply with CASL.
+- Route email delivery through `src/lib/email.ts` (`EMAIL_MODE=console` locally, `resend` when `RESEND_API_KEY` is set).

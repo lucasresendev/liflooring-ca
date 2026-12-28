@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output and Astro cache
+dist/
+.astro/
+.cf/
+.wrangler/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.secrets
+
+# Tests and reports
+playwright-report/
+test-results/
+.lighthouseci/
+coverage/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Raw local client briefing notes (kept local, excluded from public portfolio repo)
+Informa*/
+Informações/
+Informações/

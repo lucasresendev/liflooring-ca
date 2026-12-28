@@ -1,0 +1,23 @@
+name: Feature Request
+description: Propose a new feature, page, or technical improvement
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Goal and User Impact
+      description: What problem does this solve for homeowners or maintainers?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Clear, verifiable conditions of done
+      value: |
+        - [ ] Works with 0 KB unnecessary client JS
+        - [ ] Passes `pnpm check` and `pnpm build`
+        - [ ] Passes Playwright WCAG 2.2 AA/AAA audit
+    validations:
+      required: true

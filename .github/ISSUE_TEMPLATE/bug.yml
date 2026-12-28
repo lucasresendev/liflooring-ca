@@ -1,0 +1,17 @@
+name: Bug Report
+description: Report a rendering, accessibility, SEO, or build regression
+title: "[fix]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Symptom and Reproduction Steps
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behaviour
+    validations:
+      required: true

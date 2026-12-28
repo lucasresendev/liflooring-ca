@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import ogHomeAsset from '../assets/brand/og-home.png';
 import '../styles/global.css';
 import { SITE } from '../config/site';
 import {
@@ -29,7 +30,7 @@ const {
   title,
   description,
   canonicalPath = Astro.url.pathname,
-  ogImage = '/og/home.png',
+  ogImage = ogHomeAsset.src,
   breadcrumbs,
   extraSchemas = [],
   noindex = false,

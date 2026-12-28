@@ -1,0 +1,11 @@
+---
+description: Brand Design System tokens and WCAG 2.2 AA/AAA enforcement
+globs: ["src/components/**", "src/styles/**", "src/layouts/**"]
+---
+
+- Follow `docs/design-tokens.md`: `#023442` primary teal, `#006E2B` accessible CTA green, `#7C4D25` warm cedar, `#FAF8F4` / `#F2EEE7` / `#FFFFFF` warm linen surfaces, `#1A2023` body text, `#454F54` secondary text.
+- Restrict `#00A846` (`brand-green`) to decorative hairlines, borders, and accents only; never use it as a button background with white text or for small text.
+- Enforce touch targets >= 48x48 CSS px on all buttons, nav links, and filters. Pair every icon with an explicit text label or accessible name.
+- Before/After comparisons must provide single-click controls (WCAG 2.2 SC 2.5.7); never use drag-only sliders.
+- Wrap all `@view-transition` and animation rules in `@media (prefers-reduced-motion: no-preference)`.
+- Use `:user-invalid` / `:user-valid` with format hints above form inputs and synced `aria-invalid` states.

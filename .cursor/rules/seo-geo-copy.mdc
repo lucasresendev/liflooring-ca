@@ -1,0 +1,12 @@
+---
+description: Canadian English voice, Local SEO, GEO, and BC regulatory copy guardrails
+globs: ["src/pages/**", "src/content/**", "src/lib/schema.ts"]
+---
+
+- Write all user-facing copy in Canadian English (`colour`, `neighbourhood`, `moulding`, `licence`). Avoid em-dashes and avoid `&` in prose or headings (except inside the exact brand name string).
+- Maintain exactly one `<h1>` per page, clean heading hierarchy (`h1 -> h2 -> h3`), unique `<title>` (< 60 chars), and `<meta name="description">` (140-160 chars).
+- Start key service and city sections with a direct 40-60 word answer-first summary and factual tables for GEO retrieval.
+- Never emit `aggregateRating` or `review` inside `LocalBusiness` JSON-LD (Google self-serving review policy).
+- Never claim services, cities, warranties, or credentials outside `src/config/site.ts`. Warranty is strictly 1-Year Written Workmanship Warranty.
+- Never mention subcontracting, outsourcing, or third-party painters in Turnkey Interior Refresh copy; position as one point of contact and one schedule.
+- Do not create standalone neighbourhood subpages; list neighbourhoods inside the 4 canonical city pages (`west-kelowna`, `kelowna`, `lake-country`, `peachland`).

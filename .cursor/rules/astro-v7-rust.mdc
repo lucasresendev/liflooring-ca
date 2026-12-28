@@ -1,0 +1,11 @@
+---
+description: Astro 7.5 Rust compiler, Content Layer Zod 4, and image optimization rules
+globs: ["src/**/*.astro", "src/content.config.ts", "astro.config.mjs"]
+---
+
+- Import Zod exclusively from `astro/zod` (never `astro:content`).
+- Close all HTML tags strictly for the Astro 7 Rust compiler; check inline spacing between sibling inline elements.
+- Never use `<ClientRouter />` or `Astro.glob()`.
+- Use `priority` (or `loading="eager"` + `fetchpriority="high"`) strictly on the single LCP hero image. Use `loading="lazy"` alone on below-the-fold images (never combine `loading="lazy"` with `fetchpriority="low"`).
+- Store all photos inside `src/assets/` or `src/content/` so Sharp compiles AVIF/WebP and strips EXIF/GPS metadata automatically.
+- Keep `image.responsiveStyles: false` so Tailwind CSS v4 `@layer` utilities retain expected specificity.

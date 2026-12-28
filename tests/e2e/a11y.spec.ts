@@ -1,7 +1,19 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const ROUTES_TO_AUDIT = ['/'];
+const ROUTES_TO_AUDIT = [
+  '/',
+  '/services/',
+  '/services/vinyl-plank-flooring/',
+  '/services/vinyl-decking-replacement/',
+  '/service-areas/',
+  '/service-areas/west-kelowna/',
+  '/service-areas/kelowna/',
+  '/service-areas/lake-country/',
+  '/service-areas/peachland/',
+  '/about/',
+  '/privacy-policy/',
+];
 
 for (const route of ROUTES_TO_AUDIT) {
   test(`WCAG 2.2 AA audit passes on ${route}`, async ({ page }) => {

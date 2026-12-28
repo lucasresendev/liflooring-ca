@@ -1,0 +1,148 @@
+---
+import { SITE } from '../../config/site';
+
+interface Props {
+  activeCity?: string;
+}
+
+const { activeCity } = Astro.props;
+
+const cityCards = [
+  {
+    slug: 'west-kelowna',
+    name: 'West Kelowna',
+    badge: 'Local Base',
+    summary: 'Shannon Lake, Lakeview Heights, Glenrosa, Rose Valley, Tallus Ridge, Casa Loma, and WFN lands.',
+  },
+  {
+    slug: 'kelowna',
+    name: 'Kelowna',
+    badge: 'Full City Coverage',
+    summary: 'Lower Mission, Upper Mission, Kettle Valley, Glenmore, Rutland, Wilden, and Downtown condos.',
+  },
+  {
+    slug: 'lake-country',
+    name: 'Lake Country',
+    badge: 'All 4 Wards',
+    summary: "Winfield, Oyama, Okanagan Centre, Carr's Landing, Lakestone, and The Lakes.",
+  },
+  {
+    slug: 'peachland',
+    name: 'Peachland',
+    badge: 'No Bridge Drive',
+    summary: 'Beach Avenue, Ponderosa, Trepanier, Upper and Lower Princeton, and Antlers Beach.',
+  },
+] as const;
+---
+
+<div class="grid items-center gap-10 lg:grid-cols-12">
+  <div class="lg:col-span-5">
+    <div class="rounded-lg border border-outline-variant bg-surface-lowest p-5">
+      <svg
+        viewBox="0 0 360 440"
+        class="h-auto w-full"
+        role="img"
+        aria-label="Schematic service area map of Okanagan Lake showing Lake Country, Kelowna, West Kelowna, and Peachland"
+      >
+        <rect width="360" height="440" rx="6" fill="#FAF8F4" />
+        <!-- Okanagan Lake stylized silhouette -->
+        <path
+          d="M192 24 C178 65, 184 110, 174 155 C166 190, 152 220, 158 265 C163 305, 142 348, 128 416 L168 416 C182 355, 198 310, 194 265 C190 220, 206 188, 214 148 C222 108, 226 65, 232 24 Z"
+          fill="#E6F0F3"
+          stroke="#023442"
+          stroke-opacity="0.25"
+          stroke-width="2"
+        />
+        <!-- Wood Lake hint -->
+        <ellipse cx="268" cy="78" rx="18" ry="30" fill="#E6F0F3" stroke="#023442" stroke-opacity="0.25" stroke-width="1.5" />
+        <!-- Highway 97 corridor line -->
+        <path
+          d="M250 38 C236 105, 224 165, 212 206 L150 220 C125 250, 114 310, 108 378"
+          fill="none"
+          stroke="#7C4D25"
+          stroke-width="2.5"
+          stroke-dasharray="6 5"
+        />
+        <!-- W.R. Bennett Bridge line -->
+        <line x1="158" y1="218" x2="205" y2="208" stroke="#023442" stroke-width="4" />
+
+        <!-- Lake Country marker -->
+        <circle cx="242" cy="86" r="8" fill="#023442" />
+        <circle cx="242" cy="86" r="3" fill="#00A846" />
+        <text x="148" y="82" fill="#023442" font-family="Oswald, sans-serif" font-size="14" font-weight="600">LAKE COUNTRY</text>
+        <text x="148" y="98" fill="#454F54" font-family="Open Sans, sans-serif" font-size="11">Winfield, Oyama, Carr's Landing</text>
+
+        <!-- Kelowna marker -->
+        <circle cx="222" cy="206" r="9" fill="#023442" />
+        <circle cx="222" cy="206" r="3.5" fill="#00A846" />
+        <text x="236" y="203" fill="#023442" font-family="Oswald, sans-serif" font-size="15" font-weight="700">KELOWNA</text>
+        <text x="236" y="219" fill="#454F54" font-family="Open Sans, sans-serif" font-size="11">Mission, Glenmore, Rutland</text>
+
+        <!-- West Kelowna marker (Base) -->
+        <circle cx="136" cy="232" r="10" fill="#006E2B" />
+        <circle cx="136" cy="232" r="4" fill="#FFFFFF" />
+        <text x="20" y="228" fill="#023442" font-family="Oswald, sans-serif" font-size="15" font-weight="700">WEST KELOWNA</text>
+        <text x="20" y="244" fill="#006E2B" font-family="Open Sans, sans-serif" font-size="11" font-weight="600">Local Base (V4T 2J3)</text>
+
+        <!-- Peachland marker -->
+        <circle cx="110" cy="356" r="8" fill="#023442" />
+        <circle cx="110" cy="356" r="3" fill="#00A846" />
+        <text x="126" y="352" fill="#023442" font-family="Oswald, sans-serif" font-size="14" font-weight="600">PEACHLAND</text>
+        <text x="126" y="368" fill="#454F54" font-family="Open Sans, sans-serif" font-size="11">Beach Ave, Ponderosa, Trepanier</text>
+
+        <!-- Legend -->
+        <text x="18" y="422" fill="#454F54" font-family="Source Code Pro, monospace" font-size="10">
+          HWY 97 CORRIDOR | CENTRAL OKANAGAN, BC
+        </text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="lg:col-span-7">
+    <div class="grid gap-4 sm:grid-cols-2">
+      {
+        cityCards.map((city) => {
+          const isCurrent = activeCity === city.name;
+          return (
+            <a
+              href={`/service-areas/${city.slug}/`}
+              aria-current={isCurrent ? 'page' : undefined}
+              class:list={[
+                'group flex flex-col justify-between rounded-lg border p-5 transition-colors duration-150',
+                isCurrent
+                  ? 'border-secondary bg-secondary-container/40'
+                  : 'border-outline-variant bg-surface-lowest hover:border-primary',
+              ]}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-xl font-semibold uppercase text-primary group-hover:text-secondary">
+                    {city.name}, BC
+                  </h3>
+                  <span class="rounded-sm bg-primary-container px-2 py-0.5 text-xs font-semibold uppercase text-primary">
+                    {city.badge}
+                  </span>
+                </div>
+                <p class="mt-2 text-sm leading-relaxed text-on-surface-variant">
+                  {city.summary}
+                </p>
+              </div>
+              <span class="mt-4 inline-flex min-h-10 items-center font-display text-sm font-semibold uppercase tracking-[0.04em] text-secondary group-hover:underline">
+                Explore {city.name} Flooring Services -&gt;
+              </span>
+            </a>
+          );
+        })
+      }
+    </div>
+    <p class="mt-4 text-sm text-on-surface-variant">
+      Questions about your specific neighbourhood? Call or text
+      {' '}
+      <a href={SITE.phoneHref} class="font-mono font-semibold text-primary underline">
+        {SITE.phoneDisplay}
+      </a>
+      {' '}
+      for prompt scheduling.
+    </p>
+  </div>
+</div>

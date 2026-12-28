@@ -1,0 +1,46 @@
+---
+const steps = [
+  {
+    number: '01',
+    title: 'Pick Your Styles or Call',
+    description:
+      'Browse representative samples online or tell us about your rooms by phone, text, or our quick estimate form.',
+  },
+  {
+    number: '02',
+    title: 'Free In-Home Measure and Samples',
+    description:
+      'We visit your home across West Kelowna, Kelowna, Lake Country, or Peachland with real flooring samples to test in your natural light and provide a clear written quote.',
+  },
+  {
+    number: '03',
+    title: 'Clean, Precision Installation',
+    description:
+      'Proper acclimation, careful subfloor preparation, accurate cuts, coped trim corners, protected walkways, and daily end-of-day cleanup.',
+  },
+  {
+    number: '04',
+    title: 'Final Walkthrough and 1-Year Warranty',
+    description:
+      'We inspect every transition, baseboard, and edge with you and back our labour with our 1-Year Written Workmanship Warranty.',
+  },
+] as const;
+---
+
+<ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+  {
+    steps.map((step) => (
+      <li class="rounded-lg border border-outline-variant bg-surface-lowest p-6">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-primary font-mono text-sm font-semibold text-on-primary">
+          {step.number}
+        </span>
+        <h3 class="mt-4 font-display text-xl font-semibold uppercase text-primary">
+          {step.title}
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-on-surface-variant">
+          {step.description}
+        </p>
+      </li>
+    ))
+  }
+</ol>

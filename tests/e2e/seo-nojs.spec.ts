@@ -2,37 +2,52 @@ import { expect, test } from '@playwright/test';
 
 test.use({ javaScriptEnabled: false });
 
-test('Home renders full HTML, NAP, and compliant JSON-LD without JavaScript', async ({ page }) => {
-  const response = await page.goto('/', { waitUntil: 'domcontentloaded' });
-  expect(response?.status()).toBe(200);
+const CORE_ROUTES = [
+  { path: '/', expectedH1: 'West Kelowna' },
+  { path: '/services/', expectedH1: 'Services' },
+  { path: '/services/vinyl-plank-flooring/', expectedH1: 'Luxury Vinyl Plank' },
+  { path: '/services/vinyl-decking-replacement/', expectedH1: 'Waterproof Vinyl Decking' },
+  { path: '/service-areas/west-kelowna/', expectedH1: 'West Kelowna' },
+  { path: '/service-areas/kelowna/', expectedH1: 'Kelowna' },
+  { path: '/service-areas/lake-country/', expectedH1: 'Lake Country' },
+  { path: '/service-areas/peachland/', expectedH1: 'Peachland' },
+  { path: '/about/', expectedH1: 'About' },
+  { path: '/privacy-policy/', expectedH1: 'Privacy Policy' },
+];
 
-  const h1 = page.locator('h1');
-  await expect(h1).toHaveCount(1);
-  await expect(h1).toContainText('West Kelowna');
+for (const route of CORE_ROUTES) {
+  test(`No-JS crawlability and clean JSON-LD on ${route.path}`, async ({ page }) => {
+    const response = await page.goto(route.path, { waitUntil: 'domcontentloaded' });
+    expect(response?.status()).toBe(200);
 
-  await expect(page.locator('body')).toContainText('+1 236-338-3694');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-    'href',
-    'https://liflooring.ca/',
-  );
+    const h1 = page.locator('h1');
+    await expect(h1).toHaveCount(1);
+    await expect(h1).toContainText(route.expectedH1);
 
-  const rawJsonLd = await page.locator('script[type="application/ld+json"]').first().textContent();
-  expect(rawJsonLd).toBeTruthy();
+    await expect(page.locator('body')).toContainText('+1 236-338-3694');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      `https://liflooring.ca${route.path}`,
+    );
 
-  const parsed = JSON.parse(rawJsonLd ?? '{}');
-  const graph = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
-  const business = graph.find(
-    (node: Record<string, unknown>) => node['@type'] === 'HomeAndConstructionBusiness',
-  );
+    const rawJsonLd = await page.locator('script[type="application/ld+json"]').first().textContent();
+    expect(rawJsonLd).toBeTruthy();
 
-  expect(business).toBeTruthy();
-  expect(business['@id']).toBe('https://liflooring.ca/#business');
-  expect(business.aggregateRating).toBeUndefined();
-  expect(business.review).toBeUndefined();
-  expect(business.address?.streetAddress).toBeUndefined();
-});
+    const parsed = JSON.parse(rawJsonLd ?? '{}');
+    const graph = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+    const business = graph.find(
+      (node: Record<string, unknown>) => node['@type'] === 'HomeAndConstructionBusiness',
+    );
 
-test('robots.txt and sitemap-index.xml return HTTP 200', async ({ request }) => {
+    expect(business).toBeTruthy();
+    expect(business['@id']).toBe('https://liflooring.ca/#business');
+    expect(business.aggregateRating).toBeUndefined();
+    expect(business.review).toBeUndefined();
+    expect(business.address?.streetAddress).toBeUndefined();
+  });
+}
+
+test('robots.txt and sitemap-index.xml return HTTP 200 with all core routes', async ({ request }) => {
   const robots = await request.get('/robots.txt');
   expect(robots.status()).toBe(200);
   const robotsText = await robots.text();
@@ -41,5 +56,12 @@ test('robots.txt and sitemap-index.xml return HTTP 200', async ({ request }) => 
 
   const sitemap = await request.get('/sitemap-index.xml');
   expect(sitemap.status()).toBe(200);
-  expect(await sitemap.text()).toContain('https://liflooring.ca/');
+  expect(await sitemap.text()).toContain('sitemap-0.xml');
+
+  const sitemapUrls = await request.get('/sitemap-0.xml');
+  expect(sitemapUrls.status()).toBe(200);
+  const xml = await sitemapUrls.text();
+  expect(xml).toContain('https://liflooring.ca/services/vinyl-decking-replacement/');
+  expect(xml).toContain('https://liflooring.ca/service-areas/west-kelowna/');
+  expect(xml).toContain('https://liflooring.ca/service-areas/peachland/');
 });

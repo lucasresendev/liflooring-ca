@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import lucasWorking from '../assets/photos/real/lucas-mitre-saw.jpg';
+import CtaBand from '../components/sections/CtaBand.astro';
+import TrustBar from '../components/sections/TrustBar.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import Container from '../components/ui/Container.astro';
+import SectionBand from '../components/ui/SectionBand.astro';
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+];
+
+const principles = [
+  {
+    title: 'Direct Accountability',
+    body: 'The local specialist who visits your home with samples and measures your rooms is directly accountable for clean execution and final walkthrough.',
+  },
+  {
+    title: 'Precision Finish Details',
+    body: 'Tight plank joints, mitered stair landings, coped inside baseboard corners, and smooth transitions built for dry Okanagan winters.',
+  },
+  {
+    title: 'Respect for Occupied Homes',
+    body: 'Protected walkways, tidy staging, clear daily communication, and end-of-day vacuuming so your household stays comfortable during work.',
+  },
+  {
+    title: 'Clear Written Scope and Warranty',
+    body: 'Itemized quotes with no surprise bridge surcharges, full WorkSafeBC, CGL, and ICBL coverage, and our 1-Year Written Workmanship Warranty.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="About L&I Flooring Services | West Kelowna Flooring Specialists"
+  description="Meet Lucas Diniz Inácio and L&I Flooring Services in West Kelowna, BC. Licensed, insured, WorkSafeBC registered flooring and finish carpentry across the Central Okanagan."
+  breadcrumbs={breadcrumbs}
+>
+  <SectionBand tone="linen" class="py-12 sm:py-16">
+    <Container>
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <Badge tone="teal">West Kelowna, BC</Badge>
+          <h1 class="mt-3 font-display text-4xl font-bold uppercase leading-tight text-primary sm:text-5xl">
+            About {SITE.brandName}
+          </h1>
+          <p class="mt-4 max-w-[62ch] text-lg leading-relaxed text-on-surface-variant">
+            Founded by {SITE.legalFounder} in West Kelowna, {SITE.brandName} brings an in-home mobile flooring showroom and disciplined installation craftsmanship to residential and commercial clients across West Kelowna, Kelowna, Lake Country, and Peachland.
+          </p>
+          <p class="mt-4 max-w-[62ch] text-base leading-relaxed text-on-surface-variant">
+            From waterproof luxury vinyl plank and engineered hardwood to modular carpet tiles, 5 1/4 to 7 1/4 inch baseboards, coordinated interior refreshes, and heat-welded vinyl decking, we focus on doing the details right the first time without high-pressure retail sales tactics.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <Button href="/contact/" variant="primary" size="lg">
+              Request a Free Estimate
+            </Button>
+            <Button href="/projects/" variant="outline" size="lg">
+              See Real Work
+            </Button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-lg border border-outline-variant bg-surface-lowest p-2">
+            <Image
+              src={lucasWorking}
+              alt="Lucas Diniz Inácio operating a laser-guided mitre saw to cut oak flooring boards"
+              width={600}
+              height={800}
+              loading="eager"
+              fetchpriority="high"
+              class="aspect-[3/4] w-full rounded-sm object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </Container>
+  </SectionBand>
+
+  <TrustBar />
+
+  <SectionBand tone="white">
+    <Container>
+      <h2 class="font-display text-3xl font-bold uppercase text-primary">
+        How We Work on Every Project
+      </h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {
+          principles.map((item) => (
+            <div class="rounded-lg border border-outline-variant bg-surface p-6">
+              <h3 class="font-display text-2xl font-semibold uppercase text-primary">
+                {item.title}
+              </h3>
+              <p class="mt-2 text-base leading-relaxed text-on-surface-variant">{item.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </Container>
+  </SectionBand>
+
+  <SectionBand tone="low">
+    <Container class="max-w-3xl">
+      <h2 class="font-display text-3xl font-bold uppercase text-primary">
+        WorkSafeBC Safe Renovation Commitment
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-on-surface-variant">
+        In British Columbia, WorkSafeBC OHS Regulation Section 20.112 requires a hazardous materials survey by a qualified person before renovating or disturbing building materials such as older sheet vinyl, vinyl tiles, mastics, or drywall joint compound, regardless of the year a home was built.
+      </p>
+      <p class="mt-3 text-base leading-relaxed text-on-surface-variant">
+        {SITE.brandName} follows safe work protocols strictly and does not perform dedicated asbestos abatement. When testing is required or suspected hazardous materials are encountered, work pauses safely until a qualified professional or licensed abatement contractor provides written clearance.
+      </p>
+    </Container>
+  </SectionBand>
+
+  <CtaBand />
+</BaseLayout>

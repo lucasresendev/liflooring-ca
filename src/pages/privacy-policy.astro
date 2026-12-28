@@ -1,0 +1,104 @@
+---
+import Container from '../components/ui/Container.astro';
+import SectionBand from '../components/ui/SectionBand.astro';
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Privacy Policy', href: '/privacy-policy/' },
+];
+---
+
+<BaseLayout
+  title="Privacy Policy (BC PIPA) | L&I Flooring Services"
+  description="How L&I Flooring Services collects, uses, protects, and retains personal information under British Columbia's Personal Information Protection Act (BC PIPA)."
+  breadcrumbs={breadcrumbs}
+>
+  <SectionBand tone="linen" class="py-12 sm:py-16">
+    <Container class="max-w-3xl">
+      <h1 class="font-display text-4xl font-bold uppercase text-primary sm:text-5xl">
+        Privacy Policy
+      </h1>
+      <p class="mt-3 font-mono text-sm text-on-surface-variant">
+        Effective Date: December 28, 2026 | British Columbia PIPA Compliance
+      </p>
+
+      <div class="mt-8 space-y-8 text-base leading-relaxed text-on-surface-variant">
+        <section>
+          <h2 class="font-display text-2xl font-semibold uppercase text-primary">
+            1. Overview and Privacy Officer
+          </h2>
+          <p class="mt-2">
+            {SITE.brandName} (West Kelowna, BC) respects your privacy and handles personal information in accordance with British Columbia's Personal Information Protection Act (BC PIPA) and Canada's Anti-Spam Legislation (CASL).
+          </p>
+          <p class="mt-2">
+            <strong>Privacy Officer:</strong> {SITE.legalFounder} ({SITE.brandName})
+            <br />
+            <strong>Email:</strong>
+            {' '}
+            <a href={`mailto:${SITE.privacyEmail}`} class="text-secondary underline">
+              {SITE.privacyEmail}
+            </a>
+            <br />
+            <strong>Phone:</strong>
+            {' '}
+            <a href={SITE.phoneHref} class="font-mono text-primary underline">
+              {SITE.phoneDisplay}
+            </a>
+            <br />
+            <strong>Location:</strong> {SITE.city}, {SITE.province} {SITE.postalCode}, Canada
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-2xl font-semibold uppercase text-primary">
+            2. Information We Collect and Purpose
+          </h2>
+          <p class="mt-2">
+            When you submit an estimate request, call, or text us, we collect only the information needed to respond to your inquiry, schedule your free in-home measure, bring requested flooring samples, and prepare a written estimate: your name, phone number, email address (optional), city or neighbourhood, selected sample preferences, and project notes.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-2xl font-semibold uppercase text-primary">
+            3. Interior Project Photos and Portfolio Privacy
+          </h2>
+          <p class="mt-2">
+            If you choose to text or share photos of your rooms for estimating purposes, please keep people, family portraits, and personal documents out of frame. Customer photos sent for quoting are used solely to prepare your estimate and are never published online without separate written permission. Published portfolio entries display only city and general neighbourhood names, never street addresses or homeowner last names, and all published images are stripped of EXIF and GPS metadata during site compilation.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-2xl font-semibold uppercase text-primary">
+            4. Service Providers and Cross-Border Processing
+          </h2>
+          <p class="mt-2">
+            We host this website on Cloudflare Workers and use Cloudflare Turnstile for spam prevention and Resend (when enabled) for transactional estimate delivery. Some technical infrastructure or email delivery servers operated by these providers may process data outside Canada, including in the United States, subject to standard contractual and technical security safeguards.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-2xl font-semibold uppercase text-primary">
+            5. Analytics, Cookies, and CASL Communications
+          </h2>
+          <p class="mt-2">
+            This website uses privacy-first, cookie-less performance telemetry (Cloudflare Web Analytics) without cross-site advertising trackers. Responses to your estimate request are strictly transactional. We do not add your contact details to promotional mailing lists without your separate, explicit opt-in consent.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-2xl font-semibold uppercase text-primary">
+            6. Retention, Access, and Complaints
+          </h2>
+          <p class="mt-2">
+            Personal information used to make a decision affecting an individual or to honour our 1-Year Written Workmanship Warranty is retained for at least one year (or longer where required for tax and accounting records) and securely destroyed when no longer required. Estimate-only inquiries and non-converted media are purged periodically (within 90 days for temporary uploads).
+          </p>
+          <p class="mt-2">
+            You may request access to, correction of, or withdrawal of consent for your personal information at any time by contacting our Privacy Officer. If you have an unresolved privacy concern, you may contact the Office of the Information and Privacy Commissioner for British Columbia (OIPC BC) at oipc.bc.ca or PO Box 9038 Stn. Prov. Govt., Victoria, BC V8W 9A4.
+          </p>
+        </section>
+      </div>
+    </Container>
+  </SectionBand>
+</BaseLayout>

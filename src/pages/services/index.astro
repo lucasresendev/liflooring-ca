@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import CtaBand from '../../components/sections/CtaBand.astro';
+import ProcessSteps from '../../components/sections/ProcessSteps.astro';
+import TrustBar from '../../components/sections/TrustBar.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Container from '../../components/ui/Container.astro';
+import SectionBand from '../../components/ui/SectionBand.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+];
+---
+
+<BaseLayout
+  title="Flooring, Trim, and Decking Services | L&I Flooring Services"
+  description="Explore luxury vinyl plank, engineered hardwood, laminate, carpet tile, baseboards, turnkey interior refreshes, and waterproof vinyl decking in Kelowna and West Kelowna."
+  breadcrumbs={breadcrumbs}
+>
+  <SectionBand tone="linen" class="py-12 sm:py-16">
+    <Container>
+      <div class="max-w-3xl">
+        <Badge tone="teal">Central Okanagan Specialists</Badge>
+        <h1 class="mt-3 font-display text-4xl font-bold uppercase text-primary sm:text-5xl">
+          Flooring, Trim, Interior Refresh, and Vinyl Decking Services
+        </h1>
+        <p class="mt-4 text-lg leading-relaxed text-on-surface-variant">
+          Every project starts with a free in-home measure and mobile showroom visit across West Kelowna, Kelowna, Lake Country, and Peachland, backed by our 1-Year Written Workmanship Warranty.
+        </p>
+      </div>
+    </Container>
+  </SectionBand>
+
+  <TrustBar />
+
+  <SectionBand tone="white">
+    <Container>
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {
+          services.map((service) => (
+            <Card class="flex flex-col overflow-hidden hover:border-primary">
+              <Image
+                src={service.data.heroImage}
+                alt={service.data.heroAlt}
+                width={640}
+                height={400}
+                loading="lazy"
+                class="aspect-[16/10] w-full object-cover"
+              />
+              <div class="flex flex-1 flex-col p-6">
+                <Badge tone="green" class="w-fit">{service.data.badge}</Badge>
+                <h2 class="mt-3 font-display text-2xl font-semibold uppercase text-primary">
+                  <a href={`/services/${service.id}/`} class="hover:text-secondary hover:underline">
+                    {service.data.title}
+                  </a>
+                </h2>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-on-surface-variant">
+                  {service.data.answerFirst}
+                </p>
+                <div class="mt-5 pt-4 border-t border-outline-variant/60">
+                  <Button href={`/services/${service.id}/`} variant="outline" class="w-full">
+                    View {service.data.shortTitle} Details
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          ))
+        }
+      </div>
+    </Container>
+  </SectionBand>
+
+  <SectionBand tone="low">
+    <Container>
+      <h2 class="font-display text-3xl font-bold uppercase text-primary sm:text-4xl">
+        What to Expect From Estimate to Final Walkthrough
+      </h2>
+      <div class="mt-8">
+        <ProcessSteps />
+      </div>
+    </Container>
+  </SectionBand>
+
+  <CtaBand />
+</BaseLayout>

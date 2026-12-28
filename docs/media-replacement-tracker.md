@@ -1,8 +1,8 @@
 # Media Replacement Tracker
 
-Tracks every photographic asset used across `liflooring.ca`, distinguishing verified real craftsmanship photographs by Lucas Diniz Inácio from temporary royalty-free commercial stock placeholders (Unsplash / Pexels).
+Tracks every photographic asset used across `liflooring.ca`, distinguishing verified real craftsmanship photographs by Lucas Diniz Inácio from temporary royalty-free commercial stock placeholders (Pexels / Unsplash).
 
-> **Legal Policy:** Never copy or hotlink copyrighted photos from suppliers or retailers (Home Depot, Prosol, local competitors) without written authorization. All temporary placeholders must carry an explicit commercial royalty-free licence and be stored locally in `src/assets/photos/stock/` for compile-time Sharp optimization.
+> **Legal Policy:** Never copy or hotlink copyrighted photos from suppliers or retailers (Home Depot, Prosol, local competitors) without written authorization. All temporary placeholders carry an explicit commercial royalty-free licence and are stored locally under `src/assets/photos/stock/` for compile-time Sharp optimization and EXIF stripping.
 
 ## Real Project Photography (Lucas Diniz Inácio)
 
@@ -17,15 +17,18 @@ Tracks every photographic asset used across `liflooring.ca`, distinguishing veri
 | `src/assets/photos/real/lvp-stairs-entry.jpg` | `680 x 510` | Compressed (card-bounded) | Finished LVP staircase to entry; request original. |
 | `src/assets/photos/real/lvp-stairs-top-view.jpg` | `680 x 510` | Compressed (card-bounded) | Top-down view of finished LVP stairs; request original. |
 
-## Temporary Commercial Stock Placeholders (Populated in Sprint 2)
+## Temporary Commercial Stock Placeholders (Verified HTTP 200, Local Compile-Time)
 
-| Slot | Target Path | Source / Licence | Swap Priority |
-| :--- | :--- | :--- | :--- |
-| Home Hero (wide horizontal) | `src/assets/photos/stock/hero-living-room.jpg` | Pending Sprint 2 curation | High (replace with Lucas's clean horizontal hero shot) |
-| Vinyl Plank Service | `src/assets/photos/stock/service-vinyl-plank.jpg` | Pending Sprint 2 curation | Medium |
-| Hardwood and Laminate Service | `src/assets/photos/stock/service-hardwood.jpg` | Pending Sprint 2 curation | Medium |
-| Carpet Tile Service | `src/assets/photos/stock/service-carpet-tile.jpg` | Pending Sprint 2 curation | Medium |
-| Baseboards and Trim Service | `src/assets/photos/stock/service-baseboards-trim.jpg` | Pending Sprint 2 curation | Medium |
-| Interior Refresh and Painting | `src/assets/photos/stock/service-interior-refresh.jpg` | Pending Sprint 2 curation | Medium |
-| Waterproof Vinyl Decking | `src/assets/photos/stock/service-vinyl-decking.jpg` | Pending Sprint 2 curation | High (replace with real Okanagan deck job) |
-| Physical Sample Kit | `src/assets/photos/stock/samples-*.jpg` | Pending Sprint 2 curation | High (replace once Lucas acquires physical sample boards) |
+| Asset Path | Photographer | Source URL | Licence | Swap Priority |
+| :--- | :--- | :--- | :--- | :--- |
+| `src/assets/photos/stock/hero-living-room.jpg` | Max Vakhtbovych | https://www.pexels.com/photo/7746039/ | Pexels License | High (replace with Lucas's clean horizontal hero shot) |
+| `src/assets/photos/stock/service-vinyl-plank.jpg` | Max Vakhtbovych | https://www.pexels.com/photo/7746029/ | Pexels License | Medium |
+| `src/assets/photos/stock/service-hardwood.jpg` | Pexels Contributor | https://www.pexels.com/photo/36178801/ | Pexels License | Medium |
+| `src/assets/photos/stock/service-carpet-tile.jpg` | Mike van Schoonderwalt | https://www.pexels.com/photo/5511130/ | Pexels License | Medium |
+| `src/assets/photos/stock/service-baseboards-trim.jpg` | Designecologist | https://www.pexels.com/photo/15226296/ | Pexels License | Medium |
+| `src/assets/photos/stock/service-interior-refresh.jpg` | Curtis Adams | https://www.pexels.com/photo/3935327/ | Pexels License | Medium |
+| `src/assets/photos/stock/service-vinyl-decking.jpg` | Arthur Shuraev | https://www.pexels.com/photo/19402460/ | Pexels License | High (replace with real Okanagan deck job) |
+| `src/assets/photos/stock/sample-white-oak.jpg` | simon | https://unsplash.com/photos/1140ab367200 | Unsplash License | High (replace with physical showroom board) |
+| `src/assets/photos/stock/sample-honey-oak.jpg` | Digital Buggu | https://www.pexels.com/photo/326862/ | Pexels License | High (replace with physical showroom board) |
+| `src/assets/photos/stock/sample-warm-greige.jpg` | MILO TEXTURES | https://www.pexels.com/photo/2768391/ | Pexels License | High (replace with physical showroom board) |
+| `src/assets/photos/stock/sample-chestnut.jpg` | Pexels Contributor | https://www.pexels.com/photo/131664/ | Pexels License | High (replace with physical showroom board) |

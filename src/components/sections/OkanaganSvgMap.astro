@@ -38,165 +38,308 @@ const cityCards = [
 const isActive = (name: string) => activeCity === name;
 ---
 
-<div class="grid items-center gap-8 lg:grid-cols-12">
+<div class="okanagan-map-scope grid items-center gap-8 lg:grid-cols-12">
   <div class="lg:col-span-5">
-    <div class="rounded-lg border border-outline-variant bg-surface-lowest p-4">
+    <div class="craft-brackets rounded-lg border border-outline-variant bg-surface-lowest p-4">
       <svg
-        viewBox="0 0 440 440"
+        viewBox="0 0 460 460"
         class="h-auto w-full"
         role="group"
-        aria-label="Interactive service area map of Okanagan Lake showing Lake Country, Kelowna, West Kelowna, and Peachland"
+        aria-label="Interactive Central Okanagan map showing Kalamalka Lake, Wood Lake, Okanagan Lake, Knox Mountain, Mount Boucherie, Pincushion Mountain, and service hubs in Lake Country, Kelowna, West Kelowna, and Peachland"
       >
-        <rect width="440" height="440" rx="6" fill="#FAF8F4" />
-        <!-- Okanagan Lake stylized silhouette -->
+        <rect width="460" height="460" rx="6" fill="#FAF8F4" />
+
+        <!-- Kalamalka Lake (south tip) -->
         <path
-          d="M214 24 C200 65, 206 110, 196 155 C188 190, 174 220, 180 265 C185 305, 164 348, 150 412 L192 412 C206 355, 222 310, 218 265 C214 220, 230 188, 238 148 C246 108, 250 65, 256 24 Z"
-          fill="#E6F0F3"
+          d="M318 8 C312 22, 306 34, 314 48 C326 52, 344 46, 354 32 L364 8 Z"
+          fill="#DDECF1"
+          stroke="#023442"
+          stroke-opacity="0.24"
+          stroke-width="1.5"
+        />
+        <text
+          x="368"
+          y="26"
+          fill="#454F54"
+          font-family="var(--font-sans), sans-serif"
+          font-size="10"
+          font-style="italic"
+        >
+          Kalamalka Lake
+        </text>
+        <text
+          x="338"
+          y="56"
+          fill="#7C4D25"
+          font-family="var(--font-mono), monospace"
+          font-size="9.5"
+          font-weight="600"
+        >
+          Oyama Isthmus
+        </text>
+
+        <!-- Wood Lake -->
+        <ellipse
+          cx="316"
+          cy="92"
+          rx="20"
+          ry="29"
+          fill="#DDECF1"
+          stroke="#023442"
+          stroke-opacity="0.24"
+          stroke-width="1.5"
+        />
+        <text
+          x="342"
+          y="96"
+          fill="#454F54"
+          font-family="var(--font-sans), sans-serif"
+          font-size="10"
+          font-style="italic"
+        >
+          Wood Lake
+        </text>
+
+        <!-- Okanagan Lake silhouette -->
+        <path
+          d="M220 20 C206 66, 212 114, 202 162 C194 200, 178 232, 184 278 C189 320, 168 364, 154 426 L198 426 C212 368, 228 322, 224 278 C220 232, 236 198, 244 156 C252 112, 256 66, 262 20 Z"
+          fill="#DDECF1"
           stroke="#023442"
           stroke-opacity="0.25"
           stroke-width="2"
         />
-        <!-- Wood Lake -->
-        <ellipse cx="304" cy="78" rx="18" ry="28" fill="#E6F0F3" stroke="#023442" stroke-opacity="0.25" stroke-width="1.5" />
+        <text
+          x="208"
+          y="334"
+          text-anchor="middle"
+          transform="rotate(-76 208 334)"
+          fill="#023442"
+          fill-opacity="0.58"
+          font-family="var(--font-sans), sans-serif"
+          font-size="10.5"
+          font-weight="600"
+          letter-spacing="1.6"
+        >
+          OKANAGAN LAKE
+        </text>
+
+        <!-- Local Landmark: Knox Mountain (north of Kelowna) -->
+        <path d="M254 176 L264 162 L274 176 Z" fill="#023442" fill-opacity="0.16" stroke="#023442" stroke-opacity="0.45" stroke-width="1.2" />
+        <text
+          x="279"
+          y="174"
+          fill="#454F54"
+          font-family="var(--font-sans), sans-serif"
+          font-size="10"
+        >
+          Knox Mtn
+        </text>
+
+        <!-- Local Landmark: Mount Boucherie (West Kelowna) -->
+        <path d="M124 282 L136 266 L148 282 Z" fill="#023442" fill-opacity="0.16" stroke="#023442" stroke-opacity="0.45" stroke-width="1.2" />
+        <text
+          x="120"
+          y="296"
+          text-anchor="end"
+          fill="#454F54"
+          font-family="var(--font-sans), sans-serif"
+          font-size="10"
+        >
+          Mt. Boucherie
+        </text>
+
+        <!-- Local Landmark: Pincushion Mountain (Peachland) -->
+        <path d="M88 364 L100 348 L112 364 Z" fill="#023442" fill-opacity="0.16" stroke="#023442" stroke-opacity="0.45" stroke-width="1.2" />
+        <text
+          x="84"
+          y="376"
+          text-anchor="end"
+          fill="#454F54"
+          font-family="var(--font-sans), sans-serif"
+          font-size="10"
+        >
+          Pincushion Mtn
+        </text>
+
         <!-- Highway 97 corridor -->
         <path
-          d="M282 36 C268 104, 254 164, 240 206 L172 222 C146 254, 134 312, 128 378"
+          d="M288 32 C274 104, 260 166, 246 212 L176 228 C150 264, 138 324, 130 402"
           fill="none"
           stroke="#7C4D25"
-          stroke-width="2.5"
+          stroke-width="2.2"
           stroke-dasharray="6 5"
         />
-        <!-- W.R. Bennett Bridge -->
-        <line x1="180" y1="220" x2="232" y2="208" stroke="#023442" stroke-width="4" />
+        <!-- Highway 97C Okanagan Connector spur -->
+        <path
+          d="M138 332 L64 316"
+          fill="none"
+          stroke="#7C4D25"
+          stroke-width="1.8"
+          stroke-dasharray="4 4"
+        />
+        <text
+          x="60"
+          y="310"
+          fill="#7C4D25"
+          font-family="var(--font-mono), monospace"
+          font-size="9.5"
+          font-weight="600"
+        >
+          Hwy 97C
+        </text>
 
-        <!-- Lake Country -->
-        <a href="/service-areas/lake-country/">
+        <!-- W.R. Bennett Bridge (pure geographic cue) -->
+        <line x1="184" y1="226" x2="238" y2="214" stroke="#023442" stroke-width="3.5" />
+        <text
+          x="212"
+          y="206"
+          text-anchor="middle"
+          fill="#454F54"
+          font-family="var(--font-sans), sans-serif"
+          font-size="9"
+          style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 3px;"
+        >
+          Bennett Bridge
+        </text>
+
+        <!-- Lake Country Pin -->
+        <a href="/service-areas/lake-country/" data-city-pin="lake-country" class="map-pin">
           <title>Explore Lake Country Flooring Services</title>
-          <circle cx="272" cy="86" r={isActive('Lake Country') ? '11' : '9'} fill={isActive('Lake Country') ? '#006E2B' : '#023442'} />
-          <circle cx="272" cy="86" r="3.5" fill="#FFFFFF" />
+          <circle class="pin-ring" cx="278" cy="88" r="16" fill="#00A846" fill-opacity="0" />
+          <circle cx="278" cy="88" r={isActive('Lake Country') ? '11' : '9'} fill={isActive('Lake Country') ? '#006E2B' : '#023442'} />
+          <circle cx="278" cy="88" r="3.5" fill="#FFFFFF" />
           <text
-            x="254"
-            y="80"
+            x="260"
+            y="82"
             text-anchor="end"
             fill="#023442"
-            font-family="Oswald, sans-serif"
-            font-size="15"
+            font-family="var(--font-display), sans-serif"
+            font-size="15.5"
             font-weight="700"
             style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 4px;"
           >
             LAKE COUNTRY
           </text>
           <text
-            x="254"
-            y="96"
+            x="260"
+            y="98"
             text-anchor="end"
             fill="#454F54"
-            font-family="Open Sans, sans-serif"
-            font-size="11"
+            font-family="var(--font-sans), sans-serif"
+            font-size="11.5"
             style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 3px;"
           >
-            Winfield, Oyama, Carr's Landing
+            Winfield, Oyama, Lakestone
           </text>
         </a>
 
-        <!-- Kelowna -->
-        <a href="/service-areas/kelowna/">
+        <!-- Kelowna Pin -->
+        <a href="/service-areas/kelowna/" data-city-pin="kelowna" class="map-pin">
           <title>Explore Kelowna Flooring Services</title>
-          <circle cx="248" cy="206" r={isActive('Kelowna') ? '11' : '9'} fill={isActive('Kelowna') ? '#006E2B' : '#023442'} />
-          <circle cx="248" cy="206" r="3.5" fill="#FFFFFF" />
+          <circle class="pin-ring" cx="256" cy="214" r="16" fill="#00A846" fill-opacity="0" />
+          <circle cx="256" cy="214" r={isActive('Kelowna') ? '11' : '9'} fill={isActive('Kelowna') ? '#006E2B' : '#023442'} />
+          <circle cx="256" cy="214" r="3.5" fill="#FFFFFF" />
           <text
-            x="266"
-            y="202"
+            x="274"
+            y="210"
             fill="#023442"
-            font-family="Oswald, sans-serif"
-            font-size="15"
+            font-family="var(--font-display), sans-serif"
+            font-size="15.5"
             font-weight="700"
             style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 4px;"
           >
             KELOWNA
           </text>
           <text
-            x="266"
-            y="218"
+            x="274"
+            y="226"
             fill="#454F54"
-            font-family="Open Sans, sans-serif"
-            font-size="11"
+            font-family="var(--font-sans), sans-serif"
+            font-size="11.5"
             style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 3px;"
           >
-            Mission, Glenmore,
+            Mission, Pandosy,
           </text>
           <text
-            x="266"
-            y="232"
+            x="274"
+            y="241"
             fill="#454F54"
-            font-family="Open Sans, sans-serif"
-            font-size="11"
+            font-family="var(--font-sans), sans-serif"
+            font-size="11.5"
             style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 3px;"
           >
-            Rutland, Wilden
+            Glenmore, Rutland
           </text>
         </a>
 
-        <!-- West Kelowna -->
-        <a href="/service-areas/west-kelowna/">
+        <!-- West Kelowna Pin -->
+        <a href="/service-areas/west-kelowna/" data-city-pin="west-kelowna" class="map-pin">
           <title>Explore West Kelowna Flooring Services</title>
-          <circle cx="164" cy="236" r={isActive('West Kelowna') ? '11' : '9'} fill={isActive('West Kelowna') ? '#006E2B' : '#023442'} />
-          <circle cx="164" cy="236" r="3.5" fill="#FFFFFF" />
+          <circle class="pin-ring" cx="168" cy="242" r="16" fill="#00A846" fill-opacity="0" />
+          <circle cx="168" cy="242" r={isActive('West Kelowna') ? '11' : '9'} fill={isActive('West Kelowna') ? '#006E2B' : '#023442'} />
+          <circle cx="168" cy="242" r="3.5" fill="#FFFFFF" />
           <text
-            x="148"
-            y="232"
+            x="150"
+            y="238"
             text-anchor="end"
             fill="#023442"
             font-family="var(--font-display), sans-serif"
-            font-size="15"
+            font-size="15.5"
             font-weight="700"
             style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 4px;"
           >
             WEST KELOWNA
           </text>
           <text
-            x="148"
-            y="248"
+            x="150"
+            y="254"
             text-anchor="end"
             fill="#454F54"
             font-family="var(--font-sans), sans-serif"
-            font-size="11"
+            font-size="11.5"
             style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 3px;"
           >
             Westbank, Shannon Lake
           </text>
         </a>
 
-        <!-- Peachland -->
-        <a href="/service-areas/peachland/">
+        <!-- Peachland Pin -->
+        <a href="/service-areas/peachland/" data-city-pin="peachland" class="map-pin">
           <title>Explore Peachland Flooring Services</title>
-          <circle cx="132" cy="356" r={isActive('Peachland') ? '11' : '9'} fill={isActive('Peachland') ? '#006E2B' : '#023442'} />
-          <circle cx="132" cy="356" r="3.5" fill="#FFFFFF" />
+          <circle class="pin-ring" cx="136" cy="368" r="16" fill="#00A846" fill-opacity="0" />
+          <circle cx="136" cy="368" r={isActive('Peachland') ? '11' : '9'} fill={isActive('Peachland') ? '#006E2B' : '#023442'} />
+          <circle cx="136" cy="368" r="3.5" fill="#FFFFFF" />
           <text
-            x="150"
-            y="352"
+            x="154"
+            y="364"
             fill="#023442"
-            font-family="Oswald, sans-serif"
-            font-size="15"
+            font-family="var(--font-display), sans-serif"
+            font-size="15.5"
             font-weight="700"
             style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 4px;"
           >
             PEACHLAND
           </text>
           <text
-            x="150"
-            y="368"
+            x="154"
+            y="380"
             fill="#454F54"
-            font-family="Open Sans, sans-serif"
-            font-size="11"
+            font-family="var(--font-sans), sans-serif"
+            font-size="11.5"
             style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 3px;"
           >
-            Beach Ave, Ponderosa, Trepanier
+            Beach Ave, Ponderosa, Antlers Beach
           </text>
         </a>
 
         <!-- Legend -->
-        <text x="18" y="424" fill="#454F54" font-family="Source Code Pro, monospace" font-size="10.5">
+        <text
+          x="18"
+          y="444"
+          fill="#454F54"
+          font-family="var(--font-mono), monospace"
+          font-size="10.5"
+        >
           HWY 97 CORRIDOR | CENTRAL OKANAGAN, BC
         </text>
       </svg>
@@ -211,6 +354,7 @@ const isActive = (name: string) => activeCity === name;
           return (
             <a
               href={`/service-areas/${city.slug}/`}
+              data-city-card={city.slug}
               aria-current={current ? 'page' : undefined}
               class:list={[
                 'group flex flex-col justify-between rounded-lg border p-5 transition-colors duration-150',
@@ -232,7 +376,7 @@ const isActive = (name: string) => activeCity === name;
                   {city.summary}
                 </p>
               </div>
-              <span class="mt-4 inline-flex min-h-10 items-center gap-1.5 font-display text-sm font-semibold uppercase tracking-[0.04em] text-secondary group-hover:underline">
+              <span class="mt-4 inline-flex min-h-12 items-center gap-1.5 font-display text-sm font-semibold uppercase tracking-[0.04em] text-secondary group-hover:underline">
                 <span>Explore {city.name}</span>
                 <ArrowIcon />
               </span>
@@ -242,13 +386,60 @@ const isActive = (name: string) => activeCity === name;
       }
     </div>
     <p class="mt-4 text-sm text-on-surface-variant">
-      Questions about your specific neighbourhood? Call or text
+      Questions about your specific neighbourhood? Call
       {' '}
       <a href={SITE.phoneHref} class="font-mono font-semibold whitespace-nowrap text-primary underline">
         {SITE.phoneDisplay}
       </a>
       {' '}
-      for prompt scheduling.
+      to book your free in-home measure.
     </p>
   </div>
 </div>
+
+<style>
+  .map-pin {
+    cursor: pointer;
+  }
+
+  .map-pin:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 4px;
+  }
+
+  .pin-ring {
+    transition: fill-opacity 180ms ease-out;
+  }
+
+  .map-pin:hover .pin-ring,
+  .map-pin:focus-visible .pin-ring {
+    fill-opacity: 0.28;
+  }
+
+  .okanagan-map-scope:has([data-city-card='kelowna']:is(:hover, :focus-visible))
+    [data-city-pin='kelowna']
+    .pin-ring,
+  .okanagan-map-scope:has([data-city-card='west-kelowna']:is(:hover, :focus-visible))
+    [data-city-pin='west-kelowna']
+    .pin-ring,
+  .okanagan-map-scope:has([data-city-card='lake-country']:is(:hover, :focus-visible))
+    [data-city-pin='lake-country']
+    .pin-ring,
+  .okanagan-map-scope:has([data-city-card='peachland']:is(:hover, :focus-visible))
+    [data-city-pin='peachland']
+    .pin-ring {
+    fill-opacity: 0.34;
+  }
+
+  .okanagan-map-scope:has([data-city-pin='kelowna']:is(:hover, :focus-visible))
+    [data-city-card='kelowna'],
+  .okanagan-map-scope:has([data-city-pin='west-kelowna']:is(:hover, :focus-visible))
+    [data-city-card='west-kelowna'],
+  .okanagan-map-scope:has([data-city-pin='lake-country']:is(:hover, :focus-visible))
+    [data-city-card='lake-country'],
+  .okanagan-map-scope:has([data-city-pin='peachland']:is(:hover, :focus-visible))
+    [data-city-card='peachland'] {
+    border-color: var(--color-secondary);
+    background-color: color-mix(in srgb, var(--color-secondary-container) 45%, white);
+  }
+</style>

@@ -19,12 +19,12 @@ const { heading = 'Frequently Asked Questions', items } = Astro.props;
   <div class="mt-6 divide-y divide-outline-variant rounded-lg border border-outline-variant bg-surface-lowest">
     {
       items.map((item) => (
-        <details class="group p-5 sm:p-6">
+        <details class="group p-5 transition-colors duration-150 open:bg-surface/40 sm:p-6">
           <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-primary">
             <span class="text-base sm:text-lg">{item.question}</span>
             <span
               aria-hidden="true"
-              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-outline-variant font-mono text-lg text-primary transition-transform duration-150 group-open:rotate-45"
+              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-outline font-mono text-lg text-primary transition-transform duration-150 group-open:rotate-45 group-open:border-secondary group-open:text-secondary motion-reduce:transition-none"
             >
               +
             </span>

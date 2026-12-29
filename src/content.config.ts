@@ -76,10 +76,27 @@ const samples = defineCollection({
       ]),
       categoryLabel: z.string().min(3),
       tone: z.string().min(3),
+      toneGroup: z.enum(['light', 'natural', 'warm', 'dark', 'cool-stone']),
+      swatchHex: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
       wearSpec: z.string().min(3),
+      finishLabel: z.string().min(3),
+      plankFormat: z.string().min(3),
       waterproof: z.boolean().default(false),
       petFriendly: z.boolean().default(true),
+      strataFriendly: z.boolean().default(false),
       mobilityFriendly: z.boolean().default(false),
+      rooms: z
+        .array(
+          z.enum([
+            'main-floor',
+            'kitchen-bath',
+            'basement',
+            'condo-strata',
+            'home-office',
+            'sundeck',
+          ]),
+        )
+        .min(1),
       vocLabel: z.string().min(3),
       summary: z.string().min(30).max(180),
       photo: image(),

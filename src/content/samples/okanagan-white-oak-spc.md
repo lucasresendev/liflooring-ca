@@ -3,10 +3,16 @@ name: "Okanagan White Oak SPC"
 category: "lvp-floating"
 categoryLabel: "Floating SPC Vinyl Plank"
 tone: "Natural White Oak (Matte)"
-wearSpec: "20 mil Wear Layer | 100% Waterproof"
+toneGroup: "light"
+swatchHex: "#D8C6AD"
+wearSpec: "6.5 mm SPC + IXPE Pad | 20 mil | IIC 72"
+finishLabel: "Embossed-in-Register Matte"
+plankFormat: "7 in x 48 in Wide Plank"
 waterproof: true
 petFriendly: true
+strataFriendly: true
 mobilityFriendly: false
+rooms: ["main-floor", "kitchen-bath", "basement", "condo-strata"]
 vocLabel: "FloorScore / GREENGUARD Gold"
 summary: "Wide-plank matte white oak tone with rigid stone-polymer core and attached acoustic pad, built for busy main floors, kitchens, and walkout basements."
 photo: "../../assets/photos/stock/sample-white-oak.jpg"

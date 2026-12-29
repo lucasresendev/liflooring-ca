@@ -8,7 +8,8 @@ Tracks every photographic asset used across the site, distinguishing verified re
 
 | Asset Path | Resolution | Status | Notes / Action |
 | :--- | :--- | :--- | :--- |
-| `src/assets/photos/real/lucas-mitre-saw.jpg` | `1199 x 1600` | Production-ready (portrait) | Featured in `/about/` and Home craftsmanship section. Request friendly front-facing portrait for `/about/`. |
+| `src/assets/photos/real/lucas-founder-portrait.jpg` | `1200 x 1200` | Production-ready (portrait) | Front-facing portrait of Lucas Diniz Inácio on `/about/`, `/contact/` sidebar, and Home craftsmanship card. |
+| `src/assets/photos/real/lucas-mitre-saw.jpg` | `1199 x 1600` | Production-ready (workshop) | Featured in `/about/` and Home craftsmanship section. |
 | `src/assets/photos/real/oak-stairs-finished.jpg` | `382 x 510` | Low-res (card-bounded) | Mitred stair landing; constrained container prevents blurring; request uncompressed original. |
 | `src/assets/photos/real/hardwood-nailer-install.jpg` | `382 x 510` | Low-res (card-bounded) | Mid-install hardwood with pneumatic nailer; request original. |
 | `src/assets/photos/real/lvp-open-living.jpg` | `680 x 510` | Compressed (card-bounded) | Light oak LVP open living room; request original. |
@@ -32,3 +33,15 @@ Tracks every photographic asset used across the site, distinguishing verified re
 | `src/assets/photos/stock/sample-honey-oak.jpg` | `1920 x 1080` | Pexels `326862` (Pexels License) | High (replace with physical showroom board) |
 | `src/assets/photos/stock/sample-warm-greige.jpg` | `1600 x 900` | Pexels `368754` (Pexels License) | High (replace with physical showroom board) |
 | `src/assets/photos/stock/sample-chestnut.jpg` | `1600 x 899` | Unsplash `photo-1792787425736-e15d4202ab6b` (Unsplash License) | High (replace with physical showroom board) |
+| `src/assets/photos/stock/sample-honey-driftwood.jpg` | `1600 x 927` | Unsplash `photo-1737091956698-b28bbcf338d6` (Unsplash License, Maria Kovalets) | High (replace with physical showroom board) |
+| `src/assets/photos/stock/sample-warm-limestone.jpg` | `1600 x 1067` | Unsplash `photo-1788204997096-e47f1ca20e4b` (Unsplash License, Pawel Czerwinski) | High (replace with physical showroom board) |
+| `src/assets/photos/stock/sample-smoked-walnut.jpg` | `1600 x 1067` | Unsplash `photo-1690983322335-ddb0eca0229e` (Unsplash License, Sergey Kotenev) | High (replace with physical showroom board) |
+| `src/assets/photos/stock/sample-coastal-sand-oak.jpg` | `1600 x 1200` | Unsplash `photo-1675783453128-cdb7ffad8595` (Unsplash License, Ali Gorjinejad) | High (replace with physical showroom board) |
+| `src/assets/photos/stock/sample-charcoal-ash.jpg` | `1600 x 1067` | Unsplash `photo-1690983321303-f510e0575644` (Unsplash License, Sergey Kotenev) | High (replace with physical showroom board) |
+| `src/assets/photos/stock/sample-raw-european-oak.jpg` | `1600 x 1067` | Unsplash `photo-1737100907308-67f6b49ba15f` (Unsplash License, Maria Kovalets) | High (replace with physical showroom board) |
+| `src/assets/photos/stock/sample-canadian-maple.jpg` | `1600 x 1067` | Unsplash `photo-1737043832810-04d0c4d9a305` (Unsplash License, Maria Kovalets) | High (replace with physical showroom board) |
+| `src/assets/photos/stock/sample-saddle-hickory.jpg` | `1600 x 1067` | Unsplash `photo-1597113366853-fea190b6cd82` (Unsplash License, Andrey Haimin) | High (replace with physical showroom board) |
+| `src/assets/photos/stock/sample-blonde-oak-laminate.jpg` | `1600 x 1067` | Unsplash `photo-1605367615038-4e3f139fa991` (Unsplash License, MeSSrro) | High (replace with physical showroom board) |
+| `src/assets/photos/stock/sample-fumed-espresso-laminate.jpg` | `1600 x 997` | Unsplash `photo-1690983324075-11a43439505d` (Unsplash License, Sergey Kotenev) | High (replace with physical showroom board) |
+| `src/assets/photos/stock/sample-warm-oatmeal-carpet.jpg` | `1600 x 900` | Unsplash `photo-1763928801168-c4801758c5d0` (Unsplash License, Logan Voss) | High (replace with physical showroom board) |
+| `src/assets/photos/stock/sample-desert-sand-deck.jpg` | `1600 x 1067` | Unsplash `photo-1636477889313-a8f8e5f0779a` (Unsplash License, Gabriella Clare Marino) | High (replace with physical showroom board) |

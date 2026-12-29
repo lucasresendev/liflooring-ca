@@ -12,25 +12,41 @@ const rawSamples = (await getCollection('samples')).sort((a, b) => a.data.order 
 
 const samples: SampleItem[] = await Promise.all(
   rawSamples.map(async (entry) => {
-    const optimized = await getImage({
-      src: entry.data.photo,
-      width: 640,
-      height: 400,
-      format: 'webp',
-    });
+    const [cardAsset, largeAsset] = await Promise.all([
+      getImage({
+        src: entry.data.photo,
+        width: 640,
+        height: 400,
+        format: 'webp',
+      }),
+      getImage({
+        src: entry.data.photo,
+        width: 1200,
+        height: 750,
+        format: 'webp',
+      }),
+    ]);
+
     return {
       id: entry.id,
       name: entry.data.name,
       category: entry.data.category,
       categoryLabel: entry.data.categoryLabel,
       tone: entry.data.tone,
+      toneGroup: entry.data.toneGroup,
+      swatchHex: entry.data.swatchHex,
       wearSpec: entry.data.wearSpec,
+      finishLabel: entry.data.finishLabel,
+      plankFormat: entry.data.plankFormat,
       waterproof: entry.data.waterproof,
       petFriendly: entry.data.petFriendly,
+      strataFriendly: entry.data.strataFriendly,
       mobilityFriendly: entry.data.mobilityFriendly,
+      rooms: entry.data.rooms,
       vocLabel: entry.data.vocLabel,
       summary: entry.data.summary,
-      imageUrl: optimized.src,
+      imageUrl: cardAsset.src,
+      largeImageUrl: largeAsset.src,
       alt: entry.data.alt,
       isRepresentativePhoto: entry.data.isRepresentativePhoto,
     };
@@ -46,25 +62,25 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title="Free In-Home Flooring Samples Kelowna | L&I Flooring Services"
-  description="Browse luxury vinyl plank, engineered hardwood, laminate, carpet tile, and vinyl decking styles. Select up to 5 samples and we bring them to your home for free."
+  title="Free In-Home Flooring Samples Okanagan | L&I Flooring"
+  description="Browse 18 curated luxury vinyl plank, engineered hardwood, laminate, carpet tile, and vinyl decking styles. Pick up to 5 samples and view them at home for free."
   breadcrumbs={breadcrumbs}
   hideMobileBar
 >
   <SectionBand tone="linen" class="py-8 sm:py-14">
     <Container>
       <div class="max-w-3xl">
-        <Badge tone="green">Okanagan Mobile Showroom</Badge>
+        <Badge tone="green">Okanagan Mobile Showroom | 18 Curated Styles</Badge>
         <h1 class="mt-3 font-display text-3xl font-bold uppercase text-primary sm:text-5xl">
           Pick Your Free In-Home Flooring Samples
         </h1>
         <p class="mt-3 text-base leading-relaxed text-on-surface-variant sm:text-lg">
-          Select up to 5 flooring styles below and we will bring physical sample boards directly to your living room across West Kelowna, Kelowna, Lake Country, and Peachland for a free measure and quote.
+          Filter by flooring type, colour tone, or household needs, compare favourites side by side, and select up to 5 styles. Lucas brings physical sample boards directly to your home across Kelowna, West Kelowna, Lake Country, and Peachland during your free measure.
         </p>
         {
           hasRepresentativePhotos && (
             <p class="mt-3 rounded-sm border border-outline-variant bg-surface-lowest px-4 py-2.5 text-sm text-on-surface-variant">
-              <strong>Preview Note:</strong> Photos represent popular Okanagan tones and finishes. Exact colour and grain texture are always confirmed with physical boards under your home's natural light.
+              <strong>Preview Note:</strong> Swatch photos represent popular Okanagan tones and textures. Exact colour and sheen are always confirmed with physical boards under your home's real daylight.
             </p>
           )
         }
@@ -79,7 +95,7 @@ const breadcrumbs = [
   </SectionBand>
 
   <CtaBand
-    heading="Need Help Choosing the Right Core or Wear Layer?"
-    description="Tell us about your rooms, pets, or strata requirements and we will bring curated sample boards matched to your home."
+    heading="Not Sure Which Core or Wear Layer Fits Your Home?"
+    description="Tell us about your rooms, dogs, concrete basement, or condo strata bylaws and Lucas will bring curated sample boards matched to your space for free."
   />
 </BaseLayout>

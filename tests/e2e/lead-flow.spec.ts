@@ -103,6 +103,40 @@ test('Mobile header Call button fades out and becomes inert when MobileActionBar
   await expect(headerCall).toHaveAttribute('inert', '');
 });
 
+test('Samples showroom renders 18 styles, lighting preview, grain lightbox, and side-by-side comparator', async ({
+  page,
+}) => {
+  await page.goto('/samples/', { waitUntil: 'networkidle' });
+
+  const allTab = page.getByRole('button', { name: 'All Styles (18)' });
+  await allTab.scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-hydrated="true"]').first()).toBeVisible();
+  await expect(allTab).toBeVisible();
+
+  // Switch lighting preview to Warm Evening 2700K
+  const warmBtn = page.getByRole('button', { name: 'Warm Evening 2700K' });
+  await warmBtn.click();
+  await expect(warmBtn).toHaveAttribute('aria-pressed', 'true');
+
+  // Open Inspect Grain modal dialog and close on Escape
+  await page.getByRole('button', { name: /^Inspect grain and specs for/i }).first().click();
+  await expect(page.locator('#inspect-dialog-title')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#inspect-dialog-title')).toBeHidden();
+
+  // Select 2 styles and open Side-by-Side Comparator dialog
+  const addButtons = page.getByRole('button', { name: /^Add to Free Home Visit:/i });
+  await addButtons.nth(0).click();
+  await addButtons.nth(1).click();
+
+  const compareBtn = page.getByRole('button', { name: 'Compare Selected (2)' });
+  await expect(compareBtn).toBeVisible();
+  await compareBtn.click();
+  await expect(page.locator('#compare-dialog-title')).toContainText('Compare Your 2 Selected Styles');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#compare-dialog-title')).toBeHidden();
+});
+
 test('Project detail page switches photos via single-click accessible controls (WCAG 2.2 SC 2.5.7)', async ({
   page,
 }) => {

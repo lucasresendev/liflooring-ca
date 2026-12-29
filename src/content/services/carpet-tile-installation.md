@@ -1,8 +1,8 @@
 ---
 title: "Modular Carpet Tile Installation"
 shortTitle: "Carpet Tile"
-seoTitle: "Carpet Tile Installation Kelowna and West Kelowna | L&I"
-description: "Modular carpet tile installation for basements, home offices, rental suites, and commercial rooms across West Kelowna, Kelowna, Lake Country, and Peachland."
+seoTitle: "Carpet Tile Installation Central Okanagan | L&I Flooring"
+description: "Modular carpet tile installation for basements, home offices, rental suites, and commercial spaces across Kelowna, West Kelowna, Lake Country, and Peachland."
 serviceType: "Carpet Installation"
 order: 3
 badge: "Single-Tile Swap"
@@ -30,16 +30,14 @@ useCases:
   - "Rental suites and property turnovers where keeping one spare box from the original dye lot makes spot repairs economical."
 worksafeNote: "Existing glued broadloom, tile mastics, or underlayment adhesives must be evaluated under WorkSafeBC OHS Regulation s. 20.112 before removal, regardless of the property's age."
 faqs:
-  - question: "Can I really replace a single stained carpet tile later?"
-    answer: "Yes. Because we install modular tiles using releasable pressure-sensitive adhesive, you can gently lift a stained or damaged square and press a spare tile from the same batch into place. Keeping one extra box on hand makes future touch-ups effortless."
-  - question: "Are carpet tiles and adhesives safe for indoor air quality?"
-    answer: "We work with carpet tile lines and pressure-sensitive adhesives carrying CRI Green Label Plus certification for very low VOC emissions, keeping indoor air fresh in tightly sealed basements, bedrooms, and office spaces."
-  - question: "Do carpet tiles curl or shift in Kelowna's dry winter air?"
-    answer: "Acclimating tiles on site for 48 to 72 hours and applying a full-spread, dimensionally stable PSA adhesive over a clean, dry subfloor keeps edges flat and seams tight through Okanagan humidity swings."
+  - question: "How easy is it to swap a single stained carpet tile later?"
+    answer: "Very straightforward. Because modular tiles are bonded with releasable pressure-sensitive adhesive, you can peel up a stained square, rinse or replace it with a spare tile from the same batch, and press it right back down without calling an installer."
+  - question: "Are carpet tiles and adhesives safe for indoor air quality in basements?"
+    answer: "Yes. We install CRI Green Label Plus certified carpet tiles and solvent-free acrylic PSA adhesives with very low VOC emissions, keeping air clean in bedrooms, basements, and home offices."
   - question: "How do carpet tiles compare with wall-to-wall broadloom carpet?"
-    answer: "Broadloom gives a plush look in quiet bedrooms, while modular carpet tiles excel in durability, low waste in irregular rooms, easy rolling under desk chairs or mobility aids, and fast single-square spot repairs."
-  - question: "Which layout patterns work best for homes and offices?"
-    answer: "Monolithic layouts look closest to seamless carpet, while quarter-turn or ashlar brick-staggered patterns conceal seams cleanly in high-traffic hallways, basements, and offices. We review your layout pattern before starting."
+    answer: "Traditional broadloom offers deep plush pile for quiet bedrooms, whereas modular carpet tiles win on basement practicality, far less installation waste, easy rolling under desk chairs or walkers, and fast single-tile spot replacements."
+  - question: "Which layout patterns look best in homes and offices?"
+    answer: "Monolithic layouts look closest to seamless wall-to-wall carpet, while quarter-turn or ashlar brick-staggered patterns conceal seams nicely in busy basements, rec rooms, and commercial suites. We plan the pattern together before starting."
 ---
 
 ## Smart Comfort Over Concrete Basements and Commercial Spaces

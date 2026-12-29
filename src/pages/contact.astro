@@ -20,7 +20,7 @@ const breadcrumbs = [
 
 <BaseLayout
   title="Request a Free Flooring Estimate | L&I Flooring Services"
-  description="Book your free in-home flooring estimate and mobile showroom visit in West Kelowna, Kelowna, Lake Country, or Peachland, BC. Call or text +1 236-338-3694."
+  description="Book your free in-home flooring measure and sample visit across Kelowna, West Kelowna, Lake Country, and Peachland, BC. Call +1 236-338-3694."
   breadcrumbs={breadcrumbs}
   hideMobileBar
 >
@@ -32,7 +32,7 @@ const breadcrumbs = [
           Request a Free In-Home Estimate
         </h1>
         <p class="mt-3 text-base leading-relaxed text-on-surface-variant sm:text-lg">
-          Tell us about your flooring, baseboard, interior refresh, or vinyl decking project. We bring physical samples to your home across West Kelowna, Kelowna, Lake Country, and Peachland with a clear written quote.
+          Tell us about your flooring, baseboard, interior refresh, strata condo, or vinyl decking project. Lucas visits in person for free across Kelowna, West Kelowna, Lake Country, and Peachland with full-size samples and a clear written quote.
         </p>
       </div>
     </Container>
@@ -53,40 +53,33 @@ const breadcrumbs = [
         <aside class="space-y-6 lg:col-span-5">
           <div class="rounded-lg border border-outline-variant bg-surface-lowest p-6">
             <h2 class="font-display text-2xl font-bold uppercase text-primary">
-              Prefer Direct Call or Text?
+              Why We Always Measure in Person (Free)
             </h2>
             <p class="mt-2 text-sm leading-relaxed text-on-surface-variant">
-              Speak directly with Lucas or text room photos and a quick walkthrough video straight from your phone for fast guidance.
+              We do not guess prices from photos. Lucas visits your home personally at no cost to inspect subfloor flatness, doorways, and stairs, bring real flooring samples for your lighting, and prepare an accurate written estimate.
             </p>
             <div class="mt-5 flex flex-col gap-3">
               <Button href={SITE.phoneHref} variant="primary" class="w-full whitespace-nowrap">
                 Call {SITE.phoneDisplay}
               </Button>
               <Button href={SITE.smsHref} variant="secondary" class="w-full whitespace-nowrap">
-                Text Photos or Video
+                Text to Schedule a Visit
               </Button>
             </div>
-            <p class="mt-3 text-xs text-on-surface-variant">
-              Privacy reminder: please keep people, family photos, and personal documents out of frame when texting room photos.
-            </p>
           </div>
 
           <div class="rounded-lg border border-outline-variant bg-surface-lowest p-6">
-            <h3 class="font-display text-xl font-semibold uppercase text-primary">
+            <h2 class="font-display text-xl font-semibold uppercase text-primary">
               Service Coverage and Credentials
-            </h3>
+            </h2>
             <dl class="mt-3 space-y-2.5 text-sm text-on-surface-variant">
               <div>
                 <dt class="font-semibold text-primary">Service Areas</dt>
-                <dd>West Kelowna, Kelowna, Lake Country, and Peachland, BC</dd>
+                <dd>Kelowna, West Kelowna, Lake Country, and Peachland, BC</dd>
               </div>
               <div>
                 <dt class="font-semibold text-primary">Hours</dt>
                 <dd>{SITE.businessHours}</dd>
-              </div>
-              <div>
-                <dt class="font-semibold text-primary">Base Location</dt>
-                <dd class="font-mono">{SITE.city}, {SITE.province} {SITE.postalCode}</dd>
               </div>
               <div>
                 <dt class="font-semibold text-primary">Email</dt>

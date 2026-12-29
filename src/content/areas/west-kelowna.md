@@ -1,59 +1,57 @@
 ---
 city: "West Kelowna"
 seoTitle: "Flooring Installation West Kelowna, BC | L&I Flooring"
-description: "Locally based flooring installation and mobile showroom in West Kelowna, BC. Serving Shannon Lake, Lakeview Heights, Glenrosa, and WFN lands."
-order: 1
-tagline: "Locally based in West Kelowna with zero W.R. Bennett Bridge surcharge"
+description: "In-home flooring showroom and installation in West Kelowna and Westbank, BC. Serving Shannon Lake, Lakeview Heights, Glenrosa, Goats Peak, and WFN lands."
+order: 2
+tagline: "In-home flooring samples and installation across West Kelowna and Westbank"
 heroImage: "../../assets/photos/stock/hero-living-room.jpg"
 heroAlt: "Bright modern West Kelowna living room with wide-plank oak flooring and crisp white walls"
-answerFirst: "Based right in West Kelowna, we bring curated flooring samples directly to your living room across Shannon Lake, Lakeview Heights, Glenrosa, Rose Valley, and Westbank First Nation lands. Every vinyl plank, hardwood, laminate, trim, and vinyl decking project includes a free written estimate, WorkSafeBC and CGL protection, and our 1-Year Written Workmanship Warranty."
+answerFirst: "We bring full-size flooring samples directly into homes across West Kelowna and Westbank, from Shannon Lake, Lakeview Heights, and Glenrosa to Goats Peak, Rose Valley, and Westbank First Nation communities. Every vinyl plank, engineered hardwood, laminate, trim, and vinyl decking project starts with a free in-home measure and written quote backed by our 1-Year Written Workmanship Warranty."
 neighbourhoods:
-  - name: "Westbank Centre"
-    context: "Commercial hub and walkable residences including ranchers, condos, and updated family homes."
-  - name: "Lakeview Heights"
-    context: "Boucherie Road hillside homes with expansive lake-view windows and walkout basement suites."
+  - name: "Westbank and Westbank Centre"
+    context: "Walkable residential streets, ranchers, low-rise condos, and updated family homes around the Westbank core."
+  - name: "Lakeview Heights and Mission Hill"
+    context: "Boucherie benchland and vineyard-slope homes with expansive lake-view windows and walkout suites."
+  - name: "Boucherie Centre and Mount Boucherie"
+    context: "Established central hillside and mixed-use pockets surrounding West Kelowna's volcanic landmark."
   - name: "Shannon Lake"
-    context: "Established family subdivisions surrounding Shannon Lake Golf Course with split-levels and walkouts."
+    context: "Family subdivisions surrounding Shannon Lake Golf Course with split-levels, staircases, and walkout basements."
   - name: "Glenrosa"
-    context: "Larger residential lots and 1980s to 1990s ranchers frequently upgraded with modern LVP and 5 1/4 inch baseboards."
+    context: "Larger residential lots and 1980s to 1990s ranchers frequently upgraded with waterproof LVP and 5 1/4 inch baseboards."
   - name: "Rose Valley"
-    context: "Hillside nature homes adjacent to Rose Valley Regional Park with bright open-concept main floors."
+    context: "Hillside homes bordering Rose Valley Regional Park with bright open-concept main floors."
   - name: "Smith Creek"
     context: "Quiet hillside family streets with active outdoor and pet-friendly households."
   - name: "Tallus Ridge"
-    context: "Modern master-planned hillside homes featuring open living areas and poured concrete walkout slabs."
-  - name: "West Kelowna Estates"
-    context: "Established hillside neighbourhoods minutes from the W.R. Bennett Bridge."
-  - name: "South Boucherie and Gellatly Bay"
-    context: "Waterfront and lake-view homes exposed to summer beach sand, moisture, and strong afternoon glare."
-  - name: "Casa Loma"
-    context: "Lakeside enclave beside the west side of the bridge with panoramic glazing and view sundecks."
-communitiesNote: "We regularly serve homeowners across Westbank First Nation (WFN) leasehold developments (Tsinstikeptum IR No. 9 and No. 10) as well as 55+ and adult-oriented communities including Canyon Ridge, The Pointe on Gellatly Bay, Sage Creek, and The Vintage."
+    context: "Master-planned hillside builds featuring open great rooms and poured concrete walkout slabs."
+  - name: "South Boucherie, Gellatly Bay, and Goats Peak"
+    context: "Waterfront and upper-bench view homes dealing with beach grit, lakefront moisture, and afternoon glare."
+  - name: "West Kelowna Estates and Casa Loma"
+    context: "Lakeside and hillside neighbourhoods with panoramic glazing and sun-exposed view sundecks."
+communitiesNote: "We work regularly across Westbank First Nation (WFN) leasehold communities (Tsinstikeptum IR No. 9 and No. 10), including Sonoma Pines, Canyon Ridge, Sage Creek, The Vintage, and The Pointe on Gellatly Bay."
 climateInsights:
-  - "Forced-air winter heating in West Kelowna regularly pulls indoor relative humidity below 25 percent, making dimensionally stable engineered hardwood and rigid-core SPC vinyl plank far less prone to winter gapping than wide solid timber."
-  - "Lakeside homes along Gellatly Bay and Casa Loma deal with sandy beach traffic and lakefront moisture, favouring 20 mil wear layers, waterproof LVP, and clean door transitions."
-  - "Walkout basements carved into sloped lots in Lakeview Heights, Rose Valley, and Tallus Ridge sit over poured concrete slabs that benefit from moisture-checked waterproof vinyl plank or modular carpet tiles."
-  - "South- and east-facing West Kelowna view decks experience intense summer UV and winter freeze-thaw cycles, requiring 60 to 68 mil heat-welded PVC vinyl decking for lasting waterproofing."
-logisticsNote: "Because L&I Flooring Services operates directly out of West Kelowna (V4T 2J3), local homeowners enjoy fast estimate scheduling, zero W.R. Bennett Bridge travel surcharges, and consistent single-crew accountability from sample selection to final baseboard cleanup."
+  - "Forced-air winter heating in West Kelowna routinely pulls indoor humidity below 25 percent, making cross-ply engineered hardwood and rigid-core SPC vinyl plank far less prone to winter gapping than solid timber."
+  - "Lakeside homes near Gellatly Bay and Casa Loma bring sandy beach traffic indoors, favouring 20 mil scratch-resistant wear layers and flush doorway transitions."
+  - "Walkout basements carved into sloped lots in Lakeview Heights, Rose Valley, Goats Peak, and Tallus Ridge rest on poured concrete slabs that suit moisture-checked waterproof LVP or modular carpet tile."
+  - "East- and south-facing view decks around Mount Boucherie endure intense summer UV and winter freeze-thaw cycles, calling for 60 to 68 mil heat-welded PVC vinyl decking."
+logisticsNote: "Skip driving across the valley to compare small chips under fluorescent retail lights. We bring curated sample boards directly to your home, measure every room accurately in person, and leave you with a clear itemized quote."
 faqs:
-  - question: "Do you charge a bridge fee or travel surcharge in West Kelowna?"
-    answer: "No. We are based right in West Kelowna, so there is never a W.R. Bennett Bridge surcharge or extra travel fee anywhere from Glenrosa to Casa Loma. We bring our mobile showroom directly to your door for a free on-site measure."
-  - question: "Which flooring holds up best in West Kelowna's dry winter air?"
-    answer: "Engineered hardwood and rigid-core luxury vinyl plank outperform solid hardwood when indoor winter humidity drops below 25 percent. Engineered cross-ply cores resist seasonal shrinkage and gapping, while waterproof LVP handles concrete walkout slabs in Shannon Lake and Rose Valley cleanly."
   - question: "Do you install flooring in Westbank First Nation (WFN) leasehold and 55+ communities?"
-    answer: "Yes. We regularly install flooring, baseboards, and transitions in WFN leasehold townhomes and manufactured homes as well as Canyon Ridge, Sage Creek, and The Pointe on Gellatly Bay, carrying active WorkSafeBC, CGL, and Okanagan ICBL documentation."
-  - question: "Can you handle walkout basement slabs in hillside areas like Tallus Ridge?"
-    answer: "Yes. Walkout basements in Tallus Ridge, Lakeview Heights, and Smith Creek commonly rest on concrete slabs. We verify subfloor readiness before installation, recommend waterproof vinyl plank or modular carpet tile, and fit neat patio-door transitions."
-  - question: "What warranty covers flooring installed in West Kelowna?"
-    answer: "Every West Kelowna installation is backed by our 1-Year Written Workmanship Warranty covering fitting, transitions, and finished moulding, alongside strict adherence to manufacturer acclimation and installation standards."
+    answer: "Yes. We regularly install flooring, baseboards, and low-profile transitions in Sonoma Pines, Canyon Ridge, Sage Creek, The Vintage, and The Pointe on Gellatly Bay, supplying WorkSafeBC, CGL insurance, and Okanagan ICBL documentation before work starts."
+  - question: "What works best on concrete walkout basements in Tallus Ridge or Rose Valley?"
+    answer: "Poured concrete walkout slabs benefit from 100% waterproof rigid-core LVP over a moisture-checked substrate, or warm modular carpet tile when you want softer acoustics and thermal comfort underfoot. During our free visit we check slab flatness and patio-door heights before recommending a product."
+  - question: "How do I keep new hardwood or trim from gapping during dry Westside winters?"
+    answer: "Choose cross-ply engineered hardwood instead of wide solid wood, allow 48 to 72 hours of in-room acclimation, and ask for hand-coped inside baseboard corners. Keeping indoor humidity around 35 to 45 percent during winter heating protects tight seams year-round."
+  - question: "Can you upgrade dated 1990s Glenrosa ranchers with new floors and tall baseboards together?"
+    answer: "Yes. Removing old carpet or worn linoleum, installing continuous LVP or engineered oak across the main floor, and finishing rooms with 5 1/4 inch coped baseboards and painted trim is one of our most common single-level projects."
 ---
 
-## Local Flooring and Finish Carpentry Built Around West Kelowna Homes
+## Flooring and Finish Carpentry Shaped Around West Kelowna Homes
 
-West Kelowna's housing stock spans everything from 1980s ranchers in Glenrosa and lakeside residences in Casa Loma to newer walkout hillside builds in Tallus Ridge and active-adult townhomes on Westbank First Nation lands. Every property type brings distinct subfloor, lighting, and trim considerations.
+West Kelowna and Westbank cover everything from 1980s ranchers in Glenrosa and lakeside homes along Gellatly Bay to modern hillside walkouts in Tallus Ridge, Goats Peak, and Sonoma Pines. Each style brings different subfloor conditions, window exposure, and trim profiles.
 
-Instead of driving across the bridge to browse crowded showrooms under harsh overhead fluorescents, our mobile showroom brings curated vinyl plank, engineered hardwood, laminate, and carpet tile samples directly into your West Kelowna living room. You see exact colours beside your kitchen cabinets, wall paint, and Okanagan lake light before committing to a single box.
+Instead of guessing from tiny showroom swatches under harsh store lighting, we bring full-size vinyl plank, engineered hardwood, laminate, and carpet tile samples straight to your living room. Seeing planks beside your actual kitchen cabinetry, wall paint, and lake light takes the guesswork out of choosing a colour.
 
-## Full-Scope Convenience Under One Local Schedule
+## One Accountable Installer From Free Measure to Final Walkthrough
 
-Whether you are replacing tired basement carpet in Shannon Lake, upgrading builder-grade trim to crisp 5 1/4 inch coped baseboards in Lakeview Heights, coordinating flooring and interior painting together in Westbank Centre, or replacing a weathered vinyl sundeck overlooking Gellatly Bay, you work with one accountable local specialist from initial measure to final sweep.
+Whether you are replacing walkout basement carpet in Shannon Lake, updating baseboards in Lakeview Heights, refreshing walls and floors together in Westbank Centre, or replacing a weathered sundeck overlooking Mount Boucherie, you work directly with Lucas from the initial free visit to final cleanup.

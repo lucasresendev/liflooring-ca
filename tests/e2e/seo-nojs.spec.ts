@@ -5,9 +5,14 @@ test.use({ javaScriptEnabled: false });
 const SITE_ORIGIN = (process.env.PUBLIC_SITE_URL || 'https://example.ca').replace(/\/+$/, '');
 
 const CORE_ROUTES = [
-  { path: '/', expectedH1: 'West Kelowna', expectFaq: true },
+  { path: '/', expectedH1: 'Central Okanagan', expectFaq: true },
   { path: '/services/', expectedH1: 'Services', expectFaq: false },
   { path: '/services/vinyl-plank-flooring/', expectedH1: 'Luxury Vinyl Plank', expectFaq: true },
+  {
+    path: '/services/condo-strata-flooring/',
+    expectedH1: 'Condo and Strata',
+    expectFaq: true,
+  },
   {
     path: '/services/vinyl-decking-replacement/',
     expectedH1: 'Waterproof Vinyl Decking',
@@ -93,6 +98,7 @@ test('robots.txt and sitemap-index.xml return HTTP 200 with all core routes', as
   const sitemapUrls = await request.get('/sitemap-0.xml');
   expect(sitemapUrls.status()).toBe(200);
   const xml = await sitemapUrls.text();
+  expect(xml).toContain(`${SITE_ORIGIN}/services/condo-strata-flooring/`);
   expect(xml).toContain(`${SITE_ORIGIN}/services/vinyl-decking-replacement/`);
   expect(xml).toContain(`${SITE_ORIGIN}/service-areas/west-kelowna/`);
   expect(xml).toContain(`${SITE_ORIGIN}/samples/`);

@@ -2,7 +2,7 @@
 title: "Baseboards, Door, and Window Trim Installation"
 shortTitle: "Baseboards and Trim"
 seoTitle: "Baseboard and Trim Installation Kelowna | L&I Flooring"
-description: "Modern 5 1/4 to 7 1/4 inch baseboards, coped inside corners, door casings, and window trim in West Kelowna, Kelowna, Lake Country, and Peachland."
+description: "Modern 5 1/4 to 7 1/4 inch baseboards, coped inside corners, door casings, and window trim across Kelowna, West Kelowna, Lake Country, and Peachland."
 serviceType: "Finish Carpentry"
 order: 4
 badge: "Coped Inside Corners"
@@ -38,8 +38,8 @@ faqs:
     answer: "Not always. When we remove old trim and install fresh baseboards after your new floor goes down, the baseboard itself typically covers the expansion gap for a clean modern look. Shoe moulding is useful when keeping existing baseboards or addressing uneven subfloors."
   - question: "Is painting included with baseboard installation?"
     answer: "Standard trim installation covers cutting, fastening, setting nails, filling fastener holes, and caulking top seams ready for paint. If you want final priming and topcoat painting handled together, bundle it with our Turnkey Interior Refresh service."
-  - question: "Can you install new door and window trim without replacing my floors?"
-    answer: "Yes. We install standalone baseboard, door casing, and window trim upgrades across West Kelowna, Kelowna, Lake Country, and Peachland, as well as full-home trim packages paired with new flooring."
+  - question: "Can you upgrade door and window trim without replacing my floors?"
+    answer: "Yes. We handle standalone baseboard, door casing, and window trim upgrades across the Central Okanagan, as well as full trim packages paired with new flooring."
 ---
 
 ## Architectural Detail That Makes New Floors Look Finished

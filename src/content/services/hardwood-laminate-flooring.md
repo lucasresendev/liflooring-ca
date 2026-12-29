@@ -2,7 +2,7 @@
 title: "Engineered Hardwood and Laminate Flooring"
 shortTitle: "Hardwood and Laminate"
 seoTitle: "Engineered Hardwood and Laminate Kelowna | L&I Flooring"
-description: "Engineered hardwood and AC4/AC5 laminate flooring installation tailored for the dry Okanagan climate in West Kelowna, Kelowna, Lake Country, and Peachland."
+description: "Engineered hardwood and AC4/AC5 laminate flooring installation tailored for the dry Okanagan climate across Kelowna, West Kelowna, Lake Country, and Peachland."
 serviceType: "Flooring Installation"
 order: 2
 badge: "Okanagan Climate Fit"
@@ -30,22 +30,20 @@ useCases:
   - "Strata condominiums requiring verified acoustic membranes to comply with building IIC bylaws."
 worksafeNote: "Before removing existing glued hardwood, ceramic tile, or sheet flooring, WorkSafeBC OHS Regulation s. 20.112 requires a hazardous materials assessment regardless of the building's construction year."
 faqs:
-  - question: "Why is engineered hardwood preferred over solid hardwood in Kelowna?"
-    answer: "Kelowna swings from hot, dry summers to heated winter interiors where indoor relative humidity often drops below 25 percent. Engineered hardwood uses a cross-layered core that resists seasonal shrinkage, gapping, and cupping far better than wide-plank solid lumber."
-  - question: "What is the difference between AC3, AC4, and AC5 laminate?"
-    answer: "AC ratings measure resistance to abrasion, impact, and staining. AC3 fits quiet bedrooms, AC4 is ideal for active Okanagan kitchens and hallways, and AC5 is rated for heavy commercial wear, delivering maximum surface scratch resistance for busy families."
-  - question: "How long do hardwood and laminate need to acclimate before installation?"
-    answer: "Plan for at least 48 to 72 hours of in-room acclimation with your heating or cooling running at normal living temperatures. Allowing wood and HDF cores to balance with your home's moisture levels keeps seams tight after installation."
-  - question: "Can laminate be installed in wet bathrooms or damp basements?"
-    answer: "Standard laminate has a compressed fibreboard core that can swell if standing water enters seams. Even water-resistant laminate lines are not fully waterproof like SPC vinyl. Wipe spills promptly, or select waterproof LVP for damp basements and full bathrooms."
-  - question: "How do you protect manufacturer warranties during installation?"
-    answer: "We follow each manufacturer's acclimation timeline, moisture tolerance, expansion gap, and fastening specification closely, and we back our own labour with a 1-Year Written Workmanship Warranty."
+  - question: "Why does engineered hardwood hold up better than solid wood in the Okanagan?"
+    answer: "Our four-season climate swings from hot, dry summers to heated winter interiors where indoor humidity often drops below 25 percent. Engineered hardwood bonds a real wood wear layer over a cross-layered core that resists winter shrinkage, gapping, and cupping far better than wide-plank solid timber."
+  - question: "Which laminate rating stands up to large dogs and busy hallways?"
+    answer: "Look for a 12 mm AC4 or AC5 laminate with an embossed matte finish. AC4 handles busy family main floors reliably, while AC5 delivers commercial-grade surface scratch resistance against dog claws, kids' toys, and heavy chair traffic."
+  - question: "How long do hardwood and laminate boxes need to acclimate before install?"
+    answer: "Plan on 48 to 72 hours inside your climate-controlled living space before installation starts. Letting wood and high-density fibreboard cores adjust to your home's actual moisture levels keeps joints tight after we finish."
+  - question: "Can water-resistant laminate go in bathrooms or walkout basements?"
+    answer: "Even modern water-resistant laminate relies on a compressed fibreboard core that can swell if standing water sits in seams or rises through damp concrete. Wipe splashes promptly in kitchens, or choose 100% waterproof LVP for full bathrooms and concrete walkout basements."
 ---
 
-## Built for Dry Okanagan Winters and Bright Sunlit Rooms
+## Built for Dry Okanagan Winters, Pets, and Bright Rooms
 
-Interior forced-air heating in West Kelowna, Kelowna, and Lake Country routinely pulls indoor humidity below 25% between November and March. Selecting engineered hardwood with a cross-ply core, or high-density AC4/AC5 laminate over the proper underlayment, prevents seasonal movement headaches while giving your home natural, matte wide-plank character.
+Interior forced-air heating across the Central Okanagan routinely pulls indoor humidity below 25% between November and March. Choosing cross-ply engineered oak or maple, or high-density AC4/AC5 laminate over the right underlayment, prevents seasonal movement while giving your home natural wide-plank warmth. Wire-brushed matte finishes also disguise everyday dog claw marks and lakeside dust far better than high-gloss wood.
 
 ## Precision Transitions and Stair Finishes
 
-We align plank direction with your room's natural daylight and finish every doorway, vent, and staircase cleanly with matching flush stair nosings, reducers, and baseboards.
+We align plank direction with your room's natural daylight and finish every doorway, vent, and staircase cleanly with matching flush stair nosings, reducers, and hand-coped baseboards.

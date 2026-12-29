@@ -65,7 +65,7 @@ test('Selected samples persist via sessionStorage across navigation without quer
   await expect(page.getByText('Samples to bring to your home (1):')).toBeVisible();
 });
 
-test('Mobile popover navigation drawer opens, marks active page, and closes on Escape', async ({
+test('Mobile modal navigation drawer opens, marks active page, and closes on Escape', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -80,6 +80,27 @@ test('Mobile popover navigation drawer opens, marks active page, and closes on E
 
   await page.keyboard.press('Escape');
   await expect(drawer).toBeHidden();
+});
+
+test('Mobile header Call button fades out and becomes inert when MobileActionBar appears', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+
+  const headerCall = page.locator('[data-header-mobile-call]');
+  const bottomBar = page.locator('[data-mobile-action-bar]');
+
+  // At top of Home (Hero CTA visible), bottom bar is hidden/inert and top Call is active
+  await expect(bottomBar).toHaveAttribute('data-visible', 'false');
+  await expect(headerCall).not.toHaveAttribute('inert', '');
+
+  // Scroll well past the Hero CTA
+  await page.evaluate(() => window.scrollTo(0, 1200));
+
+  await expect(bottomBar).toHaveAttribute('data-visible', 'true');
+  await expect(page.locator('html')).toHaveAttribute('data-mobile-bar-visible', 'true');
+  await expect(headerCall).toHaveAttribute('inert', '');
 });
 
 test('Project detail page switches photos via single-click accessible controls (WCAG 2.2 SC 2.5.7)', async ({

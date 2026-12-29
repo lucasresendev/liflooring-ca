@@ -17,24 +17,24 @@ const navLinks = [
 ---
 
 <div class="hidden bg-primary text-on-primary lg:block">
-  <Container class="flex items-center justify-between gap-6 py-2 text-sm">
+  <Container class="flex items-center justify-between gap-6 py-1.5 text-sm">
     <p class="m-0 font-normal text-on-primary/95">
-      Serving West Kelowna, Kelowna, Lake Country, and Peachland, BC
+      Serving Kelowna, West Kelowna, Lake Country, and Peachland, BC
     </p>
     <div class="flex items-center gap-4 font-mono text-sm">
       <a
         href={SITE.phoneHref}
-        class="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap font-medium text-on-primary underline-offset-4 hover:underline"
+        class="inline-flex min-h-12 items-center gap-1.5 whitespace-nowrap font-medium text-on-primary underline-offset-4 hover:underline"
       >
         <span>Call</span>
         <span>{SITE.phoneDisplay}</span>
       </a>
       <span aria-hidden="true" class="text-on-primary/40">|</span>
       <a
-        href={SITE.smsHref}
-        class="inline-flex min-h-9 items-center whitespace-nowrap font-medium text-on-primary underline-offset-4 hover:underline"
+        href="/contact/"
+        class="inline-flex min-h-12 items-center whitespace-nowrap font-medium text-on-primary underline-offset-4 hover:underline"
       >
-        Text Us
+        Free In-Home Measure
       </a>
     </div>
   </Container>
@@ -44,7 +44,7 @@ const navLinks = [
   <Container class="flex items-center justify-between gap-3 py-2 lg:py-3">
     <a
       href="/"
-      class="inline-flex min-h-11 shrink-0 items-center rounded-sm focus-visible:outline-offset-4"
+      class="inline-flex min-h-12 shrink-0 items-center rounded-sm focus-visible:outline-offset-4"
       aria-label={`${SITE.brandName} Home`}
     >
       <Image
@@ -52,6 +52,7 @@ const navLinks = [
         alt={SITE.brandName}
         width={154}
         height={70}
+        densities={[1, 2]}
         loading="eager"
         decoding="sync"
         class="h-10 w-auto sm:h-11 lg:h-12"
@@ -89,16 +90,18 @@ const navLinks = [
     <div class="flex items-center gap-2 lg:hidden">
       <a
         href={SITE.phoneHref}
-        class="inline-flex min-h-12 items-center rounded-sm border border-outline-variant bg-surface px-3 font-mono text-xs font-semibold whitespace-nowrap text-primary hover:border-primary"
+        data-header-mobile-call
+        class="inline-flex min-h-12 items-center rounded-sm border border-outline bg-surface px-3.5 font-mono text-xs font-semibold whitespace-nowrap text-primary hover:border-primary active:scale-[0.97] motion-reduce:active:scale-100"
       >
         Call
       </a>
       <button
         type="button"
-        popovertarget="mobile-nav"
-        popovertargetaction="toggle"
+        data-mobile-nav-open
+        aria-haspopup="dialog"
         aria-controls="mobile-nav"
-        class="inline-flex min-h-12 min-w-12 cursor-pointer items-center gap-2 rounded-sm border border-primary bg-surface-lowest px-3.5 font-display text-sm font-semibold uppercase tracking-[0.04em] text-primary hover:bg-primary-container"
+        aria-expanded="false"
+        class="inline-flex min-h-12 min-w-12 cursor-pointer items-center gap-2 rounded-sm border border-primary bg-surface-lowest px-3.5 font-display text-sm font-semibold uppercase tracking-[0.04em] text-primary hover:bg-primary-container active:scale-[0.97] motion-reduce:active:scale-100"
       >
         <svg
           aria-hidden="true"
@@ -115,18 +118,17 @@ const navLinks = [
   </Container>
 </header>
 
-<div
+<dialog
   id="mobile-nav"
-  popover="auto"
-  class="fixed inset-y-0 right-0 left-auto m-0 h-dvh w-full max-w-xs border-l border-outline-variant bg-surface-lowest p-5 text-on-surface shadow-2xl"
+  aria-label="Mobile navigation"
+  class="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-full max-w-xs border-0 border-l border-outline-variant bg-surface-lowest p-5 text-on-surface shadow-2xl"
 >
   <div class="flex items-center justify-between border-b border-outline-variant pb-4">
     <span class="font-display text-lg font-bold uppercase text-primary">{SITE.brandName}</span>
     <button
       type="button"
-      popovertarget="mobile-nav"
-      popovertargetaction="hide"
-      class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-sm border border-outline-variant bg-surface px-3 font-display text-sm font-semibold uppercase text-primary hover:border-primary"
+      data-mobile-nav-close
+      class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-sm border border-outline bg-surface px-3 font-display text-sm font-semibold uppercase text-primary hover:border-primary"
     >
       Close
     </button>
@@ -156,7 +158,7 @@ const navLinks = [
 
   <div class="mt-6 space-y-3 border-t border-outline-variant pt-5">
     <p class="m-0 text-xs leading-relaxed text-on-surface-variant">
-      Serving West Kelowna, Kelowna, Lake Country, and Peachland, BC
+      Serving Kelowna, West Kelowna, Lake Country, and Peachland, BC
     </p>
     <a
       href={SITE.phoneHref}
@@ -168,4 +170,37 @@ const navLinks = [
       Request Free Estimate
     </Button>
   </div>
-</div>
+</dialog>
+
+<script>
+  const drawer = document.querySelector<HTMLDialogElement>('#mobile-nav');
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-mobile-nav-open]');
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-mobile-nav-close]');
+
+  if (drawer && openBtn) {
+    const syncExpanded = (isOpen: boolean) => {
+      openBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    };
+
+    openBtn.addEventListener('click', () => {
+      if (!drawer.open) {
+        drawer.showModal();
+        syncExpanded(true);
+      }
+    });
+
+    closeBtn?.addEventListener('click', () => {
+      drawer.close();
+    });
+
+    drawer.addEventListener('click', (event) => {
+      if (event.target === drawer) {
+        drawer.close();
+      }
+    });
+
+    drawer.addEventListener('close', () => {
+      syncExpanded(false);
+    });
+  }
+</script>

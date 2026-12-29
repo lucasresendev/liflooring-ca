@@ -18,7 +18,7 @@ const {
 } = Astro.props;
 
 const baseClasses =
-  'inline-flex items-center justify-center gap-2 rounded-sm font-display font-semibold uppercase tracking-[0.04em] transition-colors duration-150 ease-out min-h-12 cursor-pointer text-center no-underline';
+  'inline-flex items-center justify-center gap-2 rounded-sm font-display font-semibold uppercase tracking-[0.04em] transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 min-h-12 cursor-pointer text-center no-underline';
 
 const sizeClasses: Record<NonNullable<Props['size']>, string> = {
   md: 'px-5 py-3 text-[0.95rem]',

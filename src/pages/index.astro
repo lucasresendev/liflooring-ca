@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import heroLivingRoom from '../assets/photos/stock/hero-living-room.jpg';
+import lucasPortrait from '../assets/photos/real/lucas-founder-portrait.jpg';
 import lucasWorking from '../assets/photos/real/lucas-mitre-saw.jpg';
 import CtaBand from '../components/sections/CtaBand.astro';
 import FaqList from '../components/sections/FaqList.astro';
@@ -84,7 +85,7 @@ const homeFaqs = [
         </div>
 
         <div class="lg:col-span-6">
-          <div class="overflow-hidden rounded-lg border border-outline-variant bg-surface-lowest p-1.5 sm:p-2">
+          <div class="craft-brackets overflow-hidden rounded-lg border border-outline-variant bg-surface-lowest p-1.5 sm:p-2">
             <Image
               src={heroLivingRoom}
               alt="Bright modern living room with wide-plank oak flooring and crisp white walls"
@@ -226,7 +227,7 @@ const homeFaqs = [
     <Container>
       <div class="grid items-center gap-10 lg:grid-cols-12">
         <div class="lg:col-span-5">
-          <div class="overflow-hidden rounded-lg border border-outline-variant bg-surface-lowest p-2">
+          <div class="craft-brackets overflow-hidden rounded-lg border border-outline-variant bg-surface-lowest p-2">
             <Image
               src={lucasWorking}
               alt="Lucas Diniz Inácio cutting precision hardwood planks on a laser-guided mitre saw"
@@ -235,6 +236,24 @@ const homeFaqs = [
               loading="lazy"
               class="aspect-[3/4] w-full rounded-sm object-cover"
             />
+            <div class="mt-2 flex items-center gap-3 rounded-sm bg-surface p-3">
+              <Image
+                src={lucasPortrait}
+                alt="Portrait of Lucas Diniz Inácio, founder of L&I Flooring Services"
+                width={72}
+                height={72}
+                loading="lazy"
+                class="h-14 w-14 shrink-0 rounded-full border-2 border-brand-green object-cover"
+              />
+              <div>
+                <p class="m-0 font-display text-base font-bold uppercase text-primary">
+                  {SITE.legalFounder}
+                </p>
+                <p class="m-0 text-xs text-on-surface-variant">
+                  Founder and Lead Installer | WorkSafeBC and CGL Insured
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 

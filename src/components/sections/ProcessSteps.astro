@@ -2,24 +2,28 @@
 const steps = [
   {
     number: '01',
+    measure: '0 ft',
     title: 'Pick Your Styles or Call',
     description:
       'Choose up to 5 sample styles online or call us to book a convenient day for your free in-home visit.',
   },
   {
     number: '02',
+    measure: 'Measure',
     title: 'Free In-Home Measure and Samples',
     description:
       'Lucas visits your home across Kelowna, West Kelowna, Lake Country, or Peachland with real sample boards, checks your subfloor in person, and provides a clear written quote.',
   },
   {
     number: '03',
+    measure: 'Install',
     title: 'Clean, Precision Installation',
     description:
       'Proper acclimation, careful subfloor preparation, accurate cuts, coped trim corners, protected walkways, and daily end-of-day cleanup.',
   },
   {
     number: '04',
+    measure: '1 Year',
     title: 'Final Walkthrough and 1-Year Warranty',
     description:
       'We inspect every transition, baseboard, and edge with you and back our labour with our 1-Year Written Workmanship Warranty.',
@@ -27,20 +31,27 @@ const steps = [
 ] as const;
 ---
 
-<ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-  {
-    steps.map((step) => (
-      <li class="rounded-lg border border-outline-variant bg-surface-lowest p-6">
-        <span class="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-primary font-mono text-sm font-semibold text-on-primary">
-          {step.number}
-        </span>
-        <h3 class="mt-4 font-display text-xl font-semibold uppercase text-primary">
-          {step.title}
-        </h3>
-        <p class="mt-2 text-sm leading-relaxed text-on-surface-variant">
-          {step.description}
-        </p>
-      </li>
-    ))
-  }
-</ol>
+<div class="tape-measure-rule pb-5">
+  <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+    {
+      steps.map((step) => (
+        <li class="craft-reveal group relative rounded-lg border border-outline-variant bg-surface-lowest p-6 transition-colors duration-150 hover:border-primary">
+          <div class="flex items-center justify-between gap-3">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-primary font-mono text-sm font-semibold text-on-primary transition-transform duration-150 group-hover:rotate-3 motion-reduce:transition-none motion-reduce:group-hover:rotate-0">
+              {step.number}
+            </span>
+            <span class="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-tertiary">
+              {step.measure}
+            </span>
+          </div>
+          <h3 class="mt-4 font-display text-xl font-semibold uppercase text-primary">
+            {step.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-on-surface-variant">
+            {step.description}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</div>

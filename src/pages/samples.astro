@@ -3,7 +3,6 @@ import { getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import SampleSelector, { type SampleItem } from '../components/islands/SampleSelector';
 import CtaBand from '../components/sections/CtaBand.astro';
-import TrustBar from '../components/sections/TrustBar.astro';
 import Badge from '../components/ui/Badge.astro';
 import Container from '../components/ui/Container.astro';
 import SectionBand from '../components/ui/SectionBand.astro';
@@ -38,6 +37,8 @@ const samples: SampleItem[] = await Promise.all(
   }),
 );
 
+const hasRepresentativePhotos = samples.some((s) => s.isRepresentativePhoto);
+
 const breadcrumbs = [
   { label: 'Home', href: '/' },
   { label: 'Samples', href: '/samples/' },
@@ -48,27 +49,30 @@ const breadcrumbs = [
   title="Free In-Home Flooring Samples Kelowna | L&I Flooring Services"
   description="Browse luxury vinyl plank, engineered hardwood, laminate, carpet tile, and vinyl decking styles. Select up to 5 samples and we bring them to your home for free."
   breadcrumbs={breadcrumbs}
+  hideMobileBar
 >
-  <SectionBand tone="linen" class="py-12 sm:py-16">
+  <SectionBand tone="linen" class="py-8 sm:py-14">
     <Container>
       <div class="max-w-3xl">
         <Badge tone="green">Okanagan Mobile Showroom</Badge>
-        <h1 class="mt-3 font-display text-4xl font-bold uppercase text-primary sm:text-5xl">
+        <h1 class="mt-3 font-display text-3xl font-bold uppercase text-primary sm:text-5xl">
           Pick Your Free In-Home Flooring Samples
         </h1>
-        <p class="mt-4 text-lg leading-relaxed text-on-surface-variant">
-          Filter styles by flooring type or household need and select up to 5 options. We bring physical sample boards straight to your living room across West Kelowna, Kelowna, Lake Country, and Peachland so you verify real colour in your own natural light.
+        <p class="mt-3 text-base leading-relaxed text-on-surface-variant sm:text-lg">
+          Select up to 5 flooring styles below and we will bring physical sample boards directly to your living room across West Kelowna, Kelowna, Lake Country, and Peachland for a free measure and quote.
         </p>
-        <p class="mt-3 rounded-sm border border-outline-variant bg-surface-lowest px-4 py-2.5 text-sm text-on-surface-variant">
-          <strong>Honest Preview Note:</strong> Images below represent popular Okanagan tones and finishes. Final colour and grain texture are always confirmed with physical sample boards during your free in-home visit.
-        </p>
+        {
+          hasRepresentativePhotos && (
+            <p class="mt-3 rounded-sm border border-outline-variant bg-surface-lowest px-4 py-2.5 text-sm text-on-surface-variant">
+              <strong>Preview Note:</strong> Photos represent popular Okanagan tones and finishes. Exact colour and grain texture are always confirmed with physical boards under your home's natural light.
+            </p>
+          )
+        }
       </div>
     </Container>
   </SectionBand>
 
-  <TrustBar />
-
-  <SectionBand tone="low">
+  <SectionBand tone="low" class="py-8 sm:py-14">
     <Container>
       <SampleSelector client:visible samples={samples} />
     </Container>

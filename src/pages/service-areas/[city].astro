@@ -3,11 +3,15 @@ import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import CtaBand from '../../components/sections/CtaBand.astro';
 import FaqList from '../../components/sections/FaqList.astro';
+import OkanaganSvgMap from '../../components/sections/OkanaganSvgMap.astro';
 import TrustBar from '../../components/sections/TrustBar.astro';
+import ArrowIcon from '../../components/ui/ArrowIcon.astro';
 import Badge from '../../components/ui/Badge.astro';
 import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
 import Container from '../../components/ui/Container.astro';
 import SectionBand from '../../components/ui/SectionBand.astro';
+import { SITE } from '../../config/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
@@ -21,8 +25,8 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
-const otherAreas = (await getCollection('areas'))
-  .filter((a) => a.id !== entry.id)
+const matchingProjects = (await getCollection('projects'))
+  .filter((p) => p.data.city === entry.data.city)
   .sort((a, b) => a.data.order - b.data.order);
 
 const pagePath = `/service-areas/${entry.id}/`;
@@ -50,9 +54,9 @@ const breadcrumbs = [
           <p class="mt-4 text-lg leading-relaxed text-on-surface-variant">
             {entry.data.answerFirst}
           </p>
-          <div class="mt-7 flex flex-wrap gap-3">
+          <div data-hero-cta class="mt-7 flex flex-wrap gap-3">
             <Button href={`/contact/?city=${entry.id}`} variant="primary" size="lg">
-              Book Free {entry.data.city} Estimate
+              Request Free Estimate
             </Button>
             <Button href="/samples/" variant="outline" size="lg">
               Pick Free Samples
@@ -121,11 +125,45 @@ const breadcrumbs = [
           </div>
         </div>
 
-        <aside class="space-y-6 lg:col-span-5">
-          <div class="rounded-lg border border-outline-variant bg-surface-lowest p-6">
-            <h2 class="font-display text-2xl font-semibold uppercase text-primary">
-              {entry.data.city} Climate and Home Insights
+        <aside class="space-y-6 lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
+          <div class="rounded-lg border-2 border-primary bg-surface-lowest p-6 shadow-sm">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-secondary">
+              Free In-Home Measure
+            </p>
+            <h2 class="mt-1.5 font-display text-2xl font-bold uppercase text-primary">
+              Book Free {entry.data.city} Estimate
             </h2>
+            <ul class="mt-3 space-y-2 text-sm text-on-surface-variant">
+              <li class="flex items-start gap-2">
+                <span aria-hidden="true" class="mt-1.5 h-2 w-2 shrink-0 bg-brand-green" />
+                <span>Curated flooring samples brought directly to your home</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span aria-hidden="true" class="mt-1.5 h-2 w-2 shrink-0 bg-brand-green" />
+                <span>Licensed across Central Okanagan (ICBL and WorkSafeBC)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span aria-hidden="true" class="mt-1.5 h-2 w-2 shrink-0 bg-brand-green" />
+                <span>Backed by our {SITE.warrantyLabel}</span>
+              </li>
+            </ul>
+            <div class="mt-5 flex flex-col gap-2.5">
+              <Button href={`/contact/?city=${entry.id}`} variant="primary" class="w-full">
+                Request Free Estimate
+              </Button>
+              <a
+                href={SITE.phoneHref}
+                class="flex min-h-12 items-center justify-center rounded-sm border border-outline-variant bg-surface px-4 font-mono text-sm font-semibold whitespace-nowrap text-primary hover:border-primary hover:text-secondary"
+              >
+                Call or Text {SITE.phoneDisplay}
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-lg border border-outline-variant bg-surface-lowest p-6">
+            <h3 class="font-display text-xl font-semibold uppercase text-primary">
+              {entry.data.city} Climate and Home Insights
+            </h3>
             <ul class="mt-4 space-y-3 text-sm leading-relaxed text-on-surface-variant">
               {
                 entry.data.climateInsights.map((insight) => (
@@ -148,10 +186,10 @@ const breadcrumbs = [
                   <li>
                     <a
                       href={`/services/${service.id}/`}
-                      class="flex min-h-11 items-center justify-between rounded-sm border border-outline-variant bg-surface px-3.5 font-semibold text-primary hover:border-secondary hover:text-secondary"
+                      class="flex min-h-11 items-center justify-between gap-2 rounded-sm border border-outline-variant bg-surface px-3.5 font-semibold text-primary hover:border-secondary hover:text-secondary"
                     >
                       <span>{service.data.title}</span>
-                      <span aria-hidden="true">-&gt;</span>
+                      <ArrowIcon />
                     </a>
                   </li>
                 ))
@@ -163,6 +201,58 @@ const breadcrumbs = [
     </Container>
   </SectionBand>
 
+  {
+    matchingProjects.length > 0 && (
+      <SectionBand tone="white" compact>
+        <Container>
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-secondary">
+                Completed Locally
+              </p>
+              <h2 class="mt-1 font-display text-2xl font-bold uppercase text-primary sm:text-3xl">
+                Recent Projects in {entry.data.city}, BC
+              </h2>
+            </div>
+            <Button href="/projects/" variant="outline">
+              View All Projects
+            </Button>
+          </div>
+          <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {
+              matchingProjects.map((project) => (
+                <Card class="flex flex-col overflow-hidden hover:border-primary">
+                  <Image
+                    src={project.data.primaryPhoto}
+                    alt={project.data.primaryAlt}
+                    width={520}
+                    height={390}
+                    loading="lazy"
+                    class="aspect-[4/3] w-full object-cover"
+                  />
+                  <div class="flex flex-1 flex-col p-5">
+                    <div class="flex flex-wrap gap-2">
+                      <Badge tone="green">{project.data.city}</Badge>
+                      <Badge tone="neutral">{project.data.neighbourhood}</Badge>
+                    </div>
+                    <h3 class="mt-3 font-display text-xl font-semibold uppercase text-primary">
+                      <a href={`/projects/${project.id}/`} class="hover:text-secondary hover:underline">
+                        {project.data.title}
+                      </a>
+                    </h3>
+                    <p class="mt-2 flex-1 text-sm leading-relaxed text-on-surface-variant">
+                      {project.data.description}
+                    </p>
+                  </div>
+                </Card>
+              ))
+            }
+          </div>
+        </Container>
+      </SectionBand>
+    )
+  }
+
   <SectionBand tone="white">
     <Container>
       <FaqList heading={`${entry.data.city} Flooring Questions`} items={entry.data.faqs} />
@@ -171,22 +261,10 @@ const breadcrumbs = [
 
   <SectionBand tone="linen" compact>
     <Container>
-      <h2 class="font-display text-2xl font-semibold uppercase text-primary">
-        Also Serving Nearby Central Okanagan Communities
+      <h2 class="mb-6 font-display text-2xl font-bold uppercase text-primary sm:text-3xl">
+        Central Okanagan Service Map
       </h2>
-      <div class="mt-4 grid gap-4 sm:grid-cols-3">
-        {
-          otherAreas.map((other) => (
-            <a
-              href={`/service-areas/${other.id}/`}
-              class="flex min-h-14 items-center justify-between rounded-sm border border-outline-variant bg-surface-lowest px-5 py-3 font-display text-base font-semibold uppercase text-primary hover:border-secondary hover:text-secondary"
-            >
-              <span>{other.data.city}, BC</span>
-              <span aria-hidden="true">-&gt;</span>
-            </a>
-          ))
-        }
-      </div>
+      <OkanaganSvgMap activeCity={entry.data.city} />
     </Container>
   </SectionBand>
 

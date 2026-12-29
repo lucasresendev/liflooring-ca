@@ -12,6 +12,9 @@ export const SITE = {
   province: 'BC',
   postalCode: 'V4T 2J3',
   country: 'CA',
+  businessHours: 'Mon-Sat, 8:00 AM - 6:00 PM',
+  responseSla: 'We reply personally within 1 business day (often same day).',
+  sameAs: [] as string[],
   warrantyLabel: '1-Year Written Workmanship Warranty',
   serviceAreas: [
     { slug: 'west-kelowna', name: 'West Kelowna' },

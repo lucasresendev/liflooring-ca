@@ -22,7 +22,7 @@ const serviceLinks = [
       <div class="lg:col-span-4">
         <a
           href="/"
-          class="inline-flex rounded-sm bg-surface-lowest p-3"
+          class="inline-flex rounded-sm border border-on-primary/15 bg-surface-lowest p-3"
           aria-label={`${SITE.brandName} Home`}
         >
           <Image
@@ -30,7 +30,8 @@ const serviceLinks = [
             alt={SITE.brandName}
             width={160}
             height={73}
-            loading="lazy"
+            loading="eager"
+            decoding="sync"
             class="h-12 w-auto"
           />
         </a>
@@ -64,7 +65,7 @@ const serviceLinks = [
 
       <div class="lg:col-span-2">
         <h2 class="font-display text-lg font-semibold uppercase tracking-[0.04em] text-on-primary">
-          Service Areas
+          Company and Areas
         </h2>
         <ul class="mt-3 space-y-1 text-sm">
           {
@@ -79,6 +80,22 @@ const serviceLinks = [
               </li>
             ))
           }
+          <li class="pt-1 border-t border-on-primary/15">
+            <a
+              href="/about/"
+              class="inline-flex min-h-10 items-center text-on-primary/90 underline-offset-4 hover:text-on-primary hover:underline"
+            >
+              About {SITE.shortName}
+            </a>
+          </li>
+          <li>
+            <a
+              href="/contact/"
+              class="inline-flex min-h-10 items-center font-semibold text-on-primary underline-offset-4 hover:underline"
+            >
+              Request Free Estimate
+            </a>
+          </li>
         </ul>
       </div>
 
@@ -92,7 +109,7 @@ const serviceLinks = [
             <dd>
               <a
                 href={SITE.phoneHref}
-                class="inline-flex min-h-10 items-center font-mono text-base font-medium text-on-primary underline underline-offset-4"
+                class="inline-flex min-h-10 items-center font-mono text-base font-medium whitespace-nowrap text-on-primary underline underline-offset-4"
               >
                 {SITE.phoneDisplay}
               </a>
@@ -115,6 +132,10 @@ const serviceLinks = [
               {SITE.city}, {SITE.province} {SITE.postalCode}
             </dd>
           </div>
+          <div>
+            <dt class="sr-only">Business Hours</dt>
+            <dd class="text-sm text-on-primary/85">{SITE.businessHours}</dd>
+          </div>
         </dl>
         <p class="mt-4 text-xs leading-relaxed text-on-primary/80">
           WorkSafeBC Registered. Commercial General Liability Insured. Okanagan Inter-Community Business Licensed.
@@ -129,13 +150,19 @@ const serviceLinks = [
         &copy; {year} {SITE.brandName}. All rights reserved.
       </p>
       <div class="flex flex-wrap items-center gap-4">
-        <a href="/samples/" class="min-h-9 inline-flex items-center hover:text-on-primary hover:underline">
+        <a href="/samples/" class="inline-flex min-h-9 items-center hover:text-on-primary hover:underline">
           Free In-Home Samples
         </a>
-        <a href="/projects/" class="min-h-9 inline-flex items-center hover:text-on-primary hover:underline">
+        <a href="/projects/" class="inline-flex min-h-9 items-center hover:text-on-primary hover:underline">
           Projects
         </a>
-        <a href="/privacy-policy/" class="min-h-9 inline-flex items-center hover:text-on-primary hover:underline">
+        <a href="/about/" class="inline-flex min-h-9 items-center hover:text-on-primary hover:underline">
+          About
+        </a>
+        <a href="/contact/" class="inline-flex min-h-9 items-center hover:text-on-primary hover:underline">
+          Contact
+        </a>
+        <a href="/privacy-policy/" class="inline-flex min-h-9 items-center hover:text-on-primary hover:underline">
           Privacy Policy (BC PIPA)
         </a>
       </div>

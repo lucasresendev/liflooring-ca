@@ -7,7 +7,7 @@ serviceType: "Deck Waterproofing"
 order: 6
 badge: "Heat-Welded PVC"
 heroImage: "../../assets/photos/stock/service-vinyl-decking.jpg"
-heroAlt: "Clean outdoor residential deck and terrace overlooking calm lake water and autumn trees"
+heroAlt: "Modern residential patio and outdoor living area with smooth light-grey waterproof surface and sliding glass doors"
 answerFirst: "Walkable PVC vinyl decking protects West Kelowna, Kelowna, Lake Country, and Peachland sundecks, balconies, and decks over garages or living spaces from Okanagan sun, rain, and freeze-thaw cycles. We install 60 to 68 mil UV-stabilized, hot-air welded membranes meeting CCMC and BC Building Code waterproofing standards over properly sloped plywood, backed by our 1-Year Written Workmanship Warranty."
 priceContext: "Typical 2026 Central Okanagan vinyl decking replacement ranges from $9.00 to $16.00+ CAD per sq. ft. installed depending on membrane tier, old vinyl tear-out, plywood repairs, and perimeter flashing."
 specs:

@@ -7,7 +7,7 @@ serviceType: "Finish Carpentry"
 order: 4
 badge: "Coped Inside Corners"
 heroImage: "../../assets/photos/stock/service-baseboards-trim.jpg"
-heroAlt: "Crisp white baseboard moulding meeting finished wood flooring along a freshly painted wall"
+heroAlt: "Clean modern room with crisp white flat-profile baseboards, wrapped column trim, and white door casing meeting wood-look flooring"
 answerFirst: "Crisp baseboards, door casings, and window trim tie new flooring cleanly into your home's architecture. We install modern and classic profiles from 5 1/4 to 7 1/4 inches in finger-jointed pine or MDF using coped inside corners that stay tight through Okanagan humidity shifts, backed by our 1-Year Written Workmanship Warranty."
 priceContext: "Typical 2026 Central Okanagan baseboard installation ranges from $3.00 to $5.00+ CAD per linear foot (cutting, fastening, nail-filling, and top-edge caulking ready for paint; painting can be bundled via Interior Refresh)."
 specs:

@@ -7,7 +7,7 @@ serviceType: "Flooring Installation"
 order: 2
 badge: "Okanagan Climate Fit"
 heroImage: "../../assets/photos/stock/service-hardwood.jpg"
-heroAlt: "Warm engineered hardwood planks bathed in natural sunlight inside a contemporary home corner"
+heroAlt: "Spacious bright living room with wide-plank warm oak hardwood flooring, crisp white baseboards, and recessed lighting"
 answerFirst: "Engineered hardwood delivers authentic wood grain with stronger dimensional stability than solid lumber in Kelowna's dry, four-season climate, while modern AC4 and AC5 laminate offers tough scratch resistance at an approachable budget. We handle acclimation, moisture checks, installation, and clean trim transitions with a 1-Year Written Workmanship Warranty."
 priceContext: "Typical 2026 Central Okanagan supply-and-install ranges from $8.00 to $16.00 CAD per sq. ft. for engineered hardwood and $4.00 to $10.00 CAD per sq. ft. for laminate, confirmed by written in-home quote."
 specs:

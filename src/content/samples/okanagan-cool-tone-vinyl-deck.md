@@ -10,7 +10,7 @@ mobilityFriendly: true
 vocLabel: "CAN/CGSB-37.54-95 Compliant"
 summary: "Walkable textured PVC sundeck membrane in lighter heat-reflective tones built for bright Okanagan sun, winter freeze-thaw cycles, and decks over living spaces."
 photo: "../../assets/photos/stock/service-vinyl-decking.jpg"
-alt: "Clean outdoor residential deck and terrace overlooking calm lake water and autumn trees"
+alt: "Modern residential outdoor patio featuring a smooth light-grey waterproof surface and clean architectural lines"
 isRepresentativePhoto: true
 order: 6
 ---

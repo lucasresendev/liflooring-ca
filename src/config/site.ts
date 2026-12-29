@@ -2,6 +2,29 @@ const siteDomain = (import.meta.env.PUBLIC_SITE_URL || 'https://example.ca').rep
 const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'estimates@example.ca';
 const privacyEmail = import.meta.env.PUBLIC_PRIVACY_EMAIL || 'privacy@example.ca';
 
+export const CITY_NAMES = ['West Kelowna', 'Kelowna', 'Lake Country', 'Peachland'] as const;
+export type CityName = (typeof CITY_NAMES)[number];
+
+export const SERVICE_OPTIONS = [
+  { id: 'vinyl-plank-flooring', label: 'Luxury Vinyl Plank (Floating SPC or Glue-Down)' },
+  { id: 'hardwood-laminate-flooring', label: 'Engineered Hardwood or Laminate Flooring' },
+  { id: 'condo-strata-flooring', label: 'Condo and Strata Acoustic Flooring' },
+  { id: 'carpet-tile-installation', label: 'Modular Carpet Tile Installation' },
+  { id: 'baseboards-door-window-trim', label: 'Baseboards, Door, and Window Trim' },
+  { id: 'interior-refresh-painting', label: 'Turnkey Interior Refresh and Painting' },
+  { id: 'vinyl-decking-replacement', label: 'Waterproof Vinyl Decking Replacement' },
+] as const;
+
+export const SERVICE_LABELS = [
+  SERVICE_OPTIONS[0].label,
+  SERVICE_OPTIONS[1].label,
+  SERVICE_OPTIONS[2].label,
+  SERVICE_OPTIONS[3].label,
+  SERVICE_OPTIONS[4].label,
+  SERVICE_OPTIONS[5].label,
+  SERVICE_OPTIONS[6].label,
+] as const;
+
 export const SITE = {
   brandName: 'L&I Flooring Services',
   shortName: 'L&I Flooring',
@@ -21,8 +44,8 @@ export const SITE = {
   sameAs: [] as string[],
   warrantyLabel: '1-Year Written Workmanship Warranty',
   serviceAreas: [
-    { slug: 'west-kelowna', name: 'West Kelowna' },
     { slug: 'kelowna', name: 'Kelowna' },
+    { slug: 'west-kelowna', name: 'West Kelowna' },
     { slug: 'lake-country', name: 'Lake Country' },
     { slug: 'peachland', name: 'Peachland' },
   ] as const,

@@ -1,17 +1,10 @@
 import { actions } from 'astro:actions';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { CITY_NAMES, SERVICE_OPTIONS, type CityName } from '../../config/site';
 
-const CITIES = ['West Kelowna', 'Kelowna', 'Lake Country', 'Peachland'] as const;
-type CityOption = (typeof CITIES)[number];
-
-const SERVICE_OPTIONS = [
-  { id: 'vinyl-plank-flooring', label: 'Luxury Vinyl Plank (Floating SPC or Glue-Down)' },
-  { id: 'hardwood-laminate-flooring', label: 'Engineered Hardwood or Laminate Flooring' },
-  { id: 'carpet-tile-installation', label: 'Modular Carpet Tile Installation' },
-  { id: 'baseboards-door-window-trim', label: 'Baseboards, Door, and Window Trim' },
-  { id: 'interior-refresh-painting', label: 'Turnkey Interior Refresh and Painting' },
-  { id: 'vinyl-decking-replacement', label: 'Waterproof Vinyl Decking Replacement' },
-] as const;
+const CITIES = CITY_NAMES;
+type CityOption = CityName;
+type ServiceLabel = (typeof SERVICE_OPTIONS)[number]['label'];
 
 const CITY_MAP: Record<string, CityOption> = {
   'west-kelowna': 'West Kelowna',
@@ -61,7 +54,7 @@ export default function EstimateForm({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [city, setCity] = useState<CityOption | ''>('');
-  const [service, setService] = useState<string>(SERVICE_OPTIONS[0].label);
+  const [service, setService] = useState<ServiceLabel>(SERVICE_OPTIONS[0].label);
   const [samples, setSamples] = useState<string[]>([]);
   const [notes, setNotes] = useState('');
   const [companyWebsite, setCompanyWebsite] = useState('');
@@ -494,7 +487,7 @@ export default function EstimateForm({
             id="estimate-service"
             name="service"
             value={service}
-            onChange={(e) => setService((e.target as HTMLSelectElement).value)}
+            onChange={(e) => setService((e.target as HTMLSelectElement).value as ServiceLabel)}
             class={`${inputBase} border-outline focus:border-primary`}
           >
             {SERVICE_OPTIONS.map((opt) => (

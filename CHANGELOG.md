@@ -3,6 +3,20 @@
 All notable changes to the `L&I Flooring Services` web platform are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/) and [Conventional Commits v1.0.0](https://www.conventionalcommits.org/).
 
+## [1.2.0] - 2026-12-28
+
+### Added
+- Dedicated high-intent service page `/services/condo-strata-flooring/` covering BC strata bylaws, IIC/STC acoustic underlayments, elevator etiquette, and WorkSafeBC/CGL/ICBL approval packets.
+- Expanded `/samples/` showroom from 6 to **18 curated Canadian flooring styles** with 12 visually verified `1600px` landscape swatch textures, colour tone chips, `Large Dogs and Heavy Wear` (`petFriendly`) and `Strata / Condo Quiet` filters, `Daylight 5000K` vs. `Warm Evening 2700K` lighting toggle, native `<dialog>` `Inspect Grain` lightbox, and Side-by-Side Sample Comparator.
+- Optimized founder portrait (`src/assets/photos/real/lucas-founder-portrait.jpg`) integrated on `/about/`, the `/contact/` sidebar, and Homepage craftsmanship section.
+- Defense-in-depth Worker security middleware (`src/middleware.ts`), expanded `public/_headers` (CSP, HSTS, COOP, CORP, immutable `/_astro/*` cache), `LeadEmailProvider` interface, `tests/e2e/security.spec.ts`, shared DRY components (`ProjectCard.astro`, `SidebarEstimateCard.astro`), Biome linting (`pnpm lint`), and proprietary All Rights Reserved `LICENSE`.
+
+### Changed
+- **Worker Secret Hardening:** Migrated `src/actions/index.ts` to read runtime secrets via `cloudflare:workers` `env`, enforced fail-closed Turnstile verification with hostname/remoteip/timeout checks, strict Zod service enums and phone digit validation, and explicit Resend error handling with CRLF header sanitization.
+- **Regional Authenticity and Human Copy:** Balanced Homepage `<title>` and `<h1>` across the Central Okanagan, removed repetitive `West Kelowna`, `Local Base (V4T 2J3)`, and bridge-surcharge phrasing, completed authentic neighbourhoods across all 4 municipalities, removed remote photo/video quote prompts in favour of free in-person visits, and rewrote all FAQs in natural homeowner language.
+- **Craft UI and Okanagan Map:** Upgraded `#mobile-nav` to native modal `<dialog>`, added smooth mobile header `Call` fade synced with `MobileActionBar` `inert` state, upgraded `OkanaganSvgMap.astro` with 7 local landmarks, Astro font CSS variables, and 0 KB JS `:has()` cross-highlighting, plus `.craft-brackets`, tactile button press, tape-measure `ProcessSteps`, and transform-only scroll reveals.
+- **Performance and WCAG 2.2 AA/AAA:** Migrated photography to responsive `<Picture formats={['avif', 'webp']} fallbackFormat="webp" />`, trimmed font preloads, eliminated `BeforeAfterToggle` CLS, standardized `min-h-12` targets, enabled `noUncheckedIndexedAccess`, aligned documentation with verified code metrics, and expanded automated E2E verification to **80/80 passing tests**.
+
 ## [1.1.0] - 2026-12-28
 
 ### Added

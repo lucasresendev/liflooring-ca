@@ -1,51 +1,51 @@
 # Engineering Case Study: L&I Flooring Services Web Platform
 
-**Project:** Production web platform for `L&I Flooring Services` (West Kelowna, Kelowna, Lake Country, and Peachland, BC)  
-**Stack:** Astro 7.5.3, Tailwind CSS v4.3.5 (`@tailwindcss/vite`), Preact (islands only), `@astrojs/cloudflare` v15 (`cf` CLI), Playwright + `@axe-core/playwright`  
-**Methodology:** Lean Agile / GitHub Flow with 5 Milestones (`v0.1.0` to `v1.1.0`), Conventional Commits, ADRs, and Spec-Driven AI Engineering
+**Client:** `L&I Flooring Services` (Central Okanagan, BC: Kelowna, West Kelowna, Lake Country, and Peachland)  
+**Stack:** Astro 7.5.3, Tailwind CSS v4.3.5 (`@tailwindcss/vite`), Preact (islands only), Biome, `@astrojs/cloudflare` v15 (`cf` CLI), Playwright + `@axe-core/playwright`  
+**Delivery Model:** 6 incremental milestones (`v0.1.0` to `v1.2.0`) shipped via GitHub Issues, Pull Requests, Conventional Commits, ADRs, and automated CI gates
 
 ---
 
-## 1. The Real Business Problem
+## 1. The Business Problem
 
-`L&I Flooring Services` is a hands-on residential and commercial flooring specialist based in West Kelowna, BC. Unlike a content publisher or SaaS dashboard, the business has **zero blog publishing workflow and zero user logins**. Its entire digital mission is concrete:
+`L&I Flooring Services` is a hands-on residential and commercial flooring contractor operating an in-home mobile showroom across the Central Okanagan. Unlike a publication or SaaS app, the business has **no blog workflow and no user logins**. The platform has three concrete jobs:
 
-1. Appear prominently in local Google searches and AI recommendations across **West Kelowna, Kelowna, Lake Country, and Peachland**.
-2. Earn immediate homeowner trust (30+ families and 65+ Okanagan downsizers) through clear credentials (WorkSafeBC, CGL insurance, Okanagan ICBL, 1-Year Written Workmanship Warranty) and authentic project photography.
-3. Convert visitors cleanly via a mobile showroom sample picker, direct click-to-call/SMS, and a low-friction free estimate form at near-zero monthly infrastructure cost.
-
----
-
-## 2. Architectural Judgment: Cutting Scope Over Building Hype
-
-Initial exploratory drafts proposed a complex launch stack: a Git-based CMS with authentication Worker, Cloudflare D1 + Drizzle ORM, S3 Multipart 4K video uploads, three custom Web Audio/Canvas simulators, self-hosted MapLibre PMTiles, an offline field PWA, and a paid USD CRM subscription.
-
-Before writing a single line of application code, every technical recommendation was audited against late-December 2026 platform documentation and real business ROI, resulting in **5 documented Architecture Decision Records (`docs/adr/`)**:
-
-- **ADR 0001 (Astro 7.5.3 Static-First + Cloudflare `cf` v15):** Chose static HTML generation (`output: 'static'`, `session: false`) with opt-in edge Actions over Next.js/Webflow. Caught and applied the `@astrojs/cloudflare` v15 breaking migration from `wrangler.jsonc` to `cf` + `cloudflare.config.ts`, disabled unused KV session provisioning (`session: false`), and fixed Tailwind v4 `@layer` cascade conflicts via `image.responsiveStyles: false`.
-- **ADR 0002 (Typed Git Collections Over CMS):** Replaced CMS + D1 database overhead with Zod 4 (`astro/zod`) Content Layer collections in Git, removing authentication attack surfaces while guaranteeing compile-time schema validation and Sharp EXIF/GPS stripping for BC PIPA privacy.
-- **ADR 0003 (Brand Alignment + WCAG 2.2 AA/AAA):** Resolved an internal design conflict by aligning tokens strictly to the official logo (`#023442` Deep Teal, `#006E2B` Forest Green, `#FAF8F4` Warm Linen, `Oswald` + `Open Sans` + `Source Code Pro`), banning white text on bright logo emerald (`#00A846`), enforcing >= 48x48px touch targets, and implementing click-only Before/After controls (SC 2.5.7).
-- **ADR 0004 (Decoupled Lead Pipeline):** Built a Zod 4 Astro Action with a clean `LeadEmailProvider` interface (`src/lib/email.ts`) running zero-cost console mode locally and plug-and-play **Resend** in production, paired with 1-tap `sms:` video sharing instead of an overbuilt 400 MB video upload pipeline.
-- **ADR 0005 (Anti-Doorway SEO/GEO):** Rejected thin neighbourhood doorway subpages in favour of 4 deep municipal hub pages citing real Okanagan neighbourhoods, omitted self-serving `aggregateRating`/`review` from `LocalBusiness` JSON-LD, dispensed with `llms.txt`, and replaced `<ClientRouter />` with native Cross-Document View Transitions (`@view-transition`).
+1. Rank clearly in local search and AI answers across **Kelowna, West Kelowna, Lake Country, and Peachland** with genuine neighbourhood and BC building/strata detail.
+2. Build immediate homeowner trust through Lucas's own photography, WorkSafeBC/CGL/ICBL credentials, and a plain-language 1-Year Written Workmanship Warranty.
+3. Let homeowners browse realistic sample styles, narrow down up to 5 boards, and book a **free in-person measure** with near-zero monthly hosting overhead.
 
 ---
 
-## 3. Spec-Driven AI Engineering Workflow
+## 2. Cutting Scope Over Building Complexity
 
-Rather than ad-hoc prompting, AI coding agents were governed through a structured 3-tier system:
+Early exploratory notes proposed a heavy launch stack: a Git-backed CMS with auth Worker, Cloudflare D1 + Drizzle ORM, 4K video multipart uploads, custom Web Audio/Canvas simulators, self-hosted MapLibre PMTiles, an offline PWA, and a paid CRM subscription.
 
-1. **Context Engineering:** A lean `< 30-line` root `AGENTS.md`, thin `CLAUDE.md` pointer, 4 glob-scoped `.cursor/rules/*.mdc` guardrails, and an engineering gotcha log (`.agent/LEARNINGS.md`) capturing real Astro 7 / pnpm v12 edge cases (such as `pnpm-workspace.yaml` `allowBuilds` and `astro preview --ignore-lock` for Playwright).
-2. **Parallel Research Delegation:** Isolated research subagents verified late-2026 platform APIs, British Columbia legal compliance (WorkSafeBC OHS s. 20.112, BCBC Section 9.11 STC vs IIC distinction, BC PIPA, CASL), hyperlocal Okanagan neighbourhood facts, and commercially licensed stock photography (never scraping copyrighted retailer photos).
-3. **GitHub Flow and Deterministic Gates:** Every milestone shipped via atomic GitHub Issues, feature branches, Conventional Commits, Pull Requests, and automated GitHub Actions CI.
+Before writing application code, every proposal was checked against late-2026 platform documentation and business ROI, resulting in **5 Architecture Decision Records (`docs/adr/`)**:
+
+- **ADR 0001 (Astro 7.5.3 Static-First + Cloudflare `cf` v15):** Selected static HTML delivery (`output: 'static'`, `session: false`) with opt-in edge Actions for lead submission. Adopted the `@astrojs/cloudflare` v15 migration from `wrangler.jsonc` to `cf` + `cloudflare.config.ts`, disabled unused KV sessions, and set `image.responsiveStyles: false` to avoid Tailwind v4 `@layer` specificity conflicts.
+- **ADR 0002 (Typed Git Collections Over CMS):** Replaced CMS + database overhead with Zod 4 (`astro/zod`) Content Layer collections in Git, giving compile-time schema validation and automatic Sharp EXIF/GPS stripping for BC PIPA privacy.
+- **ADR 0003 (Brand Alignment + WCAG 2.2 AA/AAA):** Aligned tokens to the real brand palette (`#023442` Deep Teal, `#006E2B` Forest Green CTA, `#FAF8F4` Warm Linen, `Oswald` + `Open Sans` + `Source Code Pro`), banned white text on `#00A846`, enforced `>= 48px` interactive targets, and shipped click-only project view switches (SC 2.5.7).
+- **ADR 0004 (Decoupled Lead Pipeline):** Implemented a Zod 4 Astro Action reading Cloudflare runtime secrets via `cloudflare:workers` `env`, fail-closed Turnstile verification, and a typed `LeadEmailProvider` interface (`console` in local/CI, **Resend** in production). Removed remote photo/video quoting completely to match how the contractor actually works (free in-person measurement).
+- **ADR 0005 (Anti-Doorway SEO/GEO):** Rejected thin neighbourhood doorway subpages in favour of 4 rich municipal hubs plus 1 high-intent Condo/Strata acoustic page, omitted self-serving `aggregateRating`/`review` from `LocalBusiness` JSON-LD, skipped `llms.txt`, and used native Cross-Document View Transitions (`@view-transition`).
 
 ---
 
-## 4. Verified Outcomes
+## 3. Keeping AI-Assisted Changes Disciplined
 
-- **21 static routes + edge Action Worker** compiled cleanly in **~1.6s to 2.2s** with zero TypeScript or Astro diagnostics across 43 source files.
-- **0 KB client JavaScript** on Home, all 6 service pages, all 4 Okanagan city pages, About, and Privacy Policy. Interactive Preact islands load strictly via `client:visible` on `/samples/` and `/contact/`.
-- **68/68 automated Playwright tests passing in CI** across Desktop Chrome and Mobile `375px` viewports:
-  - **0 WCAG 2.2 AA violations** (`@axe-core/playwright`) on all 15 audited routes.
-  - **100% raw HTML crawlability with JavaScript disabled** (`h1`, NAP, canonical, `robots.txt`, `/sitemap-index.xml`, and clean JSON-LD).
-  - **End-to-end interactive funnel verified** (`/samples/` filter -> sample selection -> `/contact/` prefill -> Astro Action submission -> confirmation reference).
-- **Image optimization and privacy:** Real craftsmanship photography compressed up to 98% (e.g., `2951 kB -> 56 kB` WebP) with automatic EXIF/GPS removal, enforced by `scripts/check-media.mjs`.
+AI coding tools accelerate scaffolding, but without guardrails they drift quickly into outdated framework APIs, subtle security mistakes, or generic copy. Four practical habits kept the codebase tight:
+
+1. **Short, Concrete Repo Rules:** A lean root `AGENTS.md` (under 30 lines) and scoped `.cursor/rules/*.mdc` files list exact non-negotiables (`cloudflare:workers` secrets, no raster files in `public/`, Canadian English, no self-serving review schema).
+2. **Written Engineering Learnings (`.agent/LEARNINGS.md`):** Every surprising edge case caught during builds or tests (`pnpm v12 allowBuilds`, Astro 7 `--ignore-lock` for Playwright, `<Picture fallbackFormat="webp">` avoiding multi-megabyte PNGs, `<fieldset>` intrinsic width breaking mobile scroll) was logged as `Symptom -> Root Cause -> Invariant` so it never recurred.
+3. **Independent Audits Before Release:** Dedicated audit passes caught real production issues before launch, including build-time `import.meta.env` vs. Cloudflare Worker runtime secrets, fail-open Turnstile handling, off-screen focusable links (`inert`), SVG font hash fallback, and visually mismatched stock photos.
+4. **Deterministic CI Gates:** Every PR must pass Biome lint, `astro check && tsc --noEmit` (with `noUncheckedIndexedAccess`), `check-media.mjs`, production build, and all 80 Playwright Desktop/Mobile tests before merge.
+
+---
+
+## 4. Verified Outcomes (`v1.2.0`)
+
+- **23 static routes + edge Action Worker and security middleware**, compiling cleanly with AVIF + WebP `<Picture>` assets (up to 99.5% compression, e.g. `2951 kB -> 13 kB` AVIF).
+- **Lean runtime footprint:** Global CSS `8.8 KB gzip`; zero framework runtime JS on commercial pages (`< 0.5 KB` vanilla helpers); lazy `client:visible` Preact islands (`~12.3 KB gzip` on `/samples/` for 18 styles + lighting preview + native `<dialog>` comparator; `~17.8 KB gzip` on `/contact/`).
+- **80/80 automated Playwright checks passing in CI** across Desktop Chrome and Mobile `375px` viewports:
+  - **0 WCAG 2.2 AA violations** (`@axe-core/playwright`) on all 16 audited routes.
+  - **100% raw HTML crawlability with JavaScript disabled** (`h1`, NAP, canonical, dynamic `robots.txt`, `/sitemap-index.xml`, `WebSite`/`HomeAndConstructionBusiness`/`FAQPage`/`CreativeWork` JSON-LD).
+  - **Security and interactive UX verified** (`public/_headers` CSP/HSTS/COOP/CORP, Action enum/phone validation and honeypot, mobile header `Call` fade + `inert`, modal `<dialog>` navigation, 18-sample showroom lighting preview and comparator, `sessionStorage` recovery).

@@ -4,8 +4,10 @@ import preact from '@astrojs/preact';
 import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 
+const siteUrl = (process.env.PUBLIC_SITE_URL || 'https://example.ca').replace(/\/+$/, '');
+
 export default defineConfig({
-  site: 'https://liflooring.ca',
+  site: siteUrl,
   trailingSlash: 'always',
   output: 'static',
   session: false,

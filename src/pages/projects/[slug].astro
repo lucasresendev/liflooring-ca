@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import BeforeAfterToggle from '../../components/sections/BeforeAfterToggle.astro';
 import CtaBand from '../../components/sections/CtaBand.astro';
@@ -6,7 +7,9 @@ import Badge from '../../components/ui/Badge.astro';
 import Button from '../../components/ui/Button.astro';
 import Container from '../../components/ui/Container.astro';
 import SectionBand from '../../components/ui/SectionBand.astro';
+import { SITE } from '../../config/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildProjectSchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -25,13 +28,33 @@ const breadcrumbs = [
   { label: 'Projects', href: '/projects/' },
   { label: entry.data.title, href: pagePath },
 ];
+
+const ogAsset = await getImage({
+  src: entry.data.primaryPhoto,
+  width: 1200,
+  height: 630,
+  format: 'jpeg',
+});
+
+const projectSchema = buildProjectSchema({
+  name: entry.data.title,
+  description: entry.data.description,
+  url: `${SITE.domain}${pagePath}`,
+  image: new URL(ogAsset.src, SITE.domain).toString(),
+  city: entry.data.city,
+  neighbourhood: entry.data.neighbourhood,
+  material: entry.data.materialUsed,
+});
 ---
 
 <BaseLayout
   title={`${entry.data.title} | L&I Flooring Services`}
   description={entry.data.description}
   canonicalPath={pagePath}
+  ogImage={ogAsset.src}
+  ogImageAlt={entry.data.primaryAlt}
   breadcrumbs={breadcrumbs}
+  extraSchemas={[projectSchema]}
 >
   <SectionBand tone="linen" class="py-12 sm:py-16">
     <Container>

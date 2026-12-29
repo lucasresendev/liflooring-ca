@@ -1,4 +1,4 @@
-# L&I Flooring Services (`liflooring.ca`)
+# L&I Flooring Services Web Platform
 
 [![CI Quality Gates](https://github.com/lucasresendev/liflooring-ca/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasresendev/liflooring-ca/actions/workflows/ci.yml)
 
@@ -16,7 +16,7 @@ Engineered with **Astro 7.5.3**, **Tailwind CSS v4.3.5**, **Preact** (islands on
 | **Production Build Speed** | **~1.6s to 2.2s** (`astro build --timings` on Vite 8 / Rolldown + Rust compiler) |
 | **Client JS on Commercial Pages** | **0 KB** (native HTML/CSS navigation, `<details>` FAQs, 0 KB SVG Okanagan map, `@view-transition`) |
 | **Automated Accessibility (WCAG 2.2 AA)** | **0 violations** across all 15 audited routes on Desktop and Mobile (`375px`) via `@axe-core/playwright` |
-| **Automated E2E Test Suite** | **64/64 passing checks** in GitHub Actions CI (WCAG 2.2 AA, raw no-JS crawlability/JSON-LD, end-to-end sample-to-lead flow) |
+| **Automated E2E Test Suite** | **68/68 passing checks** in GitHub Actions CI (WCAG 2.2 AA, raw no-JS crawlability/JSON-LD, end-to-end sample-to-lead flow, `sessionStorage` recovery, mobile popover drawer) |
 | **Image Privacy and Compression** | Sharp compile-time WebP optimization (up to **98% reduction**, e.g. `2951 kB -> 56 kB`) with automatic EXIF/GPS removal (BC PIPA) |
 
 ---
@@ -47,7 +47,7 @@ This repository serves both as a production Canadian business platform and a tra
 
 1. **Context Engineering:** Lean root [`AGENTS.md`](AGENTS.md), thin [`CLAUDE.md`](CLAUDE.md), 4 glob-scoped [`.cursor/rules/`](.cursor/rules/) files, and [`.agent/LEARNINGS.md`](.agent/LEARNINGS.md) documenting real framework edge cases.
 2. **Architectural Governance:** Immutable decision records in [`docs/adr/`](docs/adr/) documenting deliberate rejections of premature complexity (cutting CMS, D1, simulators, and doorway pages from Phase 1).
-3. **GitHub Flow and Releases:** 4 milestone-driven sprints (`v0.1.0` -> `v1.0.0`), atomic Issues, feature branches, Conventional Commits, Pull Requests, and mandatory CI quality gates.
+3. **GitHub Flow and Releases:** 5 milestone-driven sprints (`v0.1.0` -> `v1.1.0`), atomic Issues, feature branches, Conventional Commits, Pull Requests, and mandatory CI quality gates.
 
 Read the full breakdown in **[`docs/case-study.md`](docs/case-study.md)**.
 
@@ -61,7 +61,7 @@ pnpm dev            # Local development on Cloudflare workerd runtime
 pnpm check          # Astro check + strict TypeScript validation
 pnpm check:media    # Enforce BC PIPA media hygiene (0 raster images in public/)
 pnpm build          # Production build with timings
-pnpm test:e2e       # Run all 64 Playwright WCAG 2.2, no-JS SEO, and lead-flow tests
+pnpm test:e2e       # Run all 68 Playwright WCAG 2.2, no-JS SEO, and lead-flow tests
 ```
 
 ## Documentation Index

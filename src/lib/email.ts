@@ -25,7 +25,7 @@ export interface EmailConfig {
 function formatPlainTextBody(lead: EstimateLeadPayload): string {
   const sampleText = lead.samples.length > 0 ? lead.samples.join(', ') : 'None selected';
   return [
-    'New Free Estimate Request (liflooring.ca)',
+    'New Free Estimate Request (L&I Flooring Services)',
     '========================================',
     `Name: ${lead.name}`,
     `Phone: ${lead.phone}`,
@@ -48,8 +48,8 @@ export async function sendLeadNotification(
   const mode = (config.mode || 'console').toLowerCase();
 
   if (mode === 'resend' && config.resendApiKey) {
-    const toEmail = config.toEmail || 'estimates@liflooring.ca';
-    const fromEmail = config.fromEmail || 'estimates@liflooring.ca';
+    const toEmail = config.toEmail || 'estimates@example.ca';
+    const fromEmail = config.fromEmail || 'estimates@example.ca';
 
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -78,8 +78,8 @@ export async function sendLeadNotification(
     };
   }
 
-  // Safe local/preview mode until Resend API key and liflooring.ca DNS are activated.
-  console.info('[liflooring.ca][lead:console]', {
+  // Safe local/preview mode until Resend API key and production domain DNS are activated.
+  console.info('[li-flooring][lead:console]', {
     referenceId,
     city: lead.city,
     service: lead.service,

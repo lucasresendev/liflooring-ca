@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import CtaBand from '../../components/sections/CtaBand.astro';
 import FaqList from '../../components/sections/FaqList.astro';
@@ -13,6 +13,7 @@ import Container from '../../components/ui/Container.astro';
 import SectionBand from '../../components/ui/SectionBand.astro';
 import { SITE } from '../../config/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildFaqSchema, buildServiceSchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const areas = await getCollection('areas');
@@ -35,13 +36,32 @@ const breadcrumbs = [
   { label: 'Service Areas', href: '/service-areas/' },
   { label: `${entry.data.city}, BC`, href: pagePath },
 ];
+
+const cityServiceSchema = buildServiceSchema({
+  name: `Flooring Installation in ${entry.data.city}, BC`,
+  description: entry.data.description,
+  url: `${SITE.domain}${pagePath}`,
+  serviceType: 'Flooring Installation',
+  city: entry.data.city,
+});
+
+const faqSchema = buildFaqSchema(entry.data.faqs);
+const ogAsset = await getImage({
+  src: entry.data.heroImage,
+  width: 1200,
+  height: 630,
+  format: 'jpeg',
+});
 ---
 
 <BaseLayout
   title={entry.data.seoTitle}
   description={entry.data.description}
   canonicalPath={pagePath}
+  ogImage={ogAsset.src}
+  ogImageAlt={entry.data.heroAlt}
   breadcrumbs={breadcrumbs}
+  extraSchemas={[cityServiceSchema, faqSchema]}
 >
   <SectionBand tone="linen" class="py-12 sm:py-16">
     <Container>

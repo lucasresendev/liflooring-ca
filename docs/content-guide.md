@@ -1,6 +1,6 @@
 # Content, Voice, and Maintenance Guide
 
-Operational guide for updating services, cities, samples, and completed projects in `liflooring.ca`.
+Operational guide for updating services, cities, samples, and completed projects for `L&I Flooring Services`.
 
 ## Voice and Copy Rules (Canadian English)
 

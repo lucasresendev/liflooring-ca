@@ -1,8 +1,8 @@
-# Engineering Case Study: `liflooring.ca`
+# Engineering Case Study: L&I Flooring Services Web Platform
 
 **Project:** Production web platform for `L&I Flooring Services` (West Kelowna, Kelowna, Lake Country, and Peachland, BC)  
 **Stack:** Astro 7.5.3, Tailwind CSS v4.3.5 (`@tailwindcss/vite`), Preact (islands only), `@astrojs/cloudflare` v15 (`cf` CLI), Playwright + `@axe-core/playwright`  
-**Methodology:** Lean Agile / GitHub Flow with 4 Milestones (`v0.1.0` to `v1.0.0`), Conventional Commits, ADRs, and Spec-Driven AI Engineering
+**Methodology:** Lean Agile / GitHub Flow with 5 Milestones (`v0.1.0` to `v1.1.0`), Conventional Commits, ADRs, and Spec-Driven AI Engineering
 
 ---
 
@@ -44,7 +44,7 @@ Rather than ad-hoc prompting, AI coding agents were governed through a structure
 
 - **21 static routes + edge Action Worker** compiled cleanly in **~1.6s to 2.2s** with zero TypeScript or Astro diagnostics across 43 source files.
 - **0 KB client JavaScript** on Home, all 6 service pages, all 4 Okanagan city pages, About, and Privacy Policy. Interactive Preact islands load strictly via `client:visible` on `/samples/` and `/contact/`.
-- **64/64 automated Playwright tests passing in CI** across Desktop Chrome and Mobile `375px` viewports:
+- **68/68 automated Playwright tests passing in CI** across Desktop Chrome and Mobile `375px` viewports:
   - **0 WCAG 2.2 AA violations** (`@axe-core/playwright`) on all 15 audited routes.
   - **100% raw HTML crawlability with JavaScript disabled** (`h1`, NAP, canonical, `robots.txt`, `/sitemap-index.xml`, and clean JSON-LD).
   - **End-to-end interactive funnel verified** (`/samples/` filter -> sample selection -> `/contact/` prefill -> Astro Action submission -> confirmation reference).

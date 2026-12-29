@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import CtaBand from '../../components/sections/CtaBand.astro';
 import FaqList from '../../components/sections/FaqList.astro';
@@ -12,7 +12,7 @@ import Container from '../../components/ui/Container.astro';
 import SectionBand from '../../components/ui/SectionBand.astro';
 import { SITE } from '../../config/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { buildServiceSchema } from '../../lib/schema';
+import { buildFaqSchema, buildServiceSchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
@@ -44,14 +44,24 @@ const serviceSchema = buildServiceSchema({
   url: `${SITE.domain}${pagePath}`,
   serviceType: entry.data.serviceType,
 });
+
+const faqSchema = buildFaqSchema(entry.data.faqs);
+const ogAsset = await getImage({
+  src: entry.data.heroImage,
+  width: 1200,
+  height: 630,
+  format: 'jpeg',
+});
 ---
 
 <BaseLayout
   title={entry.data.seoTitle}
   description={entry.data.description}
   canonicalPath={pagePath}
+  ogImage={ogAsset.src}
+  ogImageAlt={entry.data.heroAlt}
   breadcrumbs={breadcrumbs}
-  extraSchemas={[serviceSchema]}
+  extraSchemas={[serviceSchema, faqSchema]}
 >
   <SectionBand tone="linen" class="py-12 sm:py-16">
     <Container>

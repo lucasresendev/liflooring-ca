@@ -1,10 +1,14 @@
+const siteDomain = (import.meta.env.PUBLIC_SITE_URL || 'https://example.ca').replace(/\/+$/, '');
+const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'estimates@example.ca';
+const privacyEmail = import.meta.env.PUBLIC_PRIVACY_EMAIL || 'privacy@example.ca';
+
 export const SITE = {
   brandName: 'L&I Flooring Services',
   shortName: 'L&I Flooring',
   legalFounder: 'Lucas Diniz Inácio',
-  domain: 'https://liflooring.ca',
-  email: 'estimates@liflooring.ca',
-  privacyEmail: 'privacy@liflooring.ca',
+  domain: siteDomain,
+  email: contactEmail,
+  privacyEmail,
   phoneDisplay: '+1 236-338-3694',
   phoneHref: 'tel:+12363383694',
   smsHref: 'sms:+12363383694',

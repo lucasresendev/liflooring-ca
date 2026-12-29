@@ -6,8 +6,8 @@ Off-site entity alignment checklist for `L&I Flooring Services` across the Centr
 
 - Canonical name everywhere: **`L&I Flooring Services`**
 - Canonical phone everywhere: **`+1 236-338-3694`**
-- Canonical website everywhere: **`https://liflooring.ca/`**
-- Canonical email everywhere: **`estimates@liflooring.ca`** (retire `liconstructionservices@outlook.com` from public listings)
+- Canonical website everywhere: **`https://<your-domain>.ca/`** (set via `PUBLIC_SITE_URL` once domain is registered)
+- Canonical email everywhere: **`estimates@<your-domain>.ca`** (retire `liconstructionservices@outlook.com` from public listings once corporate mail is live)
 - Address rule (Service Area Business): **Hide residential street address** on Google Business Profile and public directories; list `West Kelowna, BC` and service areas only.
 
 ## 2. Google Business Profile (GBP) Setup
@@ -15,7 +15,7 @@ Off-site entity alignment checklist for `L&I Flooring Services` across the Centr
 - **Primary Category:** `Flooring contractor` (never `Flooring store`, which requires a public retail storefront).
 - **Secondary Categories (strictly real):** `Wood floor installation service`, `Carpet installer`, `Carpenter`, `Deck builder`.
 - **Service Areas:** West Kelowna, Kelowna, Lake Country, Peachland (BC).
-- **Website Link UTM:** `https://liflooring.ca/?utm_source=google&utm_medium=organic&utm_campaign=gbp`.
+- **Website Link UTM:** `https://<your-domain>.ca/?utm_source=google&utm_medium=organic&utm_campaign=gbp`.
 - **Cadence:** Upload 2 to 4 real completed job photos monthly (stripping personal items from frame) and request Google reviews asking satisfied clients to mention the service and city/neighbourhood.
 
 ## 3. Priority Canadian and Okanagan Citations

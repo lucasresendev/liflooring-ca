@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import logoHorizontal from '../assets/brand/logo-horizontal.png';
 import ogHomeAsset from '../assets/brand/og-home.png';
 import '../styles/global.css';
 import { SITE } from '../config/site';
@@ -7,6 +8,7 @@ import {
   buildBreadcrumbSchema,
   buildBusinessSchema,
   buildGraphSchema,
+  buildWebsiteSchema,
   type BreadcrumbItem,
   type SchemaNode,
 } from '../lib/schema';
@@ -44,8 +46,13 @@ const canonicalUrl = new URL(canonicalPath, SITE.domain).toString();
 const ogImageUrl = ogImage.startsWith('http')
   ? ogImage
   : new URL(ogImage, SITE.domain).toString();
+const businessLogoUrl = new URL(logoHorizontal.src, SITE.domain).toString();
+const businessImageUrl = new URL(ogHomeAsset.src, SITE.domain).toString();
 
-const graphNodes: SchemaNode[] = [buildBusinessSchema()];
+const graphNodes: SchemaNode[] = [
+  buildWebsiteSchema(),
+  buildBusinessSchema({ logoUrl: businessLogoUrl, imageUrl: businessImageUrl }),
+];
 
 if (breadcrumbs && breadcrumbs.length > 0) {
   graphNodes.push(buildBreadcrumbSchema(breadcrumbs));

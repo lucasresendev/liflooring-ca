@@ -1,14 +1,31 @@
 # Changelog
 
-All notable changes to `liflooring.ca` are documented in this file.
+All notable changes to the `L&I Flooring Services` web platform are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/) and [Conventional Commits v1.0.0](https://www.conventionalcommits.org/).
+
+## [1.1.0] - 2026-12-28
+
+### Added
+- Dynamic `src/pages/robots.txt.ts` build-time endpoint driven by `PUBLIC_SITE_URL`, replacing static `public/robots.txt`.
+- Enriched Schema.org `@graph` in `src/lib/schema.ts`: added `WebSite`, `FAQPage` (Home, service pages, city hubs), `CreativeWork` (project case studies), targeted city `Service` nodes, and `HomeAndConstructionBusiness` `founder`, `logo`, `image`, `knowsAbout`, and `openingHoursSpecification` (strictly omitting `aggregateRating`, `review`, and `streetAddress` per ADR 0005).
+- Per-page `1200x630` Open Graph JPEG images generated at build time for service, city, and project routes.
+- Accessible SVG `<ArrowIcon />` primitive, sticky floating Sample Bag tray (`data-floating-sample-bag`) with `sessionStorage` recovery, and sticky desktop conversion sidebars on service and city pages.
+- Expanded Playwright E2E suite to 68 automated checks across Desktop and Mobile Chromium (`sessionStorage` recovery, mobile `popover` dismiss, `WebSite`/`FAQPage`/`CreativeWork` JSON-LD).
+
+### Changed
+- Upgraded mobile navigation from `<details>` to native HTML `popover="auto"` drawer (`#mobile-nav`) with `::backdrop`, `aria-current="page"`, and `Escape`/light-dismiss support; moved utility top bar outside sticky `<header>`.
+- Refined `MobileActionBar` to 2 high-contrast buttons (`Call Now` and `Free Estimate`) with safe-area padding and post-Hero `IntersectionObserver` reveal, disabled on `/samples/` and `/contact/`.
+- Visually verified and replaced 7 stock photography assets with landscape `1600px` flooring, sundeck, and wood-swatch imagery; updated `docs/media-replacement-tracker.md`.
+- Upgraded `EstimateForm` city selector to 4 accessible radio cards (no silent default), unified heading, error border highlighting, SLA microcopy, and conditional Turnstile mount.
+- Environment-driven site URL and contact emails (`PUBLIC_SITE_URL`, `PUBLIC_CONTACT_EMAIL`, `PUBLIC_PRIVACY_EMAIL`) with RFC 2606 defaults and regenerated `src/assets/brand/og-home.png` without hardcoded pre-registration domain strings.
+- Standardized Canadian English spelling (`Mitred`) on project case studies and constrained `BeforeAfterToggle` portrait image container.
 
 ## [1.0.0] - 2026-12-28
 
 ### Added
 - Brand-aligned `1200x630` Open Graph image (`src/assets/brand/og-home.png`) wired cleanly through `BaseLayout.astro` without breaking `public/` EXIF hygiene.
 - Portfolio Engineering Case Study (`docs/case-study.md`) detailing architecture decisions, Spec-Driven AI Engineering workflow, and verified build/accessibility metrics.
-- Operational runbooks (`docs/runbooks/deploy-and-dns.md` and `docs/runbooks/gbp-and-citations.md`) covering `cf deploy`, `liflooring.ca` DNS/SPF/DKIM/DMARC, Resend activation, HomeStars unification, and Google Business Profile SAB setup.
+- Operational runbooks (`docs/runbooks/deploy-and-dns.md` and `docs/runbooks/gbp-and-citations.md`) covering `cf deploy`, production `.ca` DNS/SPF/DKIM/DMARC, Resend activation, HomeStars unification, and Google Business Profile SAB setup.
 - Finalized portfolio `README.md` with CI badge, Mermaid architecture diagram, and measured outcomes.
 
 ## [0.3.0] - 2026-12-28

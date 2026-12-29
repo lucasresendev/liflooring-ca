@@ -1,6 +1,6 @@
 # System Architecture and Route Map
 
-Living technical index of routes, content collections, UI components, and client hydration boundaries for `liflooring.ca`. Update this file whenever a route, island, or edge action is added or moved.
+Living technical index of routes, content collections, UI components, and client hydration boundaries for the `L&I Flooring Services` web platform. Update this file whenever a route, island, or edge action is added or moved.
 
 ## Runtime Topology
 
@@ -30,6 +30,7 @@ flowchart LR
 | `/about/` | `src/pages/about.astro` | `SITE` | Static | 0 KB |
 | `/contact/` | `src/pages/contact.astro` | `SITE`, `services` | Static + `EstimateForm` (`client:visible`) | ~5 KB (Preact) |
 | `/privacy-policy/` | `src/pages/privacy-policy.astro` | `SITE` | Static | 0 KB |
+| `/robots.txt` | `src/pages/robots.txt.ts` | `SITE.domain` | Prerendered endpoint | 0 KB |
 | `/_actions/*` | `src/actions/index.ts` | Zod 4 + Turnstile + Email | Edge Worker (`prerender = false`) | Server only |
 
 ## Directory Responsibilities
@@ -40,5 +41,5 @@ flowchart LR
 - `src/components/ui/`: 0 KB JS Design System primitives (`Button`, `Card`, `Badge`, `SectionBand`, `Container`).
 - `src/components/sections/`: Composable landing sections (`TrustBar`, `ProcessSteps`, `FaqList`, `OkanaganSvgMap`, `CtaBand`, `BeforeAfterToggle`).
 - `src/components/islands/`: Interactive Preact islands hydrated strictly via `client:visible`.
-- `src/lib/schema.ts`: `schema-dts` typed JSON-LD builders (`HomeAndConstructionBusiness`, `Service`, `BreadcrumbList`).
+- `src/lib/schema.ts`: `schema-dts` typed JSON-LD builders (`WebSite`, `HomeAndConstructionBusiness`, `Service`, `FAQPage`, `CreativeWork`, `BreadcrumbList`).
 - `src/lib/email.ts`: Decoupled email transport interface supporting `console` (local dev) and `resend` (production).

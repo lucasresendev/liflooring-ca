@@ -16,6 +16,7 @@ import Container from '../components/ui/Container.astro';
 import SectionBand from '../components/ui/SectionBand.astro';
 import { SITE } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildFaqSchema } from '../lib/schema';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const samples = (await getCollection('samples')).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
@@ -53,6 +54,7 @@ const homeFaqs = [
 <BaseLayout
   title="Flooring Installation Kelowna and West Kelowna | L&I Flooring Services"
   description="Mobile flooring showroom and installation specialists in West Kelowna, Kelowna, Lake Country, and Peachland, BC. Free in-home estimates and 1-year workmanship warranty."
+  extraSchemas={[buildFaqSchema(homeFaqs)]}
 >
   <SectionBand tone="linen" class="py-6 sm:py-14 lg:py-18">
     <Container>

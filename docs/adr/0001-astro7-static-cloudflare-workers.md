@@ -5,7 +5,7 @@
 
 ## Context
 
-`liflooring.ca` is a local service-area business platform for `L&I Flooring Services` (West Kelowna, Kelowna, Lake Country, Peachland, BC). Its sole business goals are local Google/AI discovery, trust establishment, and lead capture. It has no blog publishing pipeline, no user authentication, and no persistent user sessions.
+This platform is a local service-area business website for `L&I Flooring Services` (West Kelowna, Kelowna, Lake Country, Peachland, BC). Its sole business goals are local Google/AI discovery, trust establishment, and lead capture. It has no blog publishing pipeline, no user authentication, and no persistent user sessions.
 
 ## Decision
 

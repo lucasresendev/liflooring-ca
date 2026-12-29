@@ -1,4 +1,4 @@
-# liflooring.ca (L&I Flooring Services)
+# L&I Flooring Services Web Platform
 
 - **Stack**: Astro 7.5.3 (`output: 'static'`, `session: false`) / Tailwind CSS v4.3.5 (`@tailwindcss/vite`) / Preact (islands only) / `@astrojs/cloudflare` v15 (`cf` CLI + `cloudflare.config.ts`) / pnpm 12 / Node 22+
 - **Entry Points**: `astro.config.mjs`, `cloudflare.config.ts`, `src/config/site.ts`, `src/layouts/BaseLayout.astro`, `src/content.config.ts`, `src/actions/index.ts`

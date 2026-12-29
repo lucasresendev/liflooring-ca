@@ -2,7 +2,7 @@
 interface Props {
   href?: string;
   type?: 'button' | 'submit' | 'reset';
-  variant?: 'primary' | 'secondary' | 'outline' | 'inverse' | 'outline-inverse';
+  variant?: 'primary' | 'secondary' | 'outline' | 'outline-inverse';
   size?: 'md' | 'lg';
   class?: string;
   ariaLabel?: string;
@@ -30,8 +30,6 @@ const variantClasses: Record<NonNullable<Props['variant']>, string> = {
   secondary: 'bg-primary text-on-primary hover:bg-primary/90 border border-primary',
   outline:
     'bg-surface-lowest text-primary border border-primary hover:bg-primary-container',
-  inverse:
-    'bg-surface-lowest text-primary border border-surface-lowest hover:bg-surface-low',
   'outline-inverse':
     'bg-transparent text-on-primary border border-on-primary/70 hover:bg-on-primary/10',
 };

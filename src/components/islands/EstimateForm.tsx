@@ -334,7 +334,7 @@ export default function EstimateForm({
             <button
               type="button"
               onClick={handleClearSamples}
-              class="min-h-9 cursor-pointer text-xs font-semibold text-primary underline"
+              class="min-h-12 cursor-pointer px-2 text-xs font-semibold text-primary underline"
             >
               Clear Samples
             </button>
@@ -379,6 +379,7 @@ export default function EstimateForm({
             name="name"
             type="text"
             required
+            maxLength={80}
             autoComplete="name"
             enterKeyHint="next"
             value={name}
@@ -416,6 +417,7 @@ export default function EstimateForm({
             type="tel"
             inputMode="tel"
             required
+            maxLength={25}
             autoComplete="tel"
             enterKeyHint="next"
             value={phone}
@@ -559,6 +561,7 @@ export default function EstimateForm({
           id="estimate-notes"
           name="notes"
           rows={4}
+          maxLength={1000}
           value={notes}
           onInput={(e) => setNotes((e.target as HTMLTextAreaElement).value)}
           aria-describedby="estimate-notes-hint"

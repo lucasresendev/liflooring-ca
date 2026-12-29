@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import heroLivingRoom from '../assets/photos/stock/hero-living-room.jpg';
 import lucasPortrait from '../assets/photos/real/lucas-founder-portrait.jpg';
@@ -8,6 +8,7 @@ import CtaBand from '../components/sections/CtaBand.astro';
 import FaqList from '../components/sections/FaqList.astro';
 import OkanaganSvgMap from '../components/sections/OkanaganSvgMap.astro';
 import ProcessSteps from '../components/sections/ProcessSteps.astro';
+import ProjectCard from '../components/sections/ProjectCard.astro';
 import TrustBar from '../components/sections/TrustBar.astro';
 import ArrowIcon from '../components/ui/ArrowIcon.astro';
 import Badge from '../components/ui/Badge.astro';
@@ -86,11 +87,13 @@ const homeFaqs = [
 
         <div class="lg:col-span-6">
           <div class="craft-brackets overflow-hidden rounded-lg border border-outline-variant bg-surface-lowest p-1.5 sm:p-2">
-            <Image
+            <Picture
               src={heroLivingRoom}
               alt="Bright modern living room with wide-plank oak flooring and crisp white walls"
-              width={960}
-              height={600}
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={[480, 768, 960, 1280]}
+              sizes="(max-width: 1023px) 94vw, 560px"
               loading="eager"
               fetchpriority="high"
               class="aspect-[16/10] w-full rounded-sm object-cover lg:aspect-[3/2]"
@@ -124,11 +127,13 @@ const homeFaqs = [
         {
           services.map((service) => (
             <Card class="flex flex-col overflow-hidden transition-colors duration-150 hover:border-primary">
-              <Image
+              <Picture
                 src={service.data.heroImage}
                 alt={service.data.heroAlt}
-                width={640}
-                height={400}
+                formats={['avif', 'webp']}
+              fallbackFormat="webp"
+                widths={[400, 640]}
+                sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 380px"
                 loading="lazy"
                 class="aspect-[16/10] w-full object-cover"
               />
@@ -150,7 +155,7 @@ const homeFaqs = [
                 <div class="mt-5 border-t border-outline-variant/60 pt-4">
                   <a
                     href={`/services/${service.id}/`}
-                    class="inline-flex min-h-11 items-center gap-1.5 font-display text-sm font-semibold uppercase tracking-[0.04em] text-secondary hover:underline"
+                    class="inline-flex min-h-12 items-center gap-1.5 font-display text-sm font-semibold uppercase tracking-[0.04em] text-secondary hover:underline"
                   >
                     <span>Explore {service.data.shortTitle}</span>
                     <ArrowIcon />
@@ -193,13 +198,15 @@ const homeFaqs = [
               samples.map((sample) => (
                 <a
                   href={`/samples/?category=${sample.data.category}`}
-                  class="group overflow-hidden rounded-lg border border-on-primary/20 bg-surface-lowest text-on-surface transition-transform duration-200 hover:-translate-y-0.5"
+                  class="group overflow-hidden rounded-lg border border-on-primary/20 bg-surface-lowest text-on-surface transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
-                  <Image
+                  <Picture
                     src={sample.data.photo}
                     alt={sample.data.alt}
-                    width={480}
-                    height={300}
+                    formats={['avif', 'webp']}
+              fallbackFormat="webp"
+                    widths={[360, 480]}
+                    sizes="(max-width: 639px) 92vw, 320px"
                     loading="lazy"
                     class="aspect-[16/10] w-full object-cover"
                   />
@@ -228,20 +235,24 @@ const homeFaqs = [
       <div class="grid items-center gap-10 lg:grid-cols-12">
         <div class="lg:col-span-5">
           <div class="craft-brackets overflow-hidden rounded-lg border border-outline-variant bg-surface-lowest p-2">
-            <Image
+            <Picture
               src={lucasWorking}
               alt="Lucas Diniz Inácio cutting precision hardwood planks on a laser-guided mitre saw"
-              width={600}
-              height={800}
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={[400, 600]}
+              sizes="(max-width: 1023px) 92vw, 460px"
               loading="lazy"
               class="aspect-[3/4] w-full rounded-sm object-cover"
             />
             <div class="mt-2 flex items-center gap-3 rounded-sm bg-surface p-3">
-              <Image
+              <Picture
                 src={lucasPortrait}
                 alt="Portrait of Lucas Diniz Inácio, founder of L&I Flooring Services"
-                width={72}
-                height={72}
+                formats={['avif', 'webp']}
+              fallbackFormat="webp"
+                widths={[72, 144]}
+                sizes="56px"
                 loading="lazy"
                 class="h-14 w-14 shrink-0 rounded-full border-2 border-brand-green object-cover"
               />
@@ -267,31 +278,7 @@ const homeFaqs = [
           </p>
 
           <div class="mt-6 grid gap-4 sm:grid-cols-3">
-            {
-              projects.map((project) => (
-                <a
-                  href={`/projects/${project.id}/`}
-                  class="group overflow-hidden rounded-lg border border-outline-variant bg-surface-lowest"
-                >
-                  <Image
-                    src={project.data.primaryPhoto}
-                    alt={project.data.primaryAlt}
-                    width={360}
-                    height={270}
-                    loading="lazy"
-                    class="aspect-[4/3] w-full object-cover"
-                  />
-                  <div class="p-3.5">
-                    <p class="m-0 text-xs font-semibold uppercase text-secondary">
-                      {project.data.city}
-                    </p>
-                    <h3 class="mt-1 font-display text-base font-semibold uppercase leading-snug text-primary group-hover:underline">
-                      {project.data.title}
-                    </h3>
-                  </div>
-                </a>
-              ))
-            }
+            {projects.map((project) => <ProjectCard project={project} variant="compact" />)}
           </div>
 
           <div class="mt-7 flex flex-wrap gap-3">

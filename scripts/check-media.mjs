@@ -43,7 +43,7 @@ walk(SRC_DIR, (filePath) => {
 });
 
 if (errors.length > 0) {
-  console.error('Media hygiene check failed:\n' + errors.map((e) => `- ${e}`).join('\n'));
+  console.error(`Media hygiene check failed:\n${errors.map((e) => `- ${e}`).join('\n')}`);
   process.exit(1);
 }
 

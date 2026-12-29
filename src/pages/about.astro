@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import lucasPortrait from '../assets/photos/real/lucas-founder-portrait.jpg';
 import lucasWorking from '../assets/photos/real/lucas-mitre-saw.jpg';
 import CtaBand from '../components/sections/CtaBand.astro';
@@ -67,11 +67,13 @@ const principles = [
 
         <div class="lg:col-span-5">
           <div class="craft-brackets overflow-hidden rounded-lg border border-outline-variant bg-surface-lowest p-2">
-            <Image
+            <Picture
               src={lucasPortrait}
               alt="Portrait of Lucas Diniz Inácio, founder and lead flooring installer at L&I Flooring Services"
-              width={640}
-              height={640}
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={[400, 640]}
+              sizes="(max-width: 1023px) 92vw, 440px"
               loading="eager"
               fetchpriority="high"
               class="aspect-square w-full rounded-sm object-cover"
@@ -118,11 +120,13 @@ const principles = [
 
         <div class="lg:col-span-4">
           <div class="overflow-hidden rounded-lg border border-outline-variant bg-surface-lowest p-2">
-            <Image
+            <Picture
               src={lucasWorking}
               alt="Lucas Diniz Inácio operating a laser-guided mitre saw to cut oak flooring boards"
-              width={520}
-              height={690}
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={[380, 520]}
+              sizes="(max-width: 1023px) 92vw, 380px"
               loading="lazy"
               class="aspect-[3/4] w-full rounded-sm object-cover"
             />

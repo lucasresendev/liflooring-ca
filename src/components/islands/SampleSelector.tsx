@@ -259,20 +259,16 @@ export default function SampleSelector({ samples }: Props) {
       <div class="rounded-lg border border-outline-variant bg-surface-lowest p-4 sm:p-6">
         <div class="flex flex-col gap-4">
           {/* Row 1: Category tabs with live counts */}
-          <div>
+          <fieldset class="m-0 min-w-0 border-0 p-0">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="m-0 font-display text-sm font-semibold uppercase tracking-[0.04em] text-primary">
+              <legend class="p-0 font-display text-sm font-semibold uppercase tracking-[0.04em] text-primary">
                 Flooring Category
-              </p>
+              </legend>
               <p class="m-0 font-mono text-xs font-medium text-on-surface-variant">
                 Showing {filteredSamples.length} of {samples.length} styles
               </p>
             </div>
-            <div
-              class="pill-scroller mt-2 flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
-              role="group"
-              aria-label="Flooring categories"
-            >
+            <div class="pill-scroller mt-2 flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
               {CATEGORIES.map((cat) => {
                 const isActive = activeCategory === cat.id;
                 const count = categoryCounts[cat.id] || 0;
@@ -293,18 +289,14 @@ export default function SampleSelector({ samples }: Props) {
                 );
               })}
             </div>
-          </div>
+          </fieldset>
 
           {/* Row 2: Colour Tone Swatch Chips */}
-          <div class="border-t border-outline-variant/60 pt-3.5">
-            <p class="m-0 font-display text-sm font-semibold uppercase tracking-[0.04em] text-primary">
+          <fieldset class="m-0 min-w-0 border-0 border-t border-outline-variant/60 p-0 pt-3.5">
+            <legend class="p-0 font-display text-sm font-semibold uppercase tracking-[0.04em] text-primary">
               Colour Tone
-            </p>
-            <div
-              class="pill-scroller mt-2 flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
-              role="group"
-              aria-label="Colour tone filter"
-            >
+            </legend>
+            <div class="pill-scroller mt-2 flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
               {TONES.map((toneOption) => {
                 const isActive = activeTone === toneOption.id;
                 return (
@@ -331,11 +323,14 @@ export default function SampleSelector({ samples }: Props) {
                 );
               })}
             </div>
-          </div>
+          </fieldset>
 
           {/* Row 3: Performance Toggles + Lighting Preview Switch */}
           <div class="flex flex-col gap-3 border-t border-outline-variant/60 pt-3.5 lg:flex-row lg:items-center lg:justify-between">
-            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Household performance filters">
+            <fieldset
+              class="m-0 min-w-0 flex flex-wrap items-center gap-2 border-0 p-0"
+              aria-label="Household performance filters"
+            >
               <button
                 type="button"
                 aria-pressed={waterproofOnly}
@@ -393,13 +388,16 @@ export default function SampleSelector({ samples }: Props) {
                   Reset Filters
                 </button>
               )}
-            </div>
+            </fieldset>
 
             <div class="flex flex-wrap items-center gap-2 border-t border-outline-variant/50 pt-3 lg:border-t-0 lg:pt-0">
               <span class="font-mono text-xs font-semibold uppercase tracking-[0.05em] text-tertiary">
                 Room Light Preview:
               </span>
-              <div class="inline-flex rounded-sm border border-outline bg-surface p-0.5" role="group" aria-label="Room lighting preview">
+              <fieldset
+                class="m-0 inline-flex rounded-sm border border-outline bg-surface p-0.5"
+                aria-label="Room lighting preview"
+              >
                 <button
                   type="button"
                   aria-pressed={lightingMode === 'daylight'}
@@ -424,7 +422,7 @@ export default function SampleSelector({ samples }: Props) {
                 >
                   Warm Evening 2700K
                 </button>
-              </div>
+              </fieldset>
             </div>
           </div>
           {lightingMode === 'warm' && (
@@ -541,9 +539,8 @@ export default function SampleSelector({ samples }: Props) {
       )}
 
       {selectedSamples.length > 0 ? (
-        <div
+        <section
           data-floating-sample-bag
-          role="region"
           aria-label="Selected samples tray"
           class="sticky bottom-3 z-30 mt-8 rounded-lg border-2 border-primary bg-surface-lowest/98 p-4 shadow-xl backdrop-blur-xs"
         >
@@ -574,11 +571,10 @@ export default function SampleSelector({ samples }: Props) {
               </a>
             </div>
           </div>
-        </div>
+        </section>
       ) : (
-        <div
+        <section
           class="mt-8 rounded-lg border border-outline-variant bg-surface-lowest p-6"
-          role="region"
           aria-label="Selected samples summary"
         >
           <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
@@ -597,7 +593,7 @@ export default function SampleSelector({ samples }: Props) {
               Book Free Sample Visit
             </a>
           </div>
-        </div>
+        </section>
       )}
 
       {/* Native HTML <dialog>: Inspect Grain Lightbox */}

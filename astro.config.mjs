@@ -30,7 +30,7 @@ export default defineConfig({
       name: 'Oswald',
       cssVariable: '--font-display',
       provider: fontProviders.fontsource(),
-      weights: ['500', '600', '700'],
+      weights: ['600', '700'],
       styles: ['normal'],
     },
     {

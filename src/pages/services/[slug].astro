@@ -1,13 +1,14 @@
 ---
-import { getImage, Image } from 'astro:assets';
+import { getImage, Picture } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import CtaBand from '../../components/sections/CtaBand.astro';
 import FaqList from '../../components/sections/FaqList.astro';
+import ProjectCard from '../../components/sections/ProjectCard.astro';
+import SidebarEstimateCard from '../../components/sections/SidebarEstimateCard.astro';
 import TrustBar from '../../components/sections/TrustBar.astro';
 import ArrowIcon from '../../components/ui/ArrowIcon.astro';
 import Badge from '../../components/ui/Badge.astro';
 import Button from '../../components/ui/Button.astro';
-import Card from '../../components/ui/Card.astro';
 import Container from '../../components/ui/Container.astro';
 import SectionBand from '../../components/ui/SectionBand.astro';
 import { SITE } from '../../config/site';
@@ -84,12 +85,14 @@ const ogAsset = await getImage({
           </div>
         </div>
         <div class="lg:col-span-6">
-          <div class="overflow-hidden rounded-lg border border-outline-variant bg-surface-lowest p-2">
-            <Image
+          <div class="craft-brackets overflow-hidden rounded-lg border border-outline-variant bg-surface-lowest p-2">
+            <Picture
               src={entry.data.heroImage}
               alt={entry.data.heroAlt}
-              width={900}
-              height={600}
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={[480, 768, 960]}
+              sizes="(max-width: 1023px) 94vw, 560px"
               loading="eager"
               fetchpriority="high"
               class="aspect-[3/2] w-full rounded-sm object-cover"
@@ -153,44 +156,21 @@ const ogAsset = await getImage({
         </div>
 
         <aside class="space-y-6 lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
-          <div class="rounded-lg border-2 border-primary bg-surface-lowest p-6 shadow-sm">
-            <p class="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-secondary">
-              Free Mobile Showroom Visit
-            </p>
-            <h2 class="mt-1.5 font-display text-2xl font-bold uppercase text-primary">
-              Request Free {entry.data.shortTitle} Estimate
-            </h2>
-            <ul class="mt-3 space-y-2 text-sm text-on-surface-variant">
-              <li class="flex items-start gap-2">
-                <span aria-hidden="true" class="mt-1.5 h-2 w-2 shrink-0 bg-brand-green" />
-                <span>In-home measurement and written itemized quote</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span aria-hidden="true" class="mt-1.5 h-2 w-2 shrink-0 bg-brand-green" />
-                <span>Curated samples viewed under your own lighting</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span aria-hidden="true" class="mt-1.5 h-2 w-2 shrink-0 bg-brand-green" />
-                <span>Backed by our {SITE.warrantyLabel}</span>
-              </li>
-            </ul>
-            <div class="mt-5 flex flex-col gap-2.5">
-              <Button href={`/contact/?service=${entry.id}`} variant="primary" class="w-full">
-                Request Free Estimate
-              </Button>
-              <a
-                href={SITE.phoneHref}
-                class="flex min-h-12 items-center justify-center rounded-sm border border-outline-variant bg-surface px-4 font-mono text-sm font-semibold whitespace-nowrap text-primary hover:border-primary hover:text-secondary"
-              >
-                Call or Text {SITE.phoneDisplay}
-              </a>
-            </div>
-          </div>
+          <SidebarEstimateCard
+            eyebrow="Free Mobile Showroom Visit"
+            heading={`Request Free ${entry.data.shortTitle} Estimate`}
+            contactHref={`/contact/?service=${entry.id}`}
+            bullets={[
+              'In-home measurement and written itemized quote',
+              'Curated samples viewed under your own lighting',
+              `Backed by our ${SITE.warrantyLabel}`,
+            ]}
+          />
 
           <div class="rounded-lg border border-outline-variant bg-surface p-6">
-            <h3 class="font-display text-xl font-semibold uppercase text-primary">
+            <h2 class="font-display text-xl font-semibold uppercase text-primary">
               Best Fit Across Central Okanagan Homes
-            </h3>
+            </h2>
             <ul class="mt-4 space-y-3 text-sm leading-relaxed text-on-surface-variant">
               {
                 entry.data.useCases.map((item) => (
@@ -204,16 +184,16 @@ const ogAsset = await getImage({
           </div>
 
           <div class="rounded-lg border border-outline-variant bg-surface-lowest p-6">
-            <h3 class="font-display text-lg font-semibold uppercase text-primary">
+            <h2 class="font-display text-lg font-semibold uppercase text-primary">
               Available Across 4 Okanagan Cities
-            </h3>
+            </h2>
             <ul class="mt-3 grid grid-cols-2 gap-2 text-sm">
               {
                 SITE.serviceAreas.map((area) => (
                   <li>
                     <a
                       href={`/service-areas/${area.slug}/`}
-                      class="flex min-h-11 items-center rounded-sm border border-outline-variant px-3 font-semibold text-primary hover:border-secondary hover:bg-secondary-container/40"
+                      class="flex min-h-12 items-center rounded-sm border border-outline px-3 font-semibold text-primary hover:border-secondary hover:bg-secondary-container/40"
                     >
                       {area.name}, BC
                     </a>
@@ -245,34 +225,7 @@ const ogAsset = await getImage({
             </Button>
           </div>
           <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {
-              matchingProjects.map((project) => (
-                <Card class="flex flex-col overflow-hidden hover:border-primary">
-                  <Image
-                    src={project.data.primaryPhoto}
-                    alt={project.data.primaryAlt}
-                    width={520}
-                    height={390}
-                    loading="lazy"
-                    class="aspect-[4/3] w-full object-cover"
-                  />
-                  <div class="flex flex-1 flex-col p-5">
-                    <div class="flex flex-wrap gap-2">
-                      <Badge tone="green">{project.data.city}</Badge>
-                      <Badge tone="neutral">{project.data.neighbourhood}</Badge>
-                    </div>
-                    <h3 class="mt-3 font-display text-xl font-semibold uppercase text-primary">
-                      <a href={`/projects/${project.id}/`} class="hover:text-secondary hover:underline">
-                        {project.data.title}
-                      </a>
-                    </h3>
-                    <p class="mt-2 flex-1 text-sm leading-relaxed text-on-surface-variant">
-                      {project.data.description}
-                    </p>
-                  </div>
-                </Card>
-              ))
-            }
+            {matchingProjects.map((project) => <ProjectCard project={project} />)}
           </div>
         </Container>
       </SectionBand>
@@ -323,27 +276,3 @@ const ogAsset = await getImage({
 
   <CtaBand />
 </BaseLayout>
-
-<style>
-  .prose-content :global(h2) {
-    font-family: var(--font-display);
-    font-size: 1.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    color: var(--color-primary);
-    margin-top: 2rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .prose-content :global(ul) {
-    list-style-type: disc;
-    padding-left: 1.5rem;
-  }
-
-  .prose-content :global(a) {
-    color: var(--color-secondary);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-</style>

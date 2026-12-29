@@ -1,11 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import CtaBand from '../../components/sections/CtaBand.astro';
+import ProjectCard from '../../components/sections/ProjectCard.astro';
 import TrustBar from '../../components/sections/TrustBar.astro';
 import Badge from '../../components/ui/Badge.astro';
-import Button from '../../components/ui/Button.astro';
-import Card from '../../components/ui/Card.astro';
 import Container from '../../components/ui/Container.astro';
 import SectionBand from '../../components/ui/SectionBand.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -19,7 +17,7 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title="Completed Flooring Projects in Kelowna and West Kelowna | L&I"
+  title="Completed Flooring Projects Across Central Okanagan | L&I"
   description="Browse real residential flooring, mitred staircase, and hardwood installation projects completed by L&I Flooring Services across the Central Okanagan."
   breadcrumbs={breadcrumbs}
 >
@@ -31,7 +29,7 @@ const breadcrumbs = [
           Completed Flooring Projects
         </h1>
         <p class="mt-4 text-lg leading-relaxed text-on-surface-variant">
-          Real residential flooring, custom mitred staircase, and finishing projects completed across West Kelowna, Kelowna, Lake Country, and Peachland.
+          Real residential flooring, custom mitred staircase, and finishing projects completed across Kelowna, West Kelowna, Lake Country, and Peachland.
         </p>
       </div>
     </Container>
@@ -42,42 +40,7 @@ const breadcrumbs = [
   <SectionBand tone="white">
     <Container>
       <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {
-          projects.map((project) => (
-            <Card class="flex flex-col overflow-hidden hover:border-primary">
-              <Image
-                src={project.data.primaryPhoto}
-                alt={project.data.primaryAlt}
-                width={520}
-                height={390}
-                loading="lazy"
-                class="aspect-[4/3] w-full object-cover"
-              />
-              <div class="flex flex-1 flex-col p-6">
-                <div class="flex flex-wrap items-center gap-2">
-                  <Badge tone="green">{project.data.city}</Badge>
-                  <Badge tone="neutral">{project.data.neighbourhood}</Badge>
-                </div>
-                <h2 class="mt-3 font-display text-2xl font-semibold uppercase text-primary">
-                  <a href={`/projects/${project.id}/`} class="hover:text-secondary hover:underline">
-                    {project.data.title}
-                  </a>
-                </h2>
-                <p class="mt-2 flex-1 text-sm leading-relaxed text-on-surface-variant">
-                  {project.data.description}
-                </p>
-                <p class="mt-3 font-mono text-xs text-tertiary">
-                  {project.data.serviceLabel} | {project.data.durationLabel}
-                </p>
-                <div class="mt-5 border-t border-outline-variant/60 pt-4">
-                  <Button href={`/projects/${project.id}/`} variant="outline" class="w-full">
-                    View Project Case Study
-                  </Button>
-                </div>
-              </div>
-            </Card>
-          ))
-        }
+        {projects.map((project) => <ProjectCard project={project} variant="detailed" />)}
       </div>
       <p class="mt-8 text-xs text-on-surface-variant">
         Homeowner privacy note: in accordance with BC PIPA standards, only city and general neighbourhood names are published.

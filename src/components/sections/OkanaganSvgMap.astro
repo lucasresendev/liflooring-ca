@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../../config/site';
+import ArrowIcon from '../ui/ArrowIcon.astro';
 
 interface Props {
   activeCity?: string;
@@ -33,65 +34,170 @@ const cityCards = [
     summary: 'Beach Avenue, Ponderosa, Trepanier, Upper and Lower Princeton, and Antlers Beach.',
   },
 ] as const;
+
+const isActive = (name: string) => activeCity === name;
 ---
 
-<div class="grid items-center gap-10 lg:grid-cols-12">
+<div class="grid items-center gap-8 lg:grid-cols-12">
   <div class="lg:col-span-5">
-    <div class="rounded-lg border border-outline-variant bg-surface-lowest p-5">
+    <div class="rounded-lg border border-outline-variant bg-surface-lowest p-4">
       <svg
-        viewBox="0 0 360 440"
+        viewBox="0 0 440 440"
         class="h-auto w-full"
-        role="img"
-        aria-label="Schematic service area map of Okanagan Lake showing Lake Country, Kelowna, West Kelowna, and Peachland"
+        role="group"
+        aria-label="Interactive service area map of Okanagan Lake showing Lake Country, Kelowna, West Kelowna, and Peachland"
       >
-        <rect width="360" height="440" rx="6" fill="#FAF8F4" />
+        <rect width="440" height="440" rx="6" fill="#FAF8F4" />
         <!-- Okanagan Lake stylized silhouette -->
         <path
-          d="M192 24 C178 65, 184 110, 174 155 C166 190, 152 220, 158 265 C163 305, 142 348, 128 416 L168 416 C182 355, 198 310, 194 265 C190 220, 206 188, 214 148 C222 108, 226 65, 232 24 Z"
+          d="M214 24 C200 65, 206 110, 196 155 C188 190, 174 220, 180 265 C185 305, 164 348, 150 412 L192 412 C206 355, 222 310, 218 265 C214 220, 230 188, 238 148 C246 108, 250 65, 256 24 Z"
           fill="#E6F0F3"
           stroke="#023442"
           stroke-opacity="0.25"
           stroke-width="2"
         />
-        <!-- Wood Lake hint -->
-        <ellipse cx="268" cy="78" rx="18" ry="30" fill="#E6F0F3" stroke="#023442" stroke-opacity="0.25" stroke-width="1.5" />
-        <!-- Highway 97 corridor line -->
+        <!-- Wood Lake -->
+        <ellipse cx="304" cy="78" rx="18" ry="28" fill="#E6F0F3" stroke="#023442" stroke-opacity="0.25" stroke-width="1.5" />
+        <!-- Highway 97 corridor -->
         <path
-          d="M250 38 C236 105, 224 165, 212 206 L150 220 C125 250, 114 310, 108 378"
+          d="M282 36 C268 104, 254 164, 240 206 L172 222 C146 254, 134 312, 128 378"
           fill="none"
           stroke="#7C4D25"
           stroke-width="2.5"
           stroke-dasharray="6 5"
         />
-        <!-- W.R. Bennett Bridge line -->
-        <line x1="158" y1="218" x2="205" y2="208" stroke="#023442" stroke-width="4" />
+        <!-- W.R. Bennett Bridge -->
+        <line x1="180" y1="220" x2="232" y2="208" stroke="#023442" stroke-width="4" />
 
-        <!-- Lake Country marker -->
-        <circle cx="242" cy="86" r="8" fill="#023442" />
-        <circle cx="242" cy="86" r="3" fill="#00A846" />
-        <text x="148" y="82" fill="#023442" font-family="Oswald, sans-serif" font-size="14" font-weight="600">LAKE COUNTRY</text>
-        <text x="148" y="98" fill="#454F54" font-family="Open Sans, sans-serif" font-size="11">Winfield, Oyama, Carr's Landing</text>
+        <!-- Lake Country -->
+        <a href="/service-areas/lake-country/">
+          <title>Explore Lake Country Flooring Services</title>
+          <circle cx="272" cy="86" r={isActive('Lake Country') ? '11' : '9'} fill={isActive('Lake Country') ? '#006E2B' : '#023442'} />
+          <circle cx="272" cy="86" r="3.5" fill="#FFFFFF" />
+          <text
+            x="254"
+            y="80"
+            text-anchor="end"
+            fill="#023442"
+            font-family="Oswald, sans-serif"
+            font-size="15"
+            font-weight="700"
+            style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 4px;"
+          >
+            LAKE COUNTRY
+          </text>
+          <text
+            x="254"
+            y="96"
+            text-anchor="end"
+            fill="#454F54"
+            font-family="Open Sans, sans-serif"
+            font-size="11"
+            style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 3px;"
+          >
+            Winfield, Oyama, Carr's Landing
+          </text>
+        </a>
 
-        <!-- Kelowna marker -->
-        <circle cx="222" cy="206" r="9" fill="#023442" />
-        <circle cx="222" cy="206" r="3.5" fill="#00A846" />
-        <text x="236" y="203" fill="#023442" font-family="Oswald, sans-serif" font-size="15" font-weight="700">KELOWNA</text>
-        <text x="236" y="219" fill="#454F54" font-family="Open Sans, sans-serif" font-size="11">Mission, Glenmore, Rutland</text>
+        <!-- Kelowna -->
+        <a href="/service-areas/kelowna/">
+          <title>Explore Kelowna Flooring Services</title>
+          <circle cx="248" cy="206" r={isActive('Kelowna') ? '11' : '9'} fill={isActive('Kelowna') ? '#006E2B' : '#023442'} />
+          <circle cx="248" cy="206" r="3.5" fill="#FFFFFF" />
+          <text
+            x="266"
+            y="202"
+            fill="#023442"
+            font-family="Oswald, sans-serif"
+            font-size="15"
+            font-weight="700"
+            style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 4px;"
+          >
+            KELOWNA
+          </text>
+          <text
+            x="266"
+            y="218"
+            fill="#454F54"
+            font-family="Open Sans, sans-serif"
+            font-size="11"
+            style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 3px;"
+          >
+            Mission, Glenmore,
+          </text>
+          <text
+            x="266"
+            y="232"
+            fill="#454F54"
+            font-family="Open Sans, sans-serif"
+            font-size="11"
+            style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 3px;"
+          >
+            Rutland, Wilden
+          </text>
+        </a>
 
-        <!-- West Kelowna marker (Base) -->
-        <circle cx="136" cy="232" r="10" fill="#006E2B" />
-        <circle cx="136" cy="232" r="4" fill="#FFFFFF" />
-        <text x="20" y="228" fill="#023442" font-family="Oswald, sans-serif" font-size="15" font-weight="700">WEST KELOWNA</text>
-        <text x="20" y="244" fill="#006E2B" font-family="Open Sans, sans-serif" font-size="11" font-weight="600">Local Base (V4T 2J3)</text>
+        <!-- West Kelowna (Base) -->
+        <a href="/service-areas/west-kelowna/">
+          <title>Explore West Kelowna Flooring Services</title>
+          <circle cx="164" cy="236" r="10" fill="#006E2B" />
+          <circle cx="164" cy="236" r="4" fill="#FFFFFF" />
+          <text
+            x="148"
+            y="232"
+            text-anchor="end"
+            fill="#023442"
+            font-family="Oswald, sans-serif"
+            font-size="15"
+            font-weight="700"
+            style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 4px;"
+          >
+            WEST KELOWNA
+          </text>
+          <text
+            x="148"
+            y="248"
+            text-anchor="end"
+            fill="#006E2B"
+            font-family="Open Sans, sans-serif"
+            font-size="11"
+            font-weight="600"
+            style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 3px;"
+          >
+            Local Base (V4T 2J3)
+          </text>
+        </a>
 
-        <!-- Peachland marker -->
-        <circle cx="110" cy="356" r="8" fill="#023442" />
-        <circle cx="110" cy="356" r="3" fill="#00A846" />
-        <text x="126" y="352" fill="#023442" font-family="Oswald, sans-serif" font-size="14" font-weight="600">PEACHLAND</text>
-        <text x="126" y="368" fill="#454F54" font-family="Open Sans, sans-serif" font-size="11">Beach Ave, Ponderosa, Trepanier</text>
+        <!-- Peachland -->
+        <a href="/service-areas/peachland/">
+          <title>Explore Peachland Flooring Services</title>
+          <circle cx="132" cy="356" r={isActive('Peachland') ? '11' : '9'} fill={isActive('Peachland') ? '#006E2B' : '#023442'} />
+          <circle cx="132" cy="356" r="3.5" fill="#FFFFFF" />
+          <text
+            x="150"
+            y="352"
+            fill="#023442"
+            font-family="Oswald, sans-serif"
+            font-size="15"
+            font-weight="700"
+            style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 4px;"
+          >
+            PEACHLAND
+          </text>
+          <text
+            x="150"
+            y="368"
+            fill="#454F54"
+            font-family="Open Sans, sans-serif"
+            font-size="11"
+            style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 3px;"
+          >
+            Beach Ave, Ponderosa, Trepanier
+          </text>
+        </a>
 
         <!-- Legend -->
-        <text x="18" y="422" fill="#454F54" font-family="Source Code Pro, monospace" font-size="10">
+        <text x="18" y="424" fill="#454F54" font-family="Source Code Pro, monospace" font-size="10.5">
           HWY 97 CORRIDOR | CENTRAL OKANAGAN, BC
         </text>
       </svg>
@@ -102,14 +208,14 @@ const cityCards = [
     <div class="grid gap-4 sm:grid-cols-2">
       {
         cityCards.map((city) => {
-          const isCurrent = activeCity === city.name;
+          const current = isActive(city.name);
           return (
             <a
               href={`/service-areas/${city.slug}/`}
-              aria-current={isCurrent ? 'page' : undefined}
+              aria-current={current ? 'page' : undefined}
               class:list={[
                 'group flex flex-col justify-between rounded-lg border p-5 transition-colors duration-150',
-                isCurrent
+                current
                   ? 'border-secondary bg-secondary-container/40'
                   : 'border-outline-variant bg-surface-lowest hover:border-primary',
               ]}
@@ -119,7 +225,7 @@ const cityCards = [
                   <h3 class="font-display text-xl font-semibold uppercase text-primary group-hover:text-secondary">
                     {city.name}, BC
                   </h3>
-                  <span class="rounded-sm bg-primary-container px-2 py-0.5 text-xs font-semibold uppercase text-primary">
+                  <span class="shrink-0 rounded-sm bg-primary-container px-2 py-0.5 text-xs font-semibold uppercase text-primary">
                     {city.badge}
                   </span>
                 </div>
@@ -127,8 +233,9 @@ const cityCards = [
                   {city.summary}
                 </p>
               </div>
-              <span class="mt-4 inline-flex min-h-10 items-center font-display text-sm font-semibold uppercase tracking-[0.04em] text-secondary group-hover:underline">
-                Explore {city.name} Flooring Services -&gt;
+              <span class="mt-4 inline-flex min-h-10 items-center gap-1.5 font-display text-sm font-semibold uppercase tracking-[0.04em] text-secondary group-hover:underline">
+                <span>Explore {city.name}</span>
+                <ArrowIcon />
               </span>
             </a>
           );
@@ -138,7 +245,7 @@ const cityCards = [
     <p class="mt-4 text-sm text-on-surface-variant">
       Questions about your specific neighbourhood? Call or text
       {' '}
-      <a href={SITE.phoneHref} class="font-mono font-semibold text-primary underline">
+      <a href={SITE.phoneHref} class="font-mono font-semibold whitespace-nowrap text-primary underline">
         {SITE.phoneDisplay}
       </a>
       {' '}

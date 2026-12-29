@@ -88,6 +88,17 @@
   }
 
   [id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 5.5rem;
   }
+}
+
+/* Native Popover API mobile drawer backdrop */
+#mobile-nav::backdrop {
+  background-color: rgb(2 52 66 / 0.5);
+  backdrop-filter: blur(2px);
+}
+
+#mobile-nav:popover-open {
+  display: flex;
+  flex-direction: column;
 }

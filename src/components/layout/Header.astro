@@ -16,35 +16,35 @@ const navLinks = [
 ] as const;
 ---
 
-<header class="sticky top-0 z-40 border-b border-outline-variant bg-surface-lowest/98 backdrop-blur-xs">
-  <div class="bg-primary text-on-primary">
-    <Container class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2 text-sm">
-      <p class="m-0 font-normal text-on-primary/95">
-        Serving West Kelowna, Kelowna, Lake Country, and Peachland, BC
-      </p>
-      <div class="flex items-center gap-4 font-mono text-sm">
-        <a
-          href={SITE.phoneHref}
-          class="inline-flex min-h-9 items-center gap-1.5 font-medium text-on-primary underline-offset-4 hover:underline"
-        >
-          <span>Call</span>
-          <span>{SITE.phoneDisplay}</span>
-        </a>
-        <span aria-hidden="true" class="text-on-primary/40">|</span>
-        <a
-          href={SITE.smsHref}
-          class="inline-flex min-h-9 items-center font-medium text-on-primary underline-offset-4 hover:underline"
-        >
-          Text Us
-        </a>
-      </div>
-    </Container>
-  </div>
+<div class="hidden bg-primary text-on-primary lg:block">
+  <Container class="flex items-center justify-between gap-6 py-2 text-sm">
+    <p class="m-0 font-normal text-on-primary/95">
+      Serving West Kelowna, Kelowna, Lake Country, and Peachland, BC
+    </p>
+    <div class="flex items-center gap-4 font-mono text-sm">
+      <a
+        href={SITE.phoneHref}
+        class="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap font-medium text-on-primary underline-offset-4 hover:underline"
+      >
+        <span>Call</span>
+        <span>{SITE.phoneDisplay}</span>
+      </a>
+      <span aria-hidden="true" class="text-on-primary/40">|</span>
+      <a
+        href={SITE.smsHref}
+        class="inline-flex min-h-9 items-center whitespace-nowrap font-medium text-on-primary underline-offset-4 hover:underline"
+      >
+        Text Us
+      </a>
+    </div>
+  </Container>
+</div>
 
-  <Container class="flex items-center justify-between gap-4 py-3">
+<header class="sticky top-0 z-40 border-b border-outline-variant bg-surface-lowest/98 backdrop-blur-xs">
+  <Container class="flex items-center justify-between gap-3 py-2 lg:py-3">
     <a
       href="/"
-      class="inline-flex min-h-12 shrink-0 items-center rounded-sm focus-visible:outline-offset-4"
+      class="inline-flex min-h-11 shrink-0 items-center rounded-sm focus-visible:outline-offset-4"
       aria-label={`${SITE.brandName} Home`}
     >
       <Image
@@ -53,11 +53,12 @@ const navLinks = [
         width={154}
         height={70}
         loading="eager"
-        class="h-11 w-auto sm:h-12"
+        decoding="sync"
+        class="h-10 w-auto sm:h-11 lg:h-12"
       />
     </a>
 
-    <nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
+    <nav aria-label="Primary" class="hidden items-center gap-1 lg:flex">
       {
         navLinks.map((link) => {
           const isActive = currentPath.startsWith(link.href);
@@ -81,13 +82,23 @@ const navLinks = [
 
     <div class="hidden items-center gap-3 lg:flex">
       <Button href="/contact/" variant="primary" size="md">
-        Request a Free Estimate
+        Request Free Estimate
       </Button>
     </div>
 
-    <details class="group relative lg:hidden">
-      <summary
-        class="inline-flex min-h-12 min-w-12 cursor-pointer list-none items-center gap-2 rounded-sm border border-primary bg-surface-lowest px-4 font-display text-sm font-semibold uppercase tracking-[0.04em] text-primary hover:bg-primary-container"
+    <div class="flex items-center gap-2 lg:hidden">
+      <a
+        href={SITE.phoneHref}
+        class="inline-flex min-h-12 items-center rounded-sm border border-outline-variant bg-surface px-3 font-mono text-xs font-semibold whitespace-nowrap text-primary hover:border-primary"
+      >
+        Call
+      </a>
+      <button
+        type="button"
+        popovertarget="mobile-nav"
+        popovertargetaction="toggle"
+        aria-controls="mobile-nav"
+        class="inline-flex min-h-12 min-w-12 cursor-pointer items-center gap-2 rounded-sm border border-primary bg-surface-lowest px-3.5 font-display text-sm font-semibold uppercase tracking-[0.04em] text-primary hover:bg-primary-container"
       >
         <svg
           aria-hidden="true"
@@ -99,28 +110,62 @@ const navLinks = [
           <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="square" />
         </svg>
         <span>Menu</span>
-      </summary>
-      <div
-        class="absolute right-0 mt-2 w-72 rounded-lg border border-outline-variant bg-surface-lowest p-4 shadow-lg"
-      >
-        <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
-          {
-            navLinks.map((link) => (
-              <a
-                href={link.href}
-                class="flex min-h-12 items-center rounded-sm px-3 font-semibold text-on-surface hover:bg-surface-low hover:text-primary"
-              >
-                {link.label}
-              </a>
-            ))
-          }
-          <div class="mt-3 border-t border-outline-variant pt-3">
-            <Button href="/contact/" variant="primary" class="w-full">
-              Request a Free Estimate
-            </Button>
-          </div>
-        </nav>
-      </div>
-    </details>
+      </button>
+    </div>
   </Container>
 </header>
+
+<div
+  id="mobile-nav"
+  popover="auto"
+  class="fixed inset-y-0 right-0 left-auto m-0 h-dvh w-full max-w-xs border-l border-outline-variant bg-surface-lowest p-5 text-on-surface shadow-2xl"
+>
+  <div class="flex items-center justify-between border-b border-outline-variant pb-4">
+    <span class="font-display text-lg font-bold uppercase text-primary">{SITE.brandName}</span>
+    <button
+      type="button"
+      popovertarget="mobile-nav"
+      popovertargetaction="hide"
+      class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-sm border border-outline-variant bg-surface px-3 font-display text-sm font-semibold uppercase text-primary hover:border-primary"
+    >
+      Close
+    </button>
+  </div>
+
+  <nav aria-label="Mobile" class="mt-4 flex flex-1 flex-col gap-1">
+    {
+      navLinks.map((link) => {
+        const isActive = currentPath.startsWith(link.href);
+        return (
+          <a
+            href={link.href}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'flex min-h-12 items-center rounded-sm border-l-4 px-3.5 text-base font-semibold transition-colors',
+              isActive
+                ? 'border-secondary bg-primary-container text-primary'
+                : 'border-transparent text-on-surface hover:bg-surface-low hover:text-primary',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })
+    }
+  </nav>
+
+  <div class="mt-6 space-y-3 border-t border-outline-variant pt-5">
+    <p class="m-0 text-xs leading-relaxed text-on-surface-variant">
+      Serving West Kelowna, Kelowna, Lake Country, and Peachland, BC
+    </p>
+    <a
+      href={SITE.phoneHref}
+      class="flex min-h-12 items-center justify-center rounded-sm border border-primary bg-surface px-4 font-mono text-sm font-semibold whitespace-nowrap text-primary hover:bg-primary-container"
+    >
+      Call {SITE.phoneDisplay}
+    </a>
+    <Button href="/contact/" variant="primary" class="w-full">
+      Request Free Estimate
+    </Button>
+  </div>
+</div>

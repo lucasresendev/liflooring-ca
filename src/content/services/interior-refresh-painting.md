@@ -16,7 +16,7 @@ specs:
   - label: "Delivery Model"
     value: "One point of contact, one clear written quote, and one coordinated schedule from measure to final walkthrough"
   - label: "Optimal Sequence"
-    value: "Surface prep and patching -> ceilings and walls painted -> new flooring installed -> trim fitted and caulked -> final trim coats"
+    value: "Surface prep and patching → ceilings and walls painted → new flooring installed → trim fitted and caulked → final trim coats"
   - label: "Paint and Air Quality"
     value: "Low-VOC and zero-VOC waterborne interior acrylics and durable trim enamels"
   - label: "Home Protection"

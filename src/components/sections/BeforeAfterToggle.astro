@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
@@ -55,16 +55,18 @@ const {
     </div>
   </div>
 
-  <div class="mt-4 grid gap-4 sm:grid-cols-2" data-photo-grid>
+  <div class="mx-auto mt-4 max-w-lg" data-photo-grid>
     <figure
       data-view-panel="primary"
       class="m-0 overflow-hidden rounded-sm border border-outline-variant bg-surface"
     >
-      <Image
+      <Picture
         src={primaryPhoto}
         alt={primaryAlt}
-        width={520}
-        height={390}
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[380, 520, 680]}
+        sizes="(max-width: 639px) 92vw, 512px"
         loading="eager"
         class="aspect-[4/3] w-full object-cover"
       />
@@ -75,13 +77,16 @@ const {
 
     <figure
       data-view-panel="secondary"
+      hidden
       class="m-0 overflow-hidden rounded-sm border border-outline-variant bg-surface"
     >
-      <Image
+      <Picture
         src={secondaryPhoto}
         alt={secondaryAlt}
-        width={520}
-        height={390}
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[380, 520, 680]}
+        sizes="(max-width: 639px) 92vw, 512px"
         loading="lazy"
         class="aspect-[4/3] w-full object-cover"
       />
@@ -92,36 +97,41 @@ const {
   </div>
 </div>
 
+<noscript>
+  <style>
+    [data-view-panel='secondary'][hidden] {
+      display: block !important;
+      margin-top: 1rem;
+    }
+  </style>
+</noscript>
+
 <script>
   document.querySelectorAll<HTMLElement>('[data-photo-toggle]').forEach((root) => {
-    const grid = root.querySelector<HTMLElement>('[data-photo-grid]');
     const primaryBtn = root.querySelector<HTMLButtonElement>('[data-view-btn="primary"]');
     const secondaryBtn = root.querySelector<HTMLButtonElement>('[data-view-btn="secondary"]');
     const primaryPanel = root.querySelector<HTMLElement>('[data-view-panel="primary"]');
     const secondaryPanel = root.querySelector<HTMLElement>('[data-view-panel="secondary"]');
 
-    if (!grid || !primaryBtn || !secondaryBtn || !primaryPanel || !secondaryPanel) return;
+    if (!primaryBtn || !secondaryBtn || !primaryPanel || !secondaryPanel) return;
 
     const activeCls =
       'min-h-12 cursor-pointer rounded-sm border border-primary bg-primary px-3 py-2 text-center font-display text-xs font-semibold uppercase tracking-[0.04em] text-on-primary transition-colors sm:px-4 sm:text-sm';
     const inactiveCls =
       'min-h-12 cursor-pointer rounded-sm border border-primary bg-surface-lowest px-3 py-2 text-center font-display text-xs font-semibold uppercase tracking-[0.04em] text-primary transition-colors hover:bg-primary-container sm:px-4 sm:text-sm';
 
-    function setActive(mode: 'primary' | 'secondary') {
+    const setActive = (mode: 'primary' | 'secondary') => {
       const isPrimary = mode === 'primary';
-      primaryBtn!.setAttribute('aria-pressed', String(isPrimary));
-      secondaryBtn!.setAttribute('aria-pressed', String(!isPrimary));
+      primaryBtn.setAttribute('aria-pressed', String(isPrimary));
+      secondaryBtn.setAttribute('aria-pressed', String(!isPrimary));
 
-      primaryBtn!.className = isPrimary ? activeCls : inactiveCls;
-      secondaryBtn!.className = !isPrimary ? activeCls : inactiveCls;
+      primaryBtn.className = isPrimary ? activeCls : inactiveCls;
+      secondaryBtn.className = !isPrimary ? activeCls : inactiveCls;
 
-      grid!.classList.remove('sm:grid-cols-2');
-      grid!.classList.add('max-w-lg', 'mx-auto');
-      primaryPanel!.hidden = !isPrimary;
-      secondaryPanel!.hidden = isPrimary;
-    }
+      primaryPanel.hidden = !isPrimary;
+      secondaryPanel.hidden = isPrimary;
+    };
 
-    setActive('primary');
     primaryBtn.addEventListener('click', () => setActive('primary'));
     secondaryBtn.addEventListener('click', () => setActive('secondary'));
   });

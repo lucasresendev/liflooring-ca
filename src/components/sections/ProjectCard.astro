@@ -1,0 +1,90 @@
+---
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import Card from '../ui/Card.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  variant?: 'compact' | 'default' | 'detailed';
+}
+
+const { project, variant = 'default' } = Astro.props;
+const href = `/projects/${project.id}/`;
+---
+
+{
+  variant === 'compact' ? (
+    <a
+      href={href}
+      class="group overflow-hidden rounded-lg border border-outline-variant bg-surface-lowest transition-colors hover:border-primary"
+    >
+      <Picture
+        src={project.data.primaryPhoto}
+        alt={project.data.primaryAlt}
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[360, 520]}
+        sizes="(max-width: 639px) 92vw, 240px"
+        loading="lazy"
+        class="aspect-[4/3] w-full object-cover"
+      />
+      <div class="p-3.5">
+        <p class="m-0 text-xs font-semibold uppercase text-secondary">
+          {project.data.city}
+        </p>
+        <h3 class="mt-1 font-display text-base font-semibold uppercase leading-snug text-primary group-hover:underline">
+          {project.data.title}
+        </h3>
+      </div>
+    </a>
+  ) : (
+    <Card class="flex flex-col overflow-hidden transition-colors hover:border-primary">
+      <Picture
+        src={project.data.primaryPhoto}
+        alt={project.data.primaryAlt}
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[400, 520, 720]}
+        sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 380px"
+        loading="lazy"
+        class="aspect-[4/3] w-full object-cover"
+      />
+      <div class="flex flex-1 flex-col p-5 sm:p-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <Badge tone="green">{project.data.city}</Badge>
+          <Badge tone="neutral">{project.data.neighbourhood}</Badge>
+        </div>
+        {variant === 'detailed' ? (
+          <h2 class="mt-3 font-display text-2xl font-semibold uppercase text-primary">
+            <a href={href} class="hover:text-secondary hover:underline">
+              {project.data.title}
+            </a>
+          </h2>
+        ) : (
+          <h3 class="mt-3 font-display text-xl font-semibold uppercase text-primary">
+            <a href={href} class="hover:text-secondary hover:underline">
+              {project.data.title}
+            </a>
+          </h3>
+        )}
+        <p class="mt-2 flex-1 text-sm leading-relaxed text-on-surface-variant">
+          {project.data.description}
+        </p>
+        {variant === 'detailed' && (
+          <>
+            <p class="mt-3 font-mono text-xs text-tertiary">
+              {project.data.serviceLabel} | {project.data.durationLabel}
+            </p>
+            <div class="mt-5 border-t border-outline-variant/60 pt-4">
+              <Button href={href} variant="outline" class="w-full">
+                View Project Case Study
+              </Button>
+            </div>
+          </>
+        )}
+      </div>
+    </Card>
+  )
+}

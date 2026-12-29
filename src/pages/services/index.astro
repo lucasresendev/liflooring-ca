@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import CtaBand from '../../components/sections/CtaBand.astro';
 import ProcessSteps from '../../components/sections/ProcessSteps.astro';
@@ -45,11 +45,13 @@ const breadcrumbs = [
         {
           services.map((service) => (
             <Card class="flex flex-col overflow-hidden hover:border-primary">
-              <Image
+              <Picture
                 src={service.data.heroImage}
                 alt={service.data.heroAlt}
-                width={640}
-                height={400}
+                formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                widths={[400, 640]}
+                sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 380px"
                 loading="lazy"
                 class="aspect-[16/10] w-full object-cover"
               />

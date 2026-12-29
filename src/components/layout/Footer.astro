@@ -31,8 +31,9 @@ const serviceLinks = [
             alt={SITE.brandName}
             width={160}
             height={73}
-            loading="eager"
-            decoding="sync"
+            densities={[1, 2]}
+            loading="lazy"
+            decoding="async"
             class="h-12 w-auto"
           />
         </a>
@@ -54,7 +55,7 @@ const serviceLinks = [
               <li>
                 <a
                   href={item.href}
-                  class="inline-flex min-h-10 items-center text-on-primary/90 underline-offset-4 hover:text-on-primary hover:underline"
+                  class="inline-flex min-h-12 items-center text-on-primary/90 underline-offset-4 hover:text-on-primary hover:underline"
                 >
                   {item.label}
                 </a>
@@ -74,7 +75,7 @@ const serviceLinks = [
               <li>
                 <a
                   href={`/service-areas/${area.slug}/`}
-                  class="inline-flex min-h-10 items-center text-on-primary/90 underline-offset-4 hover:text-on-primary hover:underline"
+                  class="inline-flex min-h-12 items-center text-on-primary/90 underline-offset-4 hover:text-on-primary hover:underline"
                 >
                   {area.name}, BC
                 </a>
@@ -92,7 +93,7 @@ const serviceLinks = [
           <li>
             <a
               href="/contact/"
-              class="inline-flex min-h-10 items-center font-semibold text-on-primary underline-offset-4 hover:underline"
+              class="inline-flex min-h-12 items-center font-semibold text-on-primary underline-offset-4 hover:underline"
             >
               Request Free Estimate
             </a>
@@ -110,7 +111,7 @@ const serviceLinks = [
             <dd>
               <a
                 href={SITE.phoneHref}
-                class="inline-flex min-h-10 items-center font-mono text-base font-medium whitespace-nowrap text-on-primary underline underline-offset-4"
+                class="inline-flex min-h-12 items-center font-mono text-base font-medium whitespace-nowrap text-on-primary underline underline-offset-4"
               >
                 {SITE.phoneDisplay}
               </a>
@@ -121,7 +122,7 @@ const serviceLinks = [
             <dd>
               <a
                 href={`mailto:${SITE.email}`}
-                class="inline-flex min-h-10 items-center text-on-primary/95 underline-offset-4 hover:underline"
+                class="inline-flex min-h-12 items-center text-on-primary/95 underline-offset-4 hover:underline"
               >
                 {SITE.email}
               </a>
@@ -151,19 +152,19 @@ const serviceLinks = [
         &copy; {year} {SITE.brandName}. All rights reserved.
       </p>
       <div class="flex flex-wrap items-center gap-4">
-        <a href="/samples/" class="inline-flex min-h-9 items-center hover:text-on-primary hover:underline">
+        <a href="/samples/" class="inline-flex min-h-12 items-center hover:text-on-primary hover:underline">
           Free In-Home Samples
         </a>
-        <a href="/projects/" class="inline-flex min-h-9 items-center hover:text-on-primary hover:underline">
+        <a href="/projects/" class="inline-flex min-h-12 items-center hover:text-on-primary hover:underline">
           Projects
         </a>
-        <a href="/about/" class="inline-flex min-h-9 items-center hover:text-on-primary hover:underline">
+        <a href="/about/" class="inline-flex min-h-12 items-center hover:text-on-primary hover:underline">
           About
         </a>
-        <a href="/contact/" class="inline-flex min-h-9 items-center hover:text-on-primary hover:underline">
+        <a href="/contact/" class="inline-flex min-h-12 items-center hover:text-on-primary hover:underline">
           Contact
         </a>
-        <a href="/privacy-policy/" class="inline-flex min-h-9 items-center hover:text-on-primary hover:underline">
+        <a href="/privacy-policy/" class="inline-flex min-h-12 items-center hover:text-on-primary hover:underline">
           Privacy Policy (BC PIPA)
         </a>
       </div>

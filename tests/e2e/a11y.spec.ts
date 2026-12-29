@@ -5,6 +5,7 @@ const ROUTES_TO_AUDIT = [
   '/',
   '/services/',
   '/services/vinyl-plank-flooring/',
+  '/services/condo-strata-flooring/',
   '/services/vinyl-decking-replacement/',
   '/service-areas/',
   '/service-areas/west-kelowna/',

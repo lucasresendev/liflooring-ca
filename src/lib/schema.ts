@@ -52,7 +52,7 @@ export function buildBusinessSchema(
     ...(options.logoUrl ? { logo: options.logoUrl } : {}),
     ...(options.imageUrl ? { image: options.imageUrl } : {}),
     description:
-      'Mobile flooring showroom and installation contractor serving West Kelowna, Kelowna, Lake Country, and Peachland, BC. Specializing in luxury vinyl plank, engineered hardwood, laminate, carpet tile, baseboards, door and window trim, interior refresh, and waterproof vinyl decking.',
+      'Mobile flooring showroom and installation contractor serving Kelowna, West Kelowna, Lake Country, and Peachland, BC. Specializing in luxury vinyl plank, engineered hardwood, laminate, condo and strata acoustic flooring, carpet tile, baseboards, door and window trim, interior refresh, and waterproof vinyl decking.',
     knowsAbout: [
       'Luxury Vinyl Plank Installation',
       'SPC Rigid-Core Flooring',
@@ -103,6 +103,14 @@ export function buildBusinessSchema(
             '@type': 'Service',
             name: 'Engineered Hardwood and Laminate Flooring Installation',
             serviceType: 'Flooring Installation',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Condo and Strata Acoustic Flooring Installation',
+            serviceType: 'Condo Flooring Installation',
           },
         },
         {

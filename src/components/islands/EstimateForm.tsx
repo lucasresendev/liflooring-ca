@@ -1,6 +1,6 @@
 import { actions } from 'astro:actions';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { CITY_NAMES, SERVICE_OPTIONS, type CityName } from '../../config/site';
+import { CITY_NAMES, SERVICE_OPTIONS, SITE, type CityName } from '../../config/site';
 
 const CITIES = CITY_NAMES;
 type CityOption = CityName;
@@ -69,6 +69,13 @@ export default function EstimateForm({
   );
   const [hydrated, setHydrated] = useState(false);
   const turnstileRef = useRef<HTMLDivElement | null>(null);
+  const confirmationHeadingRef = useRef<HTMLHeadingElement | null>(null);
+
+  useEffect(() => {
+    if (confirmation) {
+      confirmationHeadingRef.current?.focus();
+    }
+  }, [confirmation]);
 
   useEffect(() => {
     setHydrated(true);
@@ -241,7 +248,7 @@ export default function EstimateForm({
       if (error || !data) {
         setSubmitError(
           error?.message ||
-            'Something went wrong sending your request. Please call or text +1 236-338-3694 directly.',
+            `Something went wrong sending your request. Please call ${SITE.phoneDisplay} directly to schedule your free in-home measure.`,
         );
         return;
       }
@@ -258,7 +265,7 @@ export default function EstimateForm({
       }
     } catch {
       setSubmitError(
-        'Network error while submitting. Please call or text +1 236-338-3694 directly.',
+        `Network error while submitting. Please call ${SITE.phoneDisplay} directly to schedule your free in-home measure.`,
       );
     } finally {
       setSubmitting(false);
@@ -275,17 +282,21 @@ export default function EstimateForm({
         <p class="m-0 font-mono text-xs font-semibold uppercase tracking-[0.06em] text-secondary">
           Reference: {confirmation.referenceId}
         </p>
-        <h2 class="mt-2 font-display text-3xl font-bold uppercase text-primary">
+        <h2
+          ref={confirmationHeadingRef}
+          tabIndex={-1}
+          class="mt-2 font-display text-3xl font-bold uppercase text-primary focus:outline-none"
+        >
           Estimate Request Received
         </h2>
         <p class="mt-3 text-base leading-relaxed text-on-surface">{confirmation.message}</p>
         <p class="mt-4 text-sm text-on-surface-variant">
-          Want to share room photos or a quick walkthrough video right away? Text us anytime at{' '}
+          Need to adjust a preferred visit day or ask a quick question? Call Lucas directly at{' '}
           <a
-            href="sms:+12363383694"
+            href={SITE.phoneHref}
             class="font-mono font-semibold whitespace-nowrap text-primary underline"
           >
-            +1 236-338-3694
+            {SITE.phoneDisplay}
           </a>
           .
         </p>

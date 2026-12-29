@@ -2,7 +2,7 @@
 title: "Turnkey Interior Refresh and Painting"
 shortTitle: "Interior Refresh"
 seoTitle: "Flooring, Trim and Interior Painting Kelowna | L&I"
-description: "Turnkey interior refreshes bundling flooring, baseboards, trim, and painting under one point of contact in West Kelowna, Kelowna, and Okanagan."
+description: "Turnkey interior refreshes bundling flooring, baseboards, trim, and painting under one coordinated schedule across the Central Okanagan."
 serviceType: "Interior Renovation"
 order: 5
 badge: "One Point of Contact"
@@ -24,22 +24,20 @@ specs:
   - label: "Workmanship Warranty"
     value: "1-Year Written Workmanship Warranty covering finished installation and detail work"
 useCases:
-  - "Pre-sale listing refreshes across Kelowna and West Kelowna needing fast, cohesive flooring, trim, and wall paint before real estate photography."
+  - "Pre-sale listing refreshes across the Central Okanagan needing fast, cohesive flooring, trim, and wall paint before real estate photography."
   - "Newly purchased homes updated completely before moving furniture in."
   - "Whole-main-floor remodels where coordinating paint and flooring together prevents wet paint drips on brand-new planks."
-  - "Busy homeowners and seasonal residents who want one accountable schedule and photo progress updates."
+  - "Busy homeowners and seasonal residents who want one clear schedule and tidy daily progress."
 worksafeNote: "Sanding older finishes, patching drywall, or removing existing textured coatings follows WorkSafeBC OHS Regulation s. 20.112 hazardous material inspection rules regardless of building age."
 faqs:
-  - question: "What does one point of contact and one coordinated schedule mean?"
-    answer: "You deal with a single local coordinator from your initial in-home estimate through final walkthrough. Drywall prep, painting, flooring installation, and trim finishing are scheduled in the exact right order so you never chase multiple calendars or mediate touch-ups."
-  - question: "Why should painting and flooring be scheduled together?"
-    answer: "Painting ceilings and walls before new planks go down eliminates paint drip risks on fresh floors. Installing and caulking new baseboards immediately afterward lets final trim coats leave every edge crisp and scuff-free."
+  - question: "Why should painting and new flooring be scheduled together?"
+    answer: "Painting ceilings and walls before new planks go down removes the risk of paint splatters on fresh floors. Fitting and caulking new baseboards right after flooring lets final trim coats leave every corner clean and scuff-free."
+  - question: "Who coordinates the painting, flooring, and trim timeline?"
+    answer: "You work with one local contact from your free in-home measure through final walkthrough. Prep, painting, flooring, and trim follow the proper sequence under one schedule so you are not juggling separate bookings or touch-ups."
   - question: "Do you use low-VOC paints safe for families and pets?"
-    answer: "Yes. We use low-VOC and zero-VOC waterborne acrylic wall paints and durable trim enamels with minimal odour. Paired with FloorScore or GREENGUARD Gold flooring, your refreshed living space stays comfortable quickly."
+    answer: "Yes. We use low-VOC and zero-VOC waterborne acrylic wall paints and durable trim enamels with minimal odour. Paired with FloorScore or GREENGUARD Gold flooring, rooms stay comfortable quickly."
   - question: "Can my family stay in the house during an interior refresh?"
-    answer: "In most single-room or staged projects, yes. We plan room-by-room milestones in advance, protect walkways and cabinetry, and tidy up tools and dust at the end of each workday."
-  - question: "What warranty covers an interior refresh project?"
-    answer: "All installation and finish workmanship delivered in your refresh is backed by our 1-Year Written Workmanship Warranty, with every detail confirmed during your final walkthrough."
+    answer: "In most single-room or staged projects, yes. We map out room-by-room order ahead of time, protect walkways and cabinetry, and tidy up tools and dust at the end of every workday."
 ---
 
 ## One Schedule. Zero Coordination Headaches.

@@ -1,55 +1,53 @@
 ---
 city: "Lake Country"
 seoTitle: "Flooring Installation Lake Country, BC | L&I Flooring"
-description: "Mobile flooring showroom serving Winfield, Oyama, Okanagan Centre, Carr's Landing, Lakestone, and The Lakes in Lake Country, BC."
+description: "In-home flooring showroom and installation across Winfield, Oyama, Okanagan Centre, Carr's Landing, Lakestone, and The Lakes in Lake Country, BC."
 order: 3
-tagline: "Skip the Highway 97 drive: mobile flooring showroom across all four wards"
+tagline: "In-home flooring samples and installation across Winfield, Oyama, Okanagan Centre, and Carr's Landing"
 heroImage: "../../assets/photos/stock/service-hardwood.jpg"
 heroAlt: "Warm engineered hardwood planks bathed in natural daylight inside a Lake Country style room"
-answerFirst: "We bring our mobile flooring showroom directly to Lake Country homeowners across all four wards: Winfield, Okanagan Centre, Carr's Landing, and Oyama, plus Lakestone and The Lakes. Save the Highway 97 drive into Kelowna and receive a free written estimate backed by WorkSafeBC, CGL, ICBL licensing, and our 1-Year Written Workmanship Warranty."
+answerFirst: "We bring curated flooring samples directly to homeowners across all four Lake Country communities: Winfield, Okanagan Centre, Carr's Landing, and Oyama, including Lakestone, The Lakes, and Woodsdale. Every flooring, trim, interior refresh, and waterproof vinyl decking project includes a free in-home measure and written quote backed by WorkSafeBC, CGL, ICBL licensing, and our 1-Year Written Workmanship Warranty."
 neighbourhoods:
-  - name: "Winfield Ward"
-    context: "Central Highway 97 residential and commercial hub with family homes, townhomes, and 55+ communities."
-  - name: "Okanagan Centre Ward"
+  - name: "Winfield"
+    context: "Central Highway 97 residential core with family homes, townhomes, and active-adult communities."
+  - name: "Okanagan Centre"
     context: "Historic orchard slopes and lakeside residences overlooking Okanagan Lake near Pebble Beach."
-  - name: "Carr's Landing Ward"
-    context: "Quiet rural-residential shoreline estates and vineyard-country homes along northern Okanagan Lake."
-  - name: "Oyama Ward"
-    context: "Scenic isthmus between Wood Lake and Kalamalka Lake along Pelmewash Parkway and the Okanagan Rail Trail."
+  - name: "Carr's Landing"
+    context: "Quiet shoreline estates, acreages, and vineyard-country homes along northern Okanagan Lake and Coral Beach."
+  - name: "Oyama and Oyama Isthmus"
+    context: "Scenic narrow land bridge between Wood Lake and Kalamalka Lake along Pelmewash Parkway and the Okanagan Rail Trail."
   - name: "Lakestone"
-    context: "Master-planned executive hillside community in Okanagan Centre with wide lake-view great rooms."
+    context: "Master-planned hillside community in Okanagan Centre featuring wide lake-view great rooms and outdoor decks."
   - name: "The Lakes"
-    context: "Multi-phase hillside family neighbourhood featuring open-concept main floors and walkout basements."
+    context: "Hillside family neighbourhood below Spion Kop with open-concept main floors and walkout basements."
   - name: "Woodsdale"
-    context: "Central valley neighbourhood near Wood Lake, Beasley Park, and Rail Trail access."
+    context: "Central valley neighbourhood steps from Wood Lake, Beasley Park, and Rail Trail access."
   - name: "Davidson Road Corridor"
-    context: "Semi-rural hillside acreages and custom homes combining classic framing with modern renovations."
+    context: "Semi-rural hillside acreages and custom homes blending classic framing with modern interior updates."
 communitiesNote: "We serve active families in The Lakes and Lakestone as well as downsizers and 55+ townhome and manufactured home residents throughout Winfield, Woodsdale Place, and the central corridor."
 climateInsights:
-  - "Surrounded by Okanagan, Wood, and Kalamalka lakes, properties in Oyama, Woodsdale, and Carr's Landing handle frequent summer lake-day moisture and sand, making 100% waterproof 20 mil LVP an ideal low-maintenance choice."
-  - "Hillside executive homes in Lakestone and The Lakes drop below 25 percent indoor humidity during dry winter heating, favouring cross-ply engineered hardwood over solid timber."
-  - "Elevated west-facing decks along Okanagan Centre and Carr's Landing face intense afternoon sun reflection off the water, benefiting from UV-stabilized 60 to 68 mil heat-welded PVC vinyl decking."
-  - "Orchard-era homes and acreages along Davidson Road often join original framing with newer additions, requiring thoughtful transitions and coped baseboard trim."
-logisticsNote: "Instead of commuting south down Highway 97 through airport traffic just to borrow sample boards, Lake Country homeowners view curated flooring samples at home with reliable arrival windows across all four wards and zero surprise travel add-ons."
+  - "Living around Okanagan, Wood, and Kalamalka lakes brings frequent summer lake-day moisture and sand indoors, making 100% waterproof 20 mil LVP an easy-care favourite."
+  - "Dry winter forced-air heating in hillside homes across Lakestone and The Lakes pulls indoor humidity below 25 percent, favouring cross-ply engineered hardwood over solid timber."
+  - "West-facing decks along Okanagan Centre and Carr's Landing absorb strong afternoon sun reflection off the water, rewarding heat-welded 60 to 68 mil UV-stabilized PVC vinyl decking."
+  - "Older orchard homes and acreages along Davidson Road and Carr's Landing often join original framing with newer additions, calling for custom transitions and coped baseboards."
+logisticsNote: "Lake Country homeowners see full-size flooring samples right in their own daylight without making multiple trips down Highway 97, paired with punctual arrival windows and clear written quotes."
 faqs:
-  - question: "Do I have to drive down Highway 97 to Kelowna to view flooring samples?"
-    answer: "No. Our mobile showroom travels directly to your home in Winfield, Oyama, Okanagan Centre, Carr's Landing, Lakestone, or The Lakes. Viewing samples in your own daylight saves you the Highway 97 drive and guarantees accurate colour matching."
-  - question: "What flooring holds up best between Wood Lake and Kalamalka Lake in Oyama?"
-    answer: "Waterproof rigid-core luxury vinyl plank excels in Oyama and Woodsdale homes near the lakes and Okanagan Rail Trail. It shrugs off wet feet, beach sand, and seasonal shoreline humidity while offering warm wood grain with easy sweeping."
-  - question: "Can you match modern wide-plank designs in Lakestone and The Lakes?"
-    answer: "Yes. Open-concept great rooms in Lakestone and The Lakes pair naturally with matte wide-plank engineered hardwood or architectural 20 mil LVP. Engineered cores stay tight through dry Okanagan winters when solid wood tends to gap."
-  - question: "Do you work on older orchard homes with mixed room transitions in Carr's Landing?"
-    answer: "Yes. Older acreages along Carr's Landing and Davidson Road often combine different building eras. We assess subfloor transitions carefully before installation and fit clean colour-matched reducers and coped baseboards for a seamless finish."
-  - question: "Are your Lake Country installations insured and warrantied?"
-    answer: "Yes. We carry active WorkSafeBC, Commercial General Liability insurance, and the Central Okanagan Inter-Community Business Licence covering Lake Country, and every project includes our 1-Year Written Workmanship Warranty."
+  - question: "Do I have to drive down Highway 97 into Kelowna to view flooring samples?"
+    answer: "No. We bring full-size vinyl plank, engineered hardwood, laminate, and carpet tile sample boards straight to your home in Winfield, Oyama, Okanagan Centre, Carr's Landing, Lakestone, or The Lakes so you can compare tones under your own lighting."
+  - question: "What floors hold up best to lake water, trail grit, and pets near Wood Lake or Kalamalka Lake?"
+    answer: "Waterproof 20 mil rigid-core LVP is the most forgiving choice for active lakeside homes along Pelmewash Parkway, Woodsdale, and Coral Beach. It handles wet feet, dog claws, and beach sand cleanly while keeping a warm matte wood look."
+  - question: "Can you match contemporary wide-plank styles in Lakestone and The Lakes?"
+    answer: "Yes. Open great rooms in Lakestone and The Lakes pair naturally with raw-tone wire-brushed European white oak engineered hardwood or wide-plank matte LVP that stays dimensionally stable through dry Okanagan winters."
+  - question: "Do you renovate older orchard homes with uneven transitions along Carr's Landing or Davidson Road?"
+    answer: "Yes. Multi-era acreages often meet across slightly different floor heights. During our free on-site measure we inspect transitions closely and fit colour-matched reducers and hand-coped baseboards for a clean, unified finish."
 ---
 
-## Flooring, Trim, and Vinyl Decking Built for Lake Country's Four Wards
+## Flooring, Trim, and Vinyl Decking Built for Lake Country Living
 
-Living between Okanagan Lake, Wood Lake, and Kalamalka Lake means your floors need to look refined indoors while standing up to active four-season Okanagan life: pets returning from the Rail Trail, summer lake guests in Oyama, dry winter heat in Lakestone, and blazing west-facing sun on Okanagan Centre sundecks.
+Surrounded by Okanagan Lake, Wood Lake, and Kalamalka Lake, Lake Country floors have to look refined indoors while keeping up with four-season valley life: dogs coming off the Rail Trail, summer lake guests in Oyama, dry winter heating in Lakestone, and bright afternoon sun on Okanagan Centre sundecks.
 
-Our mobile showroom brings sample boards directly to your kitchen table or living room so you can evaluate real wood and vinyl textures under natural hillside light without making repeated trips down Highway 97 into Kelowna.
+Seeing physical sample boards next to your own kitchen cabinets and hillside daylight makes selecting the right tone straightforward, and an in-person measure ensures accurate subfloor and stair pricing before work begins.
 
-## One Accountable Specialist for Floors, Trim, Paint, and Decks
+## Coordinated Workmanship Across Floors, Trim, Paint, and Decks
 
-Whether you are upgrading a family walkout basement in The Lakes, refreshing an entire main floor with engineered oak and 5 1/4 inch baseboards in Winfield, or replacing a weathered waterproof deck membrane overlooking Carr's Landing, we deliver clean scheduling, transparent itemized estimates, and dependable workmanship backed in writing.
+Whether you are updating a walkout basement in The Lakes, installing wide-plank engineered oak and crisp 5 1/4 inch baseboards in Winfield, or replacing a sun-worn waterproof deck membrane in Carr's Landing, you get direct communication and dependable workmanship backed in writing.

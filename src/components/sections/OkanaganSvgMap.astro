@@ -10,28 +10,28 @@ const { activeCity } = Astro.props;
 
 const cityCards = [
   {
-    slug: 'west-kelowna',
-    name: 'West Kelowna',
-    badge: 'Local Base',
-    summary: 'Shannon Lake, Lakeview Heights, Glenrosa, Rose Valley, Tallus Ridge, Casa Loma, and WFN lands.',
-  },
-  {
     slug: 'kelowna',
     name: 'Kelowna',
-    badge: 'Full City Coverage',
-    summary: 'Lower Mission, Upper Mission, Kettle Valley, Glenmore, Rutland, Wilden, and Downtown condos.',
+    badge: 'Homes and Condos',
+    summary: 'Lower and Upper Mission, Kettle Valley, Glenmore, Capri-Landmark, Rutland, Wilden, and Downtown.',
+  },
+  {
+    slug: 'west-kelowna',
+    name: 'West Kelowna',
+    badge: 'Westside and WFN',
+    summary: 'Westbank, Shannon Lake, Lakeview Heights, Glenrosa, Rose Valley, Goats Peak, Tallus Ridge, and WFN.',
   },
   {
     slug: 'lake-country',
     name: 'Lake Country',
-    badge: 'All 4 Wards',
+    badge: 'Four Communities',
     summary: "Winfield, Oyama, Okanagan Centre, Carr's Landing, Lakestone, and The Lakes.",
   },
   {
     slug: 'peachland',
     name: 'Peachland',
-    badge: 'No Bridge Drive',
-    summary: 'Beach Avenue, Ponderosa, Trepanier, Upper and Lower Princeton, and Antlers Beach.',
+    badge: 'Lakeside and Hillside',
+    summary: 'Beach Avenue, Ponderosa, Trepanier, Princeton, Somerset, Deep Creek, and Antlers Beach.',
   },
 ] as const;
 
@@ -137,17 +137,17 @@ const isActive = (name: string) => activeCity === name;
           </text>
         </a>
 
-        <!-- West Kelowna (Base) -->
+        <!-- West Kelowna -->
         <a href="/service-areas/west-kelowna/">
           <title>Explore West Kelowna Flooring Services</title>
-          <circle cx="164" cy="236" r="10" fill="#006E2B" />
-          <circle cx="164" cy="236" r="4" fill="#FFFFFF" />
+          <circle cx="164" cy="236" r={isActive('West Kelowna') ? '11' : '9'} fill={isActive('West Kelowna') ? '#006E2B' : '#023442'} />
+          <circle cx="164" cy="236" r="3.5" fill="#FFFFFF" />
           <text
             x="148"
             y="232"
             text-anchor="end"
             fill="#023442"
-            font-family="Oswald, sans-serif"
+            font-family="var(--font-display), sans-serif"
             font-size="15"
             font-weight="700"
             style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 4px;"
@@ -158,13 +158,12 @@ const isActive = (name: string) => activeCity === name;
             x="148"
             y="248"
             text-anchor="end"
-            fill="#006E2B"
-            font-family="Open Sans, sans-serif"
+            fill="#454F54"
+            font-family="var(--font-sans), sans-serif"
             font-size="11"
-            font-weight="600"
             style="paint-order: stroke; stroke: #FAF8F4; stroke-width: 3px;"
           >
-            Local Base (V4T 2J3)
+            Westbank, Shannon Lake
           </text>
         </a>
 

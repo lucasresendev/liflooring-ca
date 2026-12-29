@@ -57,7 +57,7 @@ const areas = defineCollection({
       communitiesNote: z.string().min(30),
       climateInsights: z.array(z.string().min(20)).min(3),
       logisticsNote: z.string().min(30),
-      faqs: z.array(faqSchema).min(4).max(7),
+      faqs: z.array(faqSchema).min(3).max(7),
     }),
 });
 

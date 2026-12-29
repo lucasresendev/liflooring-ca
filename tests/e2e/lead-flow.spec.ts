@@ -12,17 +12,20 @@ test('Visitor can filter samples, select styles, and submit an estimate request 
   await waterproofFilter.click();
   await expect(waterproofFilter).toHaveAttribute('aria-pressed', 'true');
 
-  // Add first visible waterproof sample
-  const addButtons = page.getByRole('button', { name: 'Add to Free Home Visit' });
+  // Add first visible waterproof sample and verify floating Sample Bag appears
+  const addButtons = page.getByRole('button', { name: /^Add to Free Home Visit:/i });
   await addButtons.first().click();
-  await expect(page.getByText('1 of 5 selected')).toBeVisible();
+
+  const floatingBag = page.locator('[data-floating-sample-bag]');
+  await expect(floatingBag).toBeVisible();
+  await expect(floatingBag.getByText(/1 of 5 Samples Selected/i)).toBeVisible();
 
   // Navigate to contact page carrying selected sample
-  await page.getByRole('link', { name: 'Bring Samples to My Home (Free)' }).click();
+  await floatingBag.getByRole('link', { name: 'Bring Samples to My Home' }).click();
   await expect(page).toHaveURL(/\/contact\/\?samples=/);
 
   // Confirm selected sample badge appears in hydrated form
-  const formHeading = page.getByRole('heading', { name: 'Request Your Free In-Home Estimate' });
+  const formHeading = page.getByRole('heading', { name: 'Project and Contact Details' });
   await formHeading.scrollIntoViewIfNeeded();
   await expect(page.locator('form[data-hydrated="true"]')).toBeVisible();
   await expect(page.getByText('Samples to bring to your home (1):')).toBeVisible();
@@ -30,14 +33,53 @@ test('Visitor can filter samples, select styles, and submit an estimate request 
   // Fill and submit form via Astro Action (console dev provider)
   await page.getByLabel(/Your Name/i).fill('Jordan Taylor');
   await page.getByLabel(/Phone Number/i).fill('250-555-0199');
-  await page.getByLabel(/City/i).selectOption('West Kelowna');
+  await page.locator('label[for="estimate-city-west-kelowna"]').click();
+  await expect(page.getByRole('radio', { name: 'West Kelowna' })).toBeChecked();
   await page.getByLabel(/Email Address/i).fill('jordan@example.ca');
   await page.getByLabel(/Project Details/i).fill('Main floor LVP and 5 1/4 inch baseboards in Shannon Lake.');
 
-  await page.getByRole('button', { name: 'Request Free In-Home Estimate' }).click();
+  await page.getByRole('button', { name: 'Send Free Estimate Request' }).click();
 
   await expect(page.getByRole('heading', { name: 'Estimate Request Received' })).toBeVisible();
   await expect(page.getByText(/Reference: LI-/)).toBeVisible();
+});
+
+test('Selected samples persist via sessionStorage across navigation without query params', async ({
+  page,
+}) => {
+  await page.goto('/samples/', { waitUntil: 'networkidle' });
+  const waterproofFilter = page.getByRole('button', { name: '100% Waterproof Only' });
+  await waterproofFilter.scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-hydrated="true"]').first()).toBeVisible();
+
+  await page.getByRole('button', { name: /^Add to Free Home Visit:/i }).first().click();
+  await expect(page.locator('[data-floating-sample-bag]')).toBeVisible();
+
+  // Navigate away and then to /contact/ directly without query params
+  await page.goto('/about/', { waitUntil: 'networkidle' });
+  await page.goto('/contact/', { waitUntil: 'networkidle' });
+
+  const formHeading = page.getByRole('heading', { name: 'Project and Contact Details' });
+  await formHeading.scrollIntoViewIfNeeded();
+  await expect(page.locator('form[data-hydrated="true"]')).toBeVisible();
+  await expect(page.getByText('Samples to bring to your home (1):')).toBeVisible();
+});
+
+test('Mobile popover navigation drawer opens, marks active page, and closes on Escape', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/services/', { waitUntil: 'networkidle' });
+
+  const menuButton = page.getByRole('button', { name: 'Menu' });
+  await menuButton.click();
+
+  const drawer = page.locator('#mobile-nav');
+  await expect(drawer).toBeVisible();
+  await expect(drawer.locator('a[aria-current="page"]')).toHaveText('Services');
+
+  await page.keyboard.press('Escape');
+  await expect(drawer).toBeHidden();
 });
 
 test('Project detail page switches photos via single-click accessible controls (WCAG 2.2 SC 2.5.7)', async ({

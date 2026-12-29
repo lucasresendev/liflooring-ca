@@ -27,16 +27,20 @@ const {
   class="rounded-lg border border-outline-variant bg-surface-lowest p-4 sm:p-5"
   data-photo-toggle={id}
 >
-  <div class="flex flex-wrap items-center justify-between gap-3">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
     <p class="m-0 font-display text-sm font-semibold uppercase tracking-[0.04em] text-primary">
-      Switch Project View (Single-Click Accessible)
+      Project Views
     </p>
-    <div class="flex flex-wrap gap-2" role="group" aria-label="Project photo view switcher">
+    <div
+      class="grid grid-cols-2 gap-2 sm:inline-flex"
+      role="group"
+      aria-label="Project photo view switcher"
+    >
       <button
         type="button"
         data-view-btn="primary"
         aria-pressed="true"
-        class="min-h-12 cursor-pointer rounded-sm border border-primary bg-primary px-4 py-2 font-display text-sm font-semibold uppercase tracking-[0.04em] text-on-primary transition-colors"
+        class="min-h-12 cursor-pointer rounded-sm border border-primary bg-primary px-3 py-2 text-center font-display text-xs font-semibold uppercase tracking-[0.04em] text-on-primary transition-colors sm:px-4 sm:text-sm"
       >
         {primaryLabel}
       </button>
@@ -44,7 +48,7 @@ const {
         type="button"
         data-view-btn="secondary"
         aria-pressed="false"
-        class="min-h-12 cursor-pointer rounded-sm border border-primary bg-surface-lowest px-4 py-2 font-display text-sm font-semibold uppercase tracking-[0.04em] text-primary transition-colors hover:bg-primary-container"
+        class="min-h-12 cursor-pointer rounded-sm border border-primary bg-surface-lowest px-3 py-2 text-center font-display text-xs font-semibold uppercase tracking-[0.04em] text-primary transition-colors hover:bg-primary-container sm:px-4 sm:text-sm"
       >
         {secondaryLabel}
       </button>
@@ -52,12 +56,15 @@ const {
   </div>
 
   <div class="mt-4 grid gap-4 sm:grid-cols-2" data-photo-grid>
-    <figure data-view-panel="primary" class="m-0 overflow-hidden rounded-sm border border-outline-variant bg-surface">
+    <figure
+      data-view-panel="primary"
+      class="m-0 overflow-hidden rounded-sm border border-outline-variant bg-surface"
+    >
       <Image
         src={primaryPhoto}
         alt={primaryAlt}
-        width={680}
-        height={510}
+        width={520}
+        height={390}
         loading="eager"
         class="aspect-[4/3] w-full object-cover"
       />
@@ -66,12 +73,15 @@ const {
       </figcaption>
     </figure>
 
-    <figure data-view-panel="secondary" class="m-0 overflow-hidden rounded-sm border border-outline-variant bg-surface">
+    <figure
+      data-view-panel="secondary"
+      class="m-0 overflow-hidden rounded-sm border border-outline-variant bg-surface"
+    >
       <Image
         src={secondaryPhoto}
         alt={secondaryAlt}
-        width={680}
-        height={510}
+        width={520}
+        height={390}
         loading="lazy"
         class="aspect-[4/3] w-full object-cover"
       />
@@ -92,26 +102,25 @@ const {
 
     if (!grid || !primaryBtn || !secondaryBtn || !primaryPanel || !secondaryPanel) return;
 
+    const activeCls =
+      'min-h-12 cursor-pointer rounded-sm border border-primary bg-primary px-3 py-2 text-center font-display text-xs font-semibold uppercase tracking-[0.04em] text-on-primary transition-colors sm:px-4 sm:text-sm';
+    const inactiveCls =
+      'min-h-12 cursor-pointer rounded-sm border border-primary bg-surface-lowest px-3 py-2 text-center font-display text-xs font-semibold uppercase tracking-[0.04em] text-primary transition-colors hover:bg-primary-container sm:px-4 sm:text-sm';
+
     function setActive(mode: 'primary' | 'secondary') {
       const isPrimary = mode === 'primary';
       primaryBtn!.setAttribute('aria-pressed', String(isPrimary));
       secondaryBtn!.setAttribute('aria-pressed', String(!isPrimary));
 
-      primaryBtn!.className = isPrimary
-        ? 'min-h-12 cursor-pointer rounded-sm border border-primary bg-primary px-4 py-2 font-display text-sm font-semibold uppercase tracking-[0.04em] text-on-primary transition-colors'
-        : 'min-h-12 cursor-pointer rounded-sm border border-primary bg-surface-lowest px-4 py-2 font-display text-sm font-semibold uppercase tracking-[0.04em] text-primary transition-colors hover:bg-primary-container';
-
-      secondaryBtn!.className = !isPrimary
-        ? 'min-h-12 cursor-pointer rounded-sm border border-primary bg-primary px-4 py-2 font-display text-sm font-semibold uppercase tracking-[0.04em] text-on-primary transition-colors'
-        : 'min-h-12 cursor-pointer rounded-sm border border-primary bg-surface-lowest px-4 py-2 font-display text-sm font-semibold uppercase tracking-[0.04em] text-primary transition-colors hover:bg-primary-container';
+      primaryBtn!.className = isPrimary ? activeCls : inactiveCls;
+      secondaryBtn!.className = !isPrimary ? activeCls : inactiveCls;
 
       grid!.classList.remove('sm:grid-cols-2');
-      grid!.classList.add('max-w-2xl', 'mx-auto');
+      grid!.classList.add('max-w-lg', 'mx-auto');
       primaryPanel!.hidden = !isPrimary;
       secondaryPanel!.hidden = isPrimary;
     }
 
-    // Progressive enhancement: starts focused on primary view, switches cleanly on single click.
     setActive('primary');
     primaryBtn.addEventListener('click', () => setActive('primary'));
     secondaryBtn.addEventListener('click', () => setActive('secondary'));

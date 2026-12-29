@@ -44,26 +44,57 @@ export default function SampleSelector({ samples }: Props) {
 
   useEffect(() => {
     setHydrated(true);
+    const params = new URLSearchParams(window.location.search);
+    const catParam = params.get('category');
+    if (catParam && CATEGORIES.some((c) => c.id === catParam)) {
+      setActiveCategory(catParam);
+    }
+
     try {
       const saved = window.sessionStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
-          setSelectedIds(parsed.filter((item): item is string => typeof item === 'string').slice(0, MAX_SAMPLES));
+          const validIds = parsed
+            .map((entry) => {
+              if (typeof entry === 'string') {
+                const byId = samples.find((s) => s.id === entry);
+                if (byId) return byId.id;
+                const byName = samples.find((s) => s.name === entry);
+                return byName?.id ?? null;
+              }
+              if (entry && typeof entry === 'object' && typeof entry.id === 'string') {
+                return samples.some((s) => s.id === entry.id) ? entry.id : null;
+              }
+              return null;
+            })
+            .filter((id): id is string => Boolean(id))
+            .slice(0, MAX_SAMPLES);
+          setSelectedIds(validIds);
         }
       }
     } catch {
       // Ignore storage access errors in restricted private browsing modes.
     }
-  }, []);
+  }, [samples]);
+
+  const selectedSampleObjects = useMemo(() => {
+    return samples.filter((s) => selectedIds.includes(s.id)).map((s) => ({ id: s.id, name: s.name }));
+  }, [samples, selectedIds]);
+
+  const selectedSampleNames = useMemo(
+    () => selectedSampleObjects.map((s) => s.name),
+    [selectedSampleObjects],
+  );
 
   useEffect(() => {
+    if (!hydrated) return;
     try {
-      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(selectedIds));
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(selectedSampleObjects));
     } catch {
       // Ignore storage write errors.
     }
-  }, [selectedIds]);
+  }, [selectedSampleObjects, hydrated]);
 
   const filteredSamples = useMemo(() => {
     return samples.filter((item) => {
@@ -73,10 +104,6 @@ export default function SampleSelector({ samples }: Props) {
       return true;
     });
   }, [samples, activeCategory, waterproofOnly, mobilityOnly]);
-
-  const selectedSampleNames = useMemo(() => {
-    return samples.filter((s) => selectedIds.includes(s.id)).map((s) => s.name);
-  }, [samples, selectedIds]);
 
   const toggleSample = (sample: SampleItem) => {
     setSelectedIds((prev) => {
@@ -102,13 +129,17 @@ export default function SampleSelector({ samples }: Props) {
 
   return (
     <div data-hydrated={hydrated ? 'true' : 'false'}>
-      <div class="rounded-lg border border-outline-variant bg-surface-lowest p-5">
-        <div class="flex flex-col gap-4">
+      <div class="rounded-lg border border-outline-variant bg-surface-lowest p-4 sm:p-5">
+        <div class="flex flex-col gap-3.5">
           <div>
             <p class="m-0 font-display text-sm font-semibold uppercase tracking-[0.04em] text-primary">
-              Filter by Flooring Category
+              Category
             </p>
-            <div class="mt-2.5 flex flex-wrap gap-2" role="group" aria-label="Flooring categories">
+            <div
+              class="mt-2 flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+              role="group"
+              aria-label="Flooring categories"
+            >
               {CATEGORIES.map((cat) => {
                 const isActive = activeCategory === cat.id;
                 return (
@@ -117,7 +148,7 @@ export default function SampleSelector({ samples }: Props) {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setActiveCategory(cat.id)}
-                    class={`min-h-12 cursor-pointer rounded-sm border px-4 py-2 font-display text-sm font-semibold uppercase tracking-[0.04em] transition-colors ${
+                    class={`min-h-12 shrink-0 cursor-pointer rounded-sm border px-3.5 py-2 font-display text-sm font-semibold uppercase tracking-[0.04em] whitespace-nowrap transition-colors ${
                       isActive
                         ? 'border-primary bg-primary text-on-primary'
                         : 'border-outline-variant bg-surface text-primary hover:border-primary'
@@ -130,15 +161,15 @@ export default function SampleSelector({ samples }: Props) {
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3 border-t border-outline-variant/60 pt-4">
+          <div class="flex flex-wrap items-center gap-2 border-t border-outline-variant/60 pt-3">
             <span class="font-display text-sm font-semibold uppercase tracking-[0.04em] text-primary">
-              Key Needs:
+              Filter:
             </span>
             <button
               type="button"
               aria-pressed={waterproofOnly}
               onClick={() => setWaterproofOnly((v) => !v)}
-              class={`min-h-12 cursor-pointer rounded-sm border px-4 py-2 text-sm font-semibold transition-colors ${
+              class={`min-h-12 cursor-pointer rounded-sm border px-3.5 py-2 text-sm font-semibold transition-colors ${
                 waterproofOnly
                   ? 'border-secondary bg-secondary text-on-secondary'
                   : 'border-outline-variant bg-surface text-on-surface hover:border-secondary'
@@ -150,7 +181,7 @@ export default function SampleSelector({ samples }: Props) {
               type="button"
               aria-pressed={mobilityOnly}
               onClick={() => setMobilityOnly((v) => !v)}
-              class={`min-h-12 cursor-pointer rounded-sm border px-4 py-2 text-sm font-semibold transition-colors ${
+              class={`min-h-12 cursor-pointer rounded-sm border px-3.5 py-2 text-sm font-semibold transition-colors ${
                 mobilityOnly
                   ? 'border-secondary bg-secondary text-on-secondary'
                   : 'border-outline-variant bg-surface text-on-surface hover:border-secondary'
@@ -184,12 +215,13 @@ export default function SampleSelector({ samples }: Props) {
           </button>
         </div>
       ) : (
-        <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredSamples.map((sample) => {
             const isSelected = selectedIds.includes(sample.id);
             return (
               <article
                 key={sample.id}
+                id={sample.id}
                 class={`flex flex-col overflow-hidden rounded-lg border bg-surface-lowest transition-colors ${
                   isSelected ? 'border-secondary ring-2 ring-secondary/30' : 'border-outline-variant'
                 }`}
@@ -222,21 +254,27 @@ export default function SampleSelector({ samples }: Props) {
                     {sample.summary}
                   </p>
                   <p class="mt-3 text-xs text-on-surface-variant">
-                    <strong>Tone:</strong> {sample.tone} | <strong>IAQ:</strong> {sample.vocLabel}
+                    <strong>Tone:</strong> {sample.tone} | <strong>Air Quality:</strong> {sample.vocLabel}
                   </p>
 
                   <div class="mt-5 border-t border-outline-variant/60 pt-4">
                     <button
                       type="button"
                       aria-pressed={isSelected}
+                      aria-label={
+                        isSelected
+                          ? `Added (Remove) ${sample.name}`
+                          : `Add to Free Home Visit: ${sample.name}`
+                      }
                       onClick={() => toggleSample(sample)}
-                      class={`min-h-12 w-full cursor-pointer rounded-sm border px-4 py-3 font-display text-sm font-semibold uppercase tracking-[0.04em] transition-colors ${
+                      class={`inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-sm border px-4 py-3 font-display text-sm font-semibold uppercase tracking-[0.04em] transition-colors ${
                         isSelected
                           ? 'border-primary bg-primary text-on-primary hover:bg-primary/90'
                           : 'border-secondary bg-secondary text-on-secondary hover:bg-secondary-hover'
                       }`}
                     >
-                      {isSelected ? 'Selected for Home Visit (Remove)' : 'Add to Free Home Visit'}
+                      {isSelected && <span aria-hidden="true">✓</span>}
+                      <span>{isSelected ? 'Added (Remove)' : 'Add to Free Home Visit'}</span>
                     </button>
                   </div>
                 </div>
@@ -246,8 +284,34 @@ export default function SampleSelector({ samples }: Props) {
         </div>
       )}
 
+      {selectedSampleNames.length > 0 && (
+        <div
+          data-floating-sample-bag
+          role="region"
+          aria-label="Floating selected samples tray"
+          class="sticky bottom-3 z-30 mt-8 rounded-lg border-2 border-primary bg-surface-lowest/98 p-4 shadow-xl backdrop-blur-xs"
+        >
+          <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div class="min-w-0">
+              <p class="m-0 font-display text-base font-bold uppercase text-primary sm:text-lg">
+                {selectedSampleNames.length} of {MAX_SAMPLES} Samples Selected
+              </p>
+              <p class="mt-0.5 truncate text-xs text-on-surface-variant sm:text-sm">
+                {selectedSampleNames.join(', ')}
+              </p>
+            </div>
+            <a
+              href={contactHref}
+              class="inline-flex min-h-12 shrink-0 items-center justify-center rounded-sm border border-secondary bg-secondary px-5 py-2.5 font-display text-sm font-semibold uppercase tracking-[0.04em] whitespace-nowrap text-on-secondary no-underline hover:bg-secondary-hover"
+            >
+              Bring Samples to My Home
+            </a>
+          </div>
+        </div>
+      )}
+
       <div
-        class="mt-10 rounded-lg border-2 border-primary bg-surface-lowest p-6"
+        class="mt-8 rounded-lg border border-outline-variant bg-surface-lowest p-6"
         role="region"
         aria-label="Selected samples summary"
       >
@@ -262,7 +326,7 @@ export default function SampleSelector({ samples }: Props) {
               </p>
             ) : (
               <p class="mt-1 text-sm text-on-surface-variant">
-                Select up to {MAX_SAMPLES} styles above, or book a visit and let us recommend matching boards on site.
+                Select up to {MAX_SAMPLES} styles above, or request a free visit and let us recommend matching boards on site.
               </p>
             )}
           </div>

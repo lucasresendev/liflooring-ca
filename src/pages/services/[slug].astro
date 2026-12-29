@@ -4,8 +4,10 @@ import { getCollection, render } from 'astro:content';
 import CtaBand from '../../components/sections/CtaBand.astro';
 import FaqList from '../../components/sections/FaqList.astro';
 import TrustBar from '../../components/sections/TrustBar.astro';
+import ArrowIcon from '../../components/ui/ArrowIcon.astro';
 import Badge from '../../components/ui/Badge.astro';
 import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
 import Container from '../../components/ui/Container.astro';
 import SectionBand from '../../components/ui/SectionBand.astro';
 import { SITE } from '../../config/site';
@@ -24,6 +26,9 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const allServices = (await getCollection('services'))
   .filter((s) => s.id !== entry.id)
+  .sort((a, b) => a.data.order - b.data.order);
+const matchingProjects = (await getCollection('projects'))
+  .filter((p) => p.data.serviceSlug === entry.id)
   .sort((a, b) => a.data.order - b.data.order);
 
 const pagePath = `/services/${entry.id}/`;
@@ -59,12 +64,12 @@ const serviceSchema = buildServiceSchema({
           <p class="mt-4 text-lg leading-relaxed text-on-surface-variant">
             {entry.data.answerFirst}
           </p>
-          <div class="mt-7 flex flex-wrap gap-3">
+          <div data-hero-cta class="mt-7 flex flex-wrap gap-3">
             <Button href={`/contact/?service=${entry.id}`} variant="primary" size="lg">
-              Request a Free Estimate
+              Request Free Estimate
             </Button>
             <Button href="/samples/" variant="outline" size="lg">
-              View Sample Styles
+              Pick Free Samples
             </Button>
           </div>
         </div>
@@ -94,12 +99,19 @@ const serviceSchema = buildServiceSchema({
           <h2 class="font-display text-3xl font-bold uppercase text-primary">
             Technical Specifications and Okanagan Standards
           </h2>
-          <p class="mt-3 text-sm text-on-surface-variant">
-            {entry.data.priceContext}
-          </p>
+
+          <div class="mt-5 rounded-lg border border-outline-variant bg-surface p-5">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-secondary">
+              2026 Central Okanagan Price Guide
+            </p>
+            <p class="mt-1.5 text-sm leading-relaxed text-on-surface sm:text-base">
+              {entry.data.priceContext}
+            </p>
+          </div>
 
           <div class="mt-6 overflow-x-auto rounded-lg border border-outline-variant">
             <table class="w-full border-collapse text-left text-sm sm:text-base">
+              <caption class="sr-only">{entry.data.title} technical specifications</caption>
               <thead class="bg-primary text-on-primary">
                 <tr>
                   <th scope="col" class="px-4 py-3 font-display uppercase tracking-[0.04em]">
@@ -130,11 +142,45 @@ const serviceSchema = buildServiceSchema({
           </div>
         </div>
 
-        <aside class="space-y-6 lg:col-span-5">
-          <div class="rounded-lg border border-outline-variant bg-surface p-6">
-            <h2 class="font-display text-2xl font-semibold uppercase text-primary">
-              Best Fit Across Central Okanagan Homes
+        <aside class="space-y-6 lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
+          <div class="rounded-lg border-2 border-primary bg-surface-lowest p-6 shadow-sm">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-secondary">
+              Free Mobile Showroom Visit
+            </p>
+            <h2 class="mt-1.5 font-display text-2xl font-bold uppercase text-primary">
+              Request Free {entry.data.shortTitle} Estimate
             </h2>
+            <ul class="mt-3 space-y-2 text-sm text-on-surface-variant">
+              <li class="flex items-start gap-2">
+                <span aria-hidden="true" class="mt-1.5 h-2 w-2 shrink-0 bg-brand-green" />
+                <span>In-home measurement and written itemized quote</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span aria-hidden="true" class="mt-1.5 h-2 w-2 shrink-0 bg-brand-green" />
+                <span>Curated samples viewed under your own lighting</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span aria-hidden="true" class="mt-1.5 h-2 w-2 shrink-0 bg-brand-green" />
+                <span>Backed by our {SITE.warrantyLabel}</span>
+              </li>
+            </ul>
+            <div class="mt-5 flex flex-col gap-2.5">
+              <Button href={`/contact/?service=${entry.id}`} variant="primary" class="w-full">
+                Request Free Estimate
+              </Button>
+              <a
+                href={SITE.phoneHref}
+                class="flex min-h-12 items-center justify-center rounded-sm border border-outline-variant bg-surface px-4 font-mono text-sm font-semibold whitespace-nowrap text-primary hover:border-primary hover:text-secondary"
+              >
+                Call or Text {SITE.phoneDisplay}
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-lg border border-outline-variant bg-surface p-6">
+            <h3 class="font-display text-xl font-semibold uppercase text-primary">
+              Best Fit Across Central Okanagan Homes
+            </h3>
             <ul class="mt-4 space-y-3 text-sm leading-relaxed text-on-surface-variant">
               {
                 entry.data.useCases.map((item) => (
@@ -145,15 +191,6 @@ const serviceSchema = buildServiceSchema({
                 ))
               }
             </ul>
-          </div>
-
-          <div class="rounded-lg border border-primary/25 bg-primary-container/50 p-6">
-            <h3 class="font-display text-lg font-semibold uppercase text-primary">
-              WorkSafeBC Safe Renovation Notice
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-on-surface">
-              {entry.data.worksafeNote}
-            </p>
           </div>
 
           <div class="rounded-lg border border-outline-variant bg-surface-lowest p-6">
@@ -180,8 +217,70 @@ const serviceSchema = buildServiceSchema({
     </Container>
   </SectionBand>
 
+  {
+    matchingProjects.length > 0 && (
+      <SectionBand tone="linen" compact>
+        <Container>
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-secondary">
+                Verified Local Work
+              </p>
+              <h2 class="mt-1 font-display text-2xl font-bold uppercase text-primary sm:text-3xl">
+                Recent Okanagan Projects
+              </h2>
+            </div>
+            <Button href="/projects/" variant="outline">
+              View All Projects
+            </Button>
+          </div>
+          <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {
+              matchingProjects.map((project) => (
+                <Card class="flex flex-col overflow-hidden hover:border-primary">
+                  <Image
+                    src={project.data.primaryPhoto}
+                    alt={project.data.primaryAlt}
+                    width={520}
+                    height={390}
+                    loading="lazy"
+                    class="aspect-[4/3] w-full object-cover"
+                  />
+                  <div class="flex flex-1 flex-col p-5">
+                    <div class="flex flex-wrap gap-2">
+                      <Badge tone="green">{project.data.city}</Badge>
+                      <Badge tone="neutral">{project.data.neighbourhood}</Badge>
+                    </div>
+                    <h3 class="mt-3 font-display text-xl font-semibold uppercase text-primary">
+                      <a href={`/projects/${project.id}/`} class="hover:text-secondary hover:underline">
+                        {project.data.title}
+                      </a>
+                    </h3>
+                    <p class="mt-2 flex-1 text-sm leading-relaxed text-on-surface-variant">
+                      {project.data.description}
+                    </p>
+                  </div>
+                </Card>
+              ))
+            }
+          </div>
+        </Container>
+      </SectionBand>
+    )
+  }
+
   <SectionBand tone="low">
     <Container>
+      <details class="mb-10 rounded-lg border border-primary/25 bg-surface-lowest">
+        <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display text-lg font-semibold uppercase text-primary hover:bg-surface">
+          <span>WorkSafeBC Safe Renovation and BC Compliance Notice</span>
+          <span aria-hidden="true" class="font-mono text-lg text-secondary">+</span>
+        </summary>
+        <div class="border-t border-outline-variant/70 px-5 py-4 text-sm leading-relaxed text-on-surface-variant">
+          {entry.data.worksafeNote}
+        </div>
+      </details>
+
       <FaqList heading={`${entry.data.shortTitle} Questions and Answers`} items={entry.data.faqs} />
     </Container>
   </SectionBand>
@@ -196,10 +295,10 @@ const serviceSchema = buildServiceSchema({
           allServices.map((other) => (
             <a
               href={`/services/${other.id}/`}
-              class="flex min-h-14 items-center justify-between rounded-sm border border-outline-variant bg-surface px-4 py-3 font-display text-sm font-semibold uppercase text-primary hover:border-secondary hover:text-secondary"
+              class="flex min-h-14 items-center justify-between gap-2 rounded-sm border border-outline-variant bg-surface px-4 py-3 font-display text-sm font-semibold uppercase text-primary hover:border-secondary hover:text-secondary"
             >
               <span>{other.data.shortTitle}</span>
-              <span aria-hidden="true">-&gt;</span>
+              <ArrowIcon />
             </a>
           ))
         }

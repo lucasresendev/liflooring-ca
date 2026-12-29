@@ -7,7 +7,7 @@ serviceType: "Flooring Installation"
 order: 1
 badge: "100% Waterproof"
 heroImage: "../../assets/photos/stock/service-vinyl-plank.jpg"
-heroAlt: "Sunlit modern interior room showcasing smooth waterproof vinyl plank flooring and clean lines"
+heroAlt: "Bright modern open kitchen and living room featuring smooth waterproof wood-look vinyl plank flooring and white baseboards"
 answerFirst: "Luxury vinyl plank (LVP) is a 100% waterproof hard-surface floor built for Central Okanagan basements, kitchens, and busy family homes. We install both floating Stone Polymer Composite (SPC) click-lock planks and commercial-grade glue-down LVP over prepared subfloors, backed by our 1-Year Written Workmanship Warranty."
 priceContext: "Typical 2026 Central Okanagan supply-and-install ranges from $5.00 to $11.00 CAD per sq. ft. Final written quotes depend on product tier, tear-out, stairs, and subfloor condition confirmed during your free in-home measure."
 specs:

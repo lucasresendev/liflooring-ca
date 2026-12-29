@@ -5,7 +5,7 @@ description: "In-home mobile flooring showroom and installation in Peachland, BC
 order: 4
 tagline: "Minutes south of West Kelowna: free in-home samples with zero bridge drive"
 heroImage: "../../assets/photos/stock/service-vinyl-decking.jpg"
-heroAlt: "Clean lakeside sundeck and residential terrace overlooking calm Okanagan lake water in Peachland"
+heroAlt: "Modern residential patio with smooth light-grey waterproof decking surface and bright sliding glass doors"
 answerFirst: "Located minutes south of our West Kelowna base with no W.R. Bennett Bridge crossing required, Peachland homeowners enjoy prompt free in-home estimates and mobile showroom visits across Beach Avenue, Ponderosa, Trepanier, Princeton, and Antlers Beach. Every installation is backed by WorkSafeBC, CGL, ICBL licensing, and our 1-Year Written Workmanship Warranty."
 neighbourhoods:
   - name: "Lower Peachland and Beach Avenue"
